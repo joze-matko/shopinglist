@@ -16,10 +16,11 @@
     "test": "npm run test:web && npm run test:api",
     "test:web": "npm --prefix src/frontend test",
     "test:api": "dotnet test tests/backend/ShoppingList.Api.Tests",
-    "test:e2e": "npm --prefix src/frontend run test:e2e",
+    "test:e2e": "playwright test",
     "build": "npm --prefix src/frontend run build && dotnet build src/backend/ShoppingList.Api -c Release"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "azurite": "^3.35.0",
     "concurrently": "^9.2.1"
   }

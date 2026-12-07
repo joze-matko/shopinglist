@@ -32,6 +32,8 @@ void i18n
 i18n.on('languageChanged', (lng) => {
   document.documentElement.lang = lng
 })
+// The initial detection happened during init(), before the listener existed.
+document.documentElement.lang = i18n.resolvedLanguage ?? i18n.language ?? 'sl'
 
 export function currentLocale(): string {
   const lng = i18n.resolvedLanguage ?? 'en'

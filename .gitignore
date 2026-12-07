@@ -32,3 +32,5 @@ __queuestorage__/
 *.user
 .DS_Store
 Thumbs.db
+test-results/
+playwright-report/
