@@ -26,6 +26,7 @@ import { AddItemBar } from './AddItemBar'
 import { ItemEditSheet } from './ItemEditSheet'
 import { ItemRow } from './ItemRow'
 import { ListFormDialog } from './ListFormDialog'
+import { categoryEmoji } from '@/data/categories'
 import { groupItems } from './grouping'
 
 export function ListPage() {
@@ -61,7 +62,7 @@ export function ListPage() {
     return (
       <>
         <PageHeader title="" back="/" />
-        <EmptyState icon={<ShoppingCart />} title={t('lists.notFound')} description={t('lists.notFoundDescription')} action={<Button onClick={() => navigate('/')}>{t('common.backHome')}</Button>} />
+        <EmptyState icon="🍽️" title={t('lists.notFound')} description={t('lists.notFoundDescription')} action={<Button onClick={() => navigate('/')}>{t('common.backHome')}</Button>} />
       </>
     )
   }
@@ -131,13 +132,13 @@ export function ListPage() {
         </div>
 
         {total === 0 ? (
-          <EmptyState icon={<ShoppingCart />} title={t('items.emptyTitle')} description={t('items.emptyDescription')} />
+          <EmptyState icon="🥕" title={t('items.emptyTitle')} description={t('items.emptyDescription')} />
         ) : (
           <div className="flex flex-col gap-5">
             {groups.open.map((g) => (
               <section key={g.category.id}>
                 <h3 className="mb-1.5 flex items-center gap-2 px-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                  <span className="size-2 rounded-full" style={{ background: g.category.colour }} />
+                  <span className="text-base leading-none" aria-hidden="true">{categoryEmoji(g.category.id)}</span>
                   {categoryName(g.category, t)}
                   <span className="font-normal">{g.items.length}</span>
                 </h3>

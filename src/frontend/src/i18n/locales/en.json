@@ -147,7 +147,7 @@
   },
   "settings": {
     "title": "Settings", "account": "Account", "preferences": "Preferences", "about": "About", "language": "Language", "theme": "Theme",
-    "themes": { "system": "System", "light": "Light", "dark": "Dark" },
+    "themes": { "system": "System", "light": "Light", "dark": "Dark" }, "toDark": "Switch to dark mode", "toLight": "Switch to light mode",
     "guestTitle": "Not signed in", "guestDescription": "Sign in to synchronize and share lists.",
     "export": "Export my data", "deleteAccount": "Delete account", "deleteTitle": "Delete your account?",
     "deleteDescription": "Your profile and personal data are deleted. Lists you own and share with others are transferred to another member; other lists are deleted. This cannot be undone.",

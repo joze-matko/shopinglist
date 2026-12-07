@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { Package, Plus, Search } from 'lucide-react'
+import { Plus, Search } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState } from '@/components/common/EmptyState'
@@ -18,6 +18,7 @@ import { formatMoney } from '@/lib/money'
 import { formatRelative } from '@/lib/format'
 import { currentLocale } from '@/i18n'
 import { categoryName } from '@/features/settings/categoryName'
+import { categoryEmoji } from '@/data/categories'
 import { suggestProducts } from './suggestions'
 
 export function ProductHistoryPage() {
@@ -57,13 +58,13 @@ export function ProductHistoryPage() {
             </TabsList>
           </Tabs>
         )}
-        {products?.length === 0 && <EmptyState icon={<Package />} title={t('products.emptyTitle')} description={t('products.emptyDescription')} />}
+        {products?.length === 0 && <EmptyState icon="🍅" title={t('products.emptyTitle')} description={t('products.emptyDescription')} />}
         <div className="divide-y overflow-hidden rounded-2xl border bg-card">
           {shown.map((p) => {
             const cat = categories.find((c) => c.id === p.categoryId)
             return (
               <div key={p.key} className="flex items-center gap-3 px-4 py-3">
-                <span className="size-2.5 shrink-0 rounded-full" style={{ background: cat?.colour ?? '#64748b' }} />
+                <span className="w-6 shrink-0 text-center text-lg leading-none" aria-hidden="true">{categoryEmoji(cat?.id ?? 'other')}</span>
                 <div className="min-w-0 flex-1">
                   <div className="truncate font-medium">{p.name}</div>
                   <div className="truncate text-xs text-muted-foreground">

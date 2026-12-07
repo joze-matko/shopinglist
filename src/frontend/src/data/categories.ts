@@ -39,5 +39,19 @@ export function suggestCategory(normalizedName: string): string | null {
   return null
 }
 
-export const LIST_COLOURS = ['#16a34a', '#0ea5e9', '#8b5cf6', '#f97316', '#e11d48', '#eab308', '#14b8a6', '#64748b']
-export const LIST_ICONS = ['shopping-cart', 'shopping-basket', 'store', 'home', 'gift', 'party-popper', 'utensils', 'baby', 'dog', 'pill']
+/** Kitchen palette: tomato, basil, saffron, beetroot, blueberry, cinnamon, olive, cocoa. */
+export const LIST_COLOURS = ['#d9472b', '#5a8f3c', '#e3a21a', '#8c3b5e', '#3d6aa8', '#b5651d', '#7b7f2a', '#5c4a42']
+export const LIST_ICONS = [
+  'shopping-basket', 'shopping-cart', 'store', 'chef-hat', 'cooking-pot', 'salad', 'carrot', 'fish', 'pizza', 'sandwich',
+  'soup', 'cake-slice', 'coffee', 'wine', 'party-popper', 'gift', 'home', 'baby', 'dog', 'pill',
+]
+
+const CATEGORY_EMOJI: Record<string, string> = {
+  produce: '🥕', bakery: '🥖', dairy: '🧀', meat: '🥩', frozen: '🧊', drinks: '🥤',
+  pantry: '🫙', household: '🧽', personal: '🧴', other: '🛍️',
+}
+
+/** Decorative emoji for a category heading (custom categories get a tag). */
+export function categoryEmoji(categoryId: string): string {
+  return CATEGORY_EMOJI[categoryId] ?? '🏷️'
+}

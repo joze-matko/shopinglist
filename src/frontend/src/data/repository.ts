@@ -41,7 +41,7 @@ export async function createList(input: { name: string; colour?: string; icon?: 
   await mutate('list.create', id, id, {
     name: input.name.trim().slice(0, LIMITS.listName),
     colour: input.colour ?? LIST_COLOURS[0],
-    icon: input.icon ?? 'shopping-cart',
+    icon: input.icon ?? 'shopping-basket',
     householdId: input.householdId ?? null,
     currency: input.currency ?? 'EUR',
     createdAt: nowIso(),

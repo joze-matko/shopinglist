@@ -25,3 +25,15 @@ test('app keeps working offline', async ({ page, context }) => {
   await expect(page.getByRole('button', { name: 'Bread', exact: true })).toBeVisible()
   await context.setOffline(false)
 })
+
+test('dark mode toggle switches theme and is remembered', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' })
+  await page.goto('/')
+  await expect(page.locator('html')).not.toHaveClass(/dark/)
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click()
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.reload()
+  await expect(page.locator('html')).toHaveClass(/dark/)
+  await page.getByRole('button', { name: 'Switch to light mode' }).click()
+  await expect(page.locator('html')).not.toHaveClass(/dark/)
+})

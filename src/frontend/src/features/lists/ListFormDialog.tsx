@@ -25,7 +25,7 @@ export function ListFormDialog({ open, onOpenChange, list }: { open: boolean; on
   const households = useLiveQuery(() => getDb().households.toArray(), [key]) ?? []
   const [name, setName] = useState('')
   const [colour, setColour] = useState(LIST_COLOURS[0]!)
-  const [icon, setIcon] = useState('shopping-cart')
+  const [icon, setIcon] = useState('shopping-basket')
   const [householdId, setHouseholdId] = useState<string>('personal')
   const [currency, setCurrency] = useState('EUR')
 
@@ -33,7 +33,7 @@ export function ListFormDialog({ open, onOpenChange, list }: { open: boolean; on
     if (!open) return
     setName(list?.name ?? '')
     setColour(list?.colour ?? LIST_COLOURS[0]!)
-    setIcon(list?.icon ?? 'shopping-cart')
+    setIcon(list?.icon ?? 'shopping-basket')
     setHouseholdId(list?.householdId ?? 'personal')
     setCurrency(list?.currency ?? 'EUR')
   }, [open, list])

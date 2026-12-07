@@ -28,7 +28,7 @@ export function ItemRow({ item, currency, onToggle, onOpen, large = false, readO
         onClick={onToggle}
         className={cn('flex shrink-0 items-center justify-center self-stretch', large ? 'w-16' : 'w-13')}
       >
-        <span className={cn('flex items-center justify-center rounded-full border-2 transition-all', large ? 'size-8' : 'size-6', item.isPurchased ? 'border-primary bg-primary text-primary-foreground scale-95' : 'border-muted-foreground/40')}>
+        <span className={cn('flex items-center justify-center rounded-full border-2 transition-all', large ? 'size-8' : 'size-6', item.isPurchased ? 'border-success bg-success text-success-foreground scale-95' : 'border-muted-foreground/40 hover:border-success/70')}>
           {item.isPurchased && <Check className={large ? 'size-5' : 'size-4'} strokeWidth={3} />}
         </span>
       </button>

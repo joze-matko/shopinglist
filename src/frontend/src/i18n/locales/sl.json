@@ -167,7 +167,7 @@
   },
   "settings": {
     "title": "Nastavitve", "account": "Račun", "preferences": "Nastavitve", "about": "O aplikaciji", "language": "Jezik", "theme": "Tema",
-    "themes": { "system": "Sistemska", "light": "Svetla", "dark": "Temna" },
+    "themes": { "system": "Sistemska", "light": "Svetla", "dark": "Temna" }, "toDark": "Preklopi na temni način", "toLight": "Preklopi na svetli način",
     "guestTitle": "Niste prijavljeni", "guestDescription": "Prijavite se za sinhronizacijo in deljenje seznamov.",
     "export": "Izvozi moje podatke", "deleteAccount": "Izbriši račun", "deleteTitle": "Izbrišem vaš račun?",
     "deleteDescription": "Vaš profil in osebni podatki bodo izbrisani. Seznami, ki jih imate v lasti in jih delite z drugimi, preidejo na drugega člana; ostali seznami bodo izbrisani. Tega ni mogoče razveljaviti.",

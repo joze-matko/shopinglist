@@ -7,7 +7,7 @@ export const themeStore = createStore<Theme>((localStorage.getItem(KEY) as Theme
 function apply(theme: Theme) {
   const dark = theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)
   document.documentElement.classList.toggle('dark', dark)
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#0a0a0a' : '#ffffff')
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#1d1714' : '#f9f5ec')
 }
 
 export function initTheme(): void {

@@ -29,7 +29,7 @@ export function ListCard({ list, memberCount }: { list: ShoppingList; memberCoun
       </div>
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-1.5">
-          <span className="truncate font-semibold">{list.name}</span>
+          <span className="font-heading truncate text-lg font-semibold">{list.name}</span>
           {list.isFavourite && <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" />}
           {memberCount > 1 && (
             <span className="flex shrink-0 items-center gap-0.5 text-xs text-muted-foreground">

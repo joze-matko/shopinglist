@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useInfiniteQuery } from '@tanstack/react-query'
-import { ChevronDown, History } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { EmptyState } from '@/components/common/EmptyState'
 import { Button } from '@/components/ui/button'
@@ -51,7 +51,7 @@ export function ShoppingHistoryPage() {
           <Chip active={listId === null} onClick={() => setListId(null)}>{t('history.allOnDevice')}</Chip>
           {lists.map((l) => <Chip key={l.id} active={listId === l.id} onClick={() => setListId(l.id)}>{l.name}</Chip>)}
         </div>
-        {trips.length === 0 && !server.isLoading && <EmptyState icon={<History />} title={t('history.emptyTitle')} description={t('history.emptyDescription')} />}
+        {trips.length === 0 && !server.isLoading && <EmptyState icon="🧾" title={t('history.emptyTitle')} description={t('history.emptyDescription')} />}
         {trips.map((trip) => <TripCard key={trip.id} trip={trip} />)}
         {server.hasNextPage && <Button variant="outline" onClick={() => server.fetchNextPage()} disabled={server.isFetchingNextPage}>{t('common.loadMore')}</Button>}
       </div>

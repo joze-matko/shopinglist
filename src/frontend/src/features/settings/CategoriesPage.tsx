@@ -5,7 +5,7 @@ import { PageHeader } from '@/components/common/PageHeader'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { useCategories } from '@/hooks/useData'
-import { DEFAULT_CATEGORIES, LIST_COLOURS } from '@/data/categories'
+import { DEFAULT_CATEGORIES, LIST_COLOURS, categoryEmoji } from '@/data/categories'
 import type { Category } from '@/data/types'
 import { newId } from '@/lib/ids'
 import { categoryName } from './categoryName'
@@ -45,7 +45,7 @@ export function CategoriesPage() {
         <div className="divide-y rounded-2xl border bg-card">
           {categories.map((c, i) => (
             <div key={c.id} className="flex items-center gap-2 px-3 py-2">
-              <span className="size-3 rounded-full" style={{ background: c.colour }} />
+              <span className="w-6 text-center text-lg leading-none" aria-hidden="true">{categoryEmoji(c.id)}</span>
               <span className="flex-1 text-sm">{categoryName(c, t)}</span>
               <Button variant="ghost" size="icon" aria-label={t('categories.up')} disabled={i === 0} onClick={() => move(i, -1)}><ArrowUp /></Button>
               <Button variant="ghost" size="icon" aria-label={t('categories.down')} disabled={i === categories.length - 1} onClick={() => move(i, 1)}><ArrowDown /></Button>

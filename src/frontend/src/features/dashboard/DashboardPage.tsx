@@ -18,6 +18,7 @@ import { ListCard } from '@/features/lists/ListCard'
 import { ListFormDialog } from '@/features/lists/ListFormDialog'
 import { PendingInvitations } from '@/features/invitations/PendingInvitations'
 import { InstallBanner } from '@/features/pwa/InstallBanner'
+import { ThemeToggle } from '@/app/ThemeToggle'
 
 export function DashboardPage() {
   const { t } = useTranslation()
@@ -51,15 +52,16 @@ export function DashboardPage() {
       <PageHeader
         title={
           <span className="flex items-center gap-2">
-            <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-              <ShoppingBasket className="size-4.5" />
+            <span className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm ring-2 ring-highlight/60">
+              <ShoppingBasket className="size-5" />
             </span>
-            {t('app.name')}
+            <span className="font-heading text-xl">{t('app.name')}</span>
           </span>
         }
         actions={
           <>
             <SyncIndicator />
+            <ThemeToggle />
             <Button variant="ghost" size="icon-lg" className="rounded-full" asChild aria-label={auth.account ? t('settings.account') : t('auth.signIn')}>
               <Link to={auth.account ? '/settings' : '/signin'}>
                 {auth.account ? (
@@ -82,7 +84,7 @@ export function DashboardPage() {
           </div>
         ) : lists.length === 0 ? (
           <EmptyState
-            icon={<ShoppingBasket />}
+            icon="🧺"
             title={t('dashboard.emptyTitle')}
             description={t('dashboard.emptyDescription')}
             action={<Button size="lg" className="mt-2 h-11 rounded-full px-6" onClick={() => setCreating(true)}><Plus /> {t('lists.new')}</Button>}
