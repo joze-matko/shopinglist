@@ -1,0 +1,95 @@
+name: Deploy
+
+# Manual only. The "production" environment should require a reviewer (Settings → Environments),
+# so nothing billable is created or changed without explicit approval.
+on:
+  workflow_dispatch:
+    inputs:
+      deployInfrastructure:
+        description: 'Apply Bicep (creates/updates Azure resources)'
+        type: boolean
+        default: false
+
+permissions:
+  id-token: write   # OIDC federation with Azure — no stored credentials
+  contents: read
+
+env:
+  RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Infrastructure (Bicep)
+        if: inputs.deployInfrastructure
+        env:
+          GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          BOOTSTRAP_ADMIN_EMAILS: ${{ secrets.BOOTSTRAP_ADMIN_EMAILS }}
+          AUTH_SIGNING_KEY: ${{ secrets.AUTH_SIGNING_KEY }}
+          VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ vars.VAPID_SUBJECT }}
+          BUDGET_ALERT_EMAIL: ${{ secrets.BUDGET_ALERT_EMAIL }}
+        run: |
+          az deployment group create -g "$RESOURCE_GROUP" -n "main-${GITHUB_RUN_ID}" \
+            -f infrastructure/bicep/main.bicep -p infrastructure/bicep/main.bicepparam --only-show-errors > /dev/null
+
+      - name: Read deployment outputs
+        id: out
+        run: |
+          name=$(az deployment group list -g "$RESOURCE_GROUP" --query "[?starts_with(name,'main-')]|sort_by(@,&properties.timestamp)[-1].name" -o tsv)
+          o() { az deployment group show -g "$RESOURCE_GROUP" -n "$name" --query "properties.outputs.$1.value" -o tsv; }
+          echo "functionApp=$(o functionAppName)" >> "$GITHUB_OUTPUT"
+          echo "apiOrigin=$(o apiOrigin)" >> "$GITHUB_OUTPUT"
+          echo "swa=$(o staticWebAppName)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Publish API
+        run: dotnet publish src/backend/ShoppingList.Api -c Release -o publish/api
+      - uses: Azure/functions-action@v1
+        with:
+          app-name: ${{ steps.out.outputs.functionApp }}
+          package: publish/api
+          sku: flexconsumption
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Build PWA
+        working-directory: src/frontend
+        env:
+          VITE_API_BASE_URL: ${{ steps.out.outputs.apiOrigin }}
+          VITE_GOOGLE_CLIENT_ID: ${{ vars.GOOGLE_CLIENT_ID }}
+          VITE_VAPID_PUBLIC_KEY: ${{ vars.VAPID_PUBLIC_KEY }}
+        run: |
+          npm ci
+          npm run build
+          sed -i "s#__API_ORIGIN__#${VITE_API_BASE_URL}#" dist/staticwebapp.config.json
+      - name: Static Web App deployment token
+        id: swa
+        run: |
+          token=$(az staticwebapp secrets list -n "${{ steps.out.outputs.swa }}" -g "$RESOURCE_GROUP" --query properties.apiKey -o tsv)
+          echo "::add-mask::$token"
+          echo "token=$token" >> "$GITHUB_OUTPUT"
+      - uses: Azure/static-web-apps-deploy@v1
+        with:
+          azure_static_web_apps_api_token: ${{ steps.swa.outputs.token }}
+          action: upload
+          app_location: src/frontend/dist
+          skip_app_build: true
+          skip_api_build: true
+
+      - name: Smoke test
+        run: curl -fsS "${{ steps.out.outputs.apiOrigin }}/api/health"
