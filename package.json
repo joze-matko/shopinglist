@@ -1,0 +1,26 @@
+{
+  "name": "shopping-list",
+  "private": true,
+  "description": "Shared shopping list PWA (Azure serverless). Root scripts for local development.",
+  "scripts": {
+    "azurite": "azurite --silent --skipApiVersionCheck --location .azurite --tableHost 127.0.0.1 --queueHost 127.0.0.1 --blobHost 127.0.0.1",
+    "api": "cd src/backend/ShoppingList.Api && func start --port 7071",
+    "web": "npm --prefix src/frontend run dev",
+    "dev": "concurrently -k -n azurite,api,web -c gray,blue,green \"npm:azurite\" \"npm:api\" \"npm:web\"",
+    "dev:secrets": "node scripts/dev-secrets.mjs",
+    "init": "dotnet run --project src/tools/ShoppingList.Tools -- init",
+    "seed": "dotnet run --project src/tools/ShoppingList.Tools -- seed",
+    "reset": "dotnet run --project src/tools/ShoppingList.Tools -- reset",
+    "backup": "dotnet run --project src/tools/ShoppingList.Tools -- backup",
+    "restore": "dotnet run --project src/tools/ShoppingList.Tools -- restore",
+    "test": "npm run test:web && npm run test:api",
+    "test:web": "npm --prefix src/frontend test",
+    "test:api": "dotnet test tests/backend/ShoppingList.Api.Tests",
+    "test:e2e": "npm --prefix src/frontend run test:e2e",
+    "build": "npm --prefix src/frontend run build && dotnet build src/backend/ShoppingList.Api -c Release"
+  },
+  "devDependencies": {
+    "azurite": "^3.35.0",
+    "concurrently": "^9.2.1"
+  }
+}

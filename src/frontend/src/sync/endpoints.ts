@@ -145,13 +145,13 @@ export const api = {
   unsubscribePush: (deviceId: string) => apiJson<void>(`push/subscriptions/${enc(deviceId)}`, { method: 'DELETE' }),
 
   admin: {
-    users: (continuation?: string) => apiJson<{ items: AdminUserDto[]; continuation: string | null }>(`admin/users${continuation ? `?continuation=${enc(continuation)}` : ''}`),
-    updateUser: (userId: string, patch: { status?: AdminUserDto['status']; role?: AdminUserDto['role'] }) => apiJson<void>(`admin/users/${enc(userId)}`, { method: 'PATCH', body: patch }),
-    allowlist: () => apiJson<AllowlistEntryDto[]>('admin/allowlist'),
-    addAllowlist: (email: string) => apiJson<AllowlistEntryDto>('admin/allowlist', { method: 'POST', body: { email } }),
-    removeAllowlist: (id: string) => apiJson<void>(`admin/allowlist/${enc(id)}`, { method: 'DELETE' }),
-    configuration: () => apiJson<AdminConfigDto>('admin/configuration'),
-    updateConfiguration: (patch: Partial<AdminConfigDto>) => apiJson<AdminConfigDto>('admin/configuration', { method: 'PATCH', body: patch }),
-    stats: () => apiJson<AdminStatsDto>('admin/stats'),
+    users: (continuation?: string) => apiJson<{ items: AdminUserDto[]; continuation: string | null }>(`manage/users${continuation ? `?continuation=${enc(continuation)}` : ''}`),
+    updateUser: (userId: string, patch: { status?: AdminUserDto['status']; role?: AdminUserDto['role'] }) => apiJson<void>(`manage/users/${enc(userId)}`, { method: 'PATCH', body: patch }),
+    allowlist: () => apiJson<AllowlistEntryDto[]>('manage/allowlist'),
+    addAllowlist: (email: string) => apiJson<AllowlistEntryDto>('manage/allowlist', { method: 'POST', body: { email } }),
+    removeAllowlist: (id: string) => apiJson<void>(`manage/allowlist/${enc(id)}`, { method: 'DELETE' }),
+    configuration: () => apiJson<AdminConfigDto>('manage/configuration'),
+    updateConfiguration: (patch: Partial<AdminConfigDto>) => apiJson<AdminConfigDto>('manage/configuration', { method: 'PATCH', body: patch }),
+    stats: () => apiJson<AdminStatsDto>('manage/stats'),
   },
 }

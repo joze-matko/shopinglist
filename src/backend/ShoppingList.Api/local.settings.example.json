@@ -1,0 +1,26 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "AZURE_FUNCTIONS_ENVIRONMENT": "Development",
+    "Storage__ConnectionString": "UseDevelopmentStorage=true",
+    "Auth__SigningKey": "REPLACE_WITH_BASE64_32_BYTES (npm run dev:secrets generates one)",
+    "Auth__GoogleClientId": "",
+    "Auth__DevAuthEnabled": "true",
+    "Auth__CookieSameSite": "Lax",
+    "Auth__CookieSecure": "false",
+    "Admin__BootstrapEmails": "ana@example.com",
+    "Cors__AllowedOrigins": "http://localhost:5173,http://localhost:4173",
+    "Push__Mode": "Mock",
+    "Push__VapidPublicKey": "",
+    "Push__VapidPrivateKey": "",
+    "Push__VapidSubject": "mailto:admin@example.com",
+    "Backup__Enabled": "false"
+  },
+  "Host": {
+    "LocalHttpPort": 7071,
+    "CORS": "http://localhost:5173,http://localhost:4173",
+    "CORSCredentials": true
+  }
+}
