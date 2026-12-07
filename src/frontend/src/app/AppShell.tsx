@@ -21,26 +21,24 @@ export function AppShell() {
   return (
     <div className="flex min-h-dvh flex-col bg-background">
       <SessionBanner />
-      <main className={cn('flex-1', !hideNav && 'pb-[calc(4.5rem+env(safe-area-inset-bottom))]')}>
+      <main className={cn('flex-1', !hideNav && 'pb-[calc(49px+1rem+env(safe-area-inset-bottom))]')}>
         <Outlet />
       </main>
       {!hideNav && (
-        <nav className="fixed inset-x-0 bottom-0 z-30 border-t border-border/60 bg-background/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl" aria-label={t('nav.main')}>
-          <div className="mx-auto grid h-16 max-w-2xl grid-cols-4">
+        <nav className="fixed inset-x-0 bottom-0 z-30 border-t-[0.5px] border-border bg-bar pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150" aria-label={t('nav.main')}>
+          <div className="mx-auto grid h-[49px] max-w-2xl grid-cols-4">
             {NAV.map(({ to, icon: Icon, label, end }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={end}
                 className={({ isActive }) =>
-                  cn('flex flex-col items-center justify-center gap-0.5 text-[11px] font-medium transition-colors', isActive ? 'text-primary' : 'text-muted-foreground hover:text-foreground')
+                  cn('flex flex-col items-center justify-center gap-[3px] pt-1 text-[10px] font-medium tracking-[0.01em] transition-colors active:opacity-60', isActive ? 'text-primary' : 'text-muted-foreground')
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <span className={cn('flex h-7 w-14 items-center justify-center rounded-full transition-colors', isActive && 'bg-primary/12')}>
-                      <Icon className="size-5" />
-                    </span>
+                    <Icon className="size-[25px]" strokeWidth={isActive ? 2.3 : 1.8} />
                     {t(label)}
                   </>
                 )}

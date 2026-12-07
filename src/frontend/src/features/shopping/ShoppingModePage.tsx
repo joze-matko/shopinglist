@@ -91,7 +91,7 @@ export function ShoppingModePage() {
           {groups.open.map((g) => (
             <section key={g.category.id}>
               <h3 className="mb-1 px-2 text-sm font-semibold text-muted-foreground">{categoryName(g.category, t)}</h3>
-              <div className="divide-y divide-border/60 overflow-hidden rounded-2xl border bg-card">
+              <div className="ios-group">
                 {g.items.map((i) => <ItemRow key={i.id} item={i} currency={list.currency} onToggle={() => toggle(i)} large />)}
               </div>
             </section>

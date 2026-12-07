@@ -19,7 +19,7 @@ export function InstallPage() {
         ) : prompt ? (
           <Button size="lg" className="h-12" onClick={() => void promptInstall()}><Download /> {t('install.install')}</Button>
         ) : null}
-        <section className="rounded-2xl border bg-card p-4">
+        <section className="rounded-xl bg-card p-4">
           <h2 className="mb-2 font-semibold">iPhone / iPad (Safari)</h2>
           <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
             <li>{t('install.ios1')}</li>
@@ -27,14 +27,14 @@ export function InstallPage() {
             <li>{t('install.ios3')}</li>
           </ol>
         </section>
-        <section className="rounded-2xl border bg-card p-4">
+        <section className="rounded-xl bg-card p-4">
           <h2 className="mb-2 font-semibold">Android (Chrome, Edge, Samsung Internet)</h2>
           <ol className="list-decimal space-y-1 pl-5 text-muted-foreground">
             <li>{t('install.android1')}</li>
             <li>{t('install.android2')}</li>
           </ol>
         </section>
-        <section className="rounded-2xl border bg-card p-4">
+        <section className="rounded-xl bg-card p-4">
           <h2 className="mb-2 font-semibold">{t('install.desktop')}</h2>
           <p className="text-muted-foreground">{t('install.desktop1')}</p>
         </section>

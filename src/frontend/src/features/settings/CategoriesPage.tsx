@@ -42,7 +42,7 @@ export function CategoriesPage() {
           <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={40} placeholder={t('categories.newPlaceholder')} className="h-11" />
           <Button type="submit" size="lg" className="h-11" disabled={!name.trim()}><Plus /> {t('common.add')}</Button>
         </form>
-        <div className="divide-y rounded-2xl border bg-card">
+        <div className="ios-group">
           {categories.map((c, i) => (
             <div key={c.id} className="flex items-center gap-2 px-3 py-2">
               <span className="w-6 text-center text-lg leading-none" aria-hidden="true">{categoryEmoji(c.id)}</span>

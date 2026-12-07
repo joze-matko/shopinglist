@@ -59,7 +59,7 @@ export function ProductHistoryPage() {
           </Tabs>
         )}
         {products?.length === 0 && <EmptyState icon="🍅" title={t('products.emptyTitle')} description={t('products.emptyDescription')} />}
-        <div className="divide-y overflow-hidden rounded-2xl border bg-card">
+        <div className="ios-group">
           {shown.map((p) => {
             const cat = categories.find((c) => c.id === p.categoryId)
             return (

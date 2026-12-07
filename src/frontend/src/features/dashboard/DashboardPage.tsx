@@ -2,10 +2,11 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ChevronDown, Clock, Home, Plus, ShoppingBasket, UserRound } from 'lucide-react'
+import { ChevronDown, CirclePlus, Home, Plus, UserRound } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { SyncIndicator } from '@/components/common/SyncIndicator'
 import { EmptyState } from '@/components/common/EmptyState'
+import { BottomToolbar, ToolbarButton } from '@/components/common/BottomToolbar'
 import { AppIcon } from '@/components/common/AppIcon'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
@@ -50,14 +51,7 @@ export function DashboardPage() {
   return (
     <>
       <PageHeader
-        title={
-          <span className="flex items-center gap-2">
-            <span className="flex size-9 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-sm ring-2 ring-highlight/60">
-              <ShoppingBasket className="size-5" />
-            </span>
-            <span className="font-heading text-xl">{t('app.name')}</span>
-          </span>
-        }
+        title={t('app.name')}
         actions={
           <>
             <SyncIndicator />
@@ -65,38 +59,38 @@ export function DashboardPage() {
             <Button variant="ghost" size="icon-lg" className="rounded-full" asChild aria-label={auth.account ? t('settings.account') : t('auth.signIn')}>
               <Link to={auth.account ? '/settings' : '/signin'}>
                 {auth.account ? (
-                  <span className="flex size-8 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary">{auth.account.displayName.slice(0, 1).toUpperCase()}</span>
+                  <span className="flex size-[30px] items-center justify-center rounded-full bg-gradient-to-b from-muted-foreground/70 to-muted-foreground text-[13px] font-semibold text-white">{auth.account.displayName.slice(0, 1).toUpperCase()}</span>
                 ) : (
-                  <UserRound className="size-5" />
+                  <UserRound className="size-6" />
                 )}
               </Link>
             </Button>
           </>
         }
       />
-      <div className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-4">
+      <div className="mx-auto flex max-w-2xl flex-col gap-7 px-4 pt-2 pb-4">
         <InstallBanner />
         {auth.status === 'signed-in' && <PendingInvitations />}
 
         {lists === undefined ? (
-          <div className="grid gap-3">
-            {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[74px] rounded-2xl" />)}
+          <div className="ios-group [--ios-inset:60px]">
+            {[0, 1, 2].map((i) => <div key={i} className="flex h-[60px] items-center gap-3 px-4"><Skeleton className="size-8 rounded-[8px]" /><Skeleton className="h-4 flex-1" /></div>)}
           </div>
         ) : lists.length === 0 ? (
           <EmptyState
             icon="🧺"
             title={t('dashboard.emptyTitle')}
             description={t('dashboard.emptyDescription')}
-            action={<Button size="lg" className="mt-2 h-11 rounded-full px-6" onClick={() => setCreating(true)}><Plus /> {t('lists.new')}</Button>}
+            action={<Button size="lg" className="h-11 rounded-full px-6 text-[17px]" onClick={() => setCreating(true)}><Plus /> {t('lists.new')}</Button>}
           />
         ) : (
           <>
             {groups.recent.length > 1 && (
               <section>
-                <h2 className="mb-2 flex items-center gap-1.5 text-sm font-medium text-muted-foreground"><Clock className="size-4" /> {t('dashboard.recent')}</h2>
+                <h2 className="ios-section-header">{t('dashboard.recent')}</h2>
                 <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
                   {groups.recent.map((l) => (
-                    <Link key={l.id} to={`/lists/${l.id}`} className="flex shrink-0 items-center gap-2 rounded-full border bg-card py-1.5 pr-4 pl-1.5 text-sm font-medium shadow-xs">
+                    <Link key={l.id} to={`/lists/${l.id}`} className="flex shrink-0 items-center gap-2 rounded-full bg-card py-1.5 pr-4 pl-1.5 text-[15px] font-medium active:bg-muted/60">
                       <span className="flex size-7 items-center justify-center rounded-full text-white" style={{ background: l.colour }}><AppIcon name={l.icon} className="size-3.5" /></span>
                       {l.name}
                     </Link>
@@ -104,36 +98,37 @@ export function DashboardPage() {
                 </div>
               </section>
             )}
-            <section className="grid gap-2.5">
-              <h2 className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground"><UserRound className="size-4" /> {t('dashboard.myLists')}</h2>
-              {groups.personal.length === 0 ? <p className="text-sm text-muted-foreground">{t('dashboard.noPersonal')}</p> : groups.personal.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}
+            <section>
+              <h2 className="ios-section-header">{t('dashboard.myLists')}</h2>
+              {groups.personal.length === 0 ? (
+                <p className="px-4 text-[15px] text-muted-foreground">{t('dashboard.noPersonal')}</p>
+              ) : (
+                <div className="ios-group [--ios-inset:60px]">{groups.personal.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}</div>
+              )}
             </section>
             {groups.byHousehold.map((g) => (
-              <section key={g.id} className="grid gap-2.5">
-                <h2 className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground"><Home className="size-4" /> {g.name}</h2>
-                {g.lists.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}
+              <section key={g.id}>
+                <h2 className="ios-section-header flex items-center gap-1.5"><Home className="size-3.5" /> {g.name}</h2>
+                <div className="ios-group [--ios-inset:60px]">{g.lists.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}</div>
               </section>
             ))}
             {groups.archived.length > 0 && (
-              <section className="grid gap-2.5">
-                <button className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground" onClick={() => setShowArchived((v) => !v)}>
-                  <ChevronDown className={`size-4 transition-transform ${showArchived ? '' : '-rotate-90'}`} /> {t('dashboard.archived', { count: groups.archived.length })}
+              <section>
+                <button className="ios-section-header flex items-center gap-1" onClick={() => setShowArchived((v) => !v)}>
+                  <ChevronDown className={`size-3.5 transition-transform ${showArchived ? '' : '-rotate-90'}`} /> {t('dashboard.archived', { count: groups.archived.length })}
                 </button>
-                {showArchived && groups.archived.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}
+                {showArchived && <div className="ios-group [--ios-inset:60px]">{groups.archived.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}</div>}
               </section>
             )}
           </>
         )}
       </div>
       {lists && lists.length > 0 && (
-        <Button
-          size="lg"
-          onClick={() => setCreating(true)}
-          className="fixed right-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-20 h-14 rounded-2xl px-5 text-base shadow-lg shadow-primary/25"
-          data-testid="create-list"
-        >
-          <Plus className="size-5" /> {t('lists.new')}
-        </Button>
+        <BottomToolbar>
+          <ToolbarButton onClick={() => setCreating(true)} data-testid="create-list" icon={<CirclePlus className="fill-primary text-primary-foreground" strokeWidth={2.2} />}>
+            {t('lists.new')}
+          </ToolbarButton>
+        </BottomToolbar>
       )}
       <ListFormDialog open={creating} onOpenChange={setCreating} />
     </>

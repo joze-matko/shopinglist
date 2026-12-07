@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useNavigate, useParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { CheckCheck, ChevronDown, MoreVertical, Pencil, ShoppingCart, Trash2, UserPlus, Users } from 'lucide-react'
+import { CheckCheck, ChevronDown, Ellipsis, Pencil, ShoppingCart, Trash2, UserPlus, Users } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
 import { SyncIndicator } from '@/components/common/SyncIndicator'
@@ -18,7 +18,6 @@ import { authStore } from '@/auth/session'
 import { useStore } from '@/lib/store'
 import { formatMoney } from '@/lib/money'
 import { currentLocale } from '@/i18n'
-import { AppIcon } from '@/components/common/AppIcon'
 import { categoryName } from '@/features/settings/categoryName'
 import { CompleteTripDialog } from '@/features/shopping/CompleteTripDialog'
 import { ShareSheet } from '@/features/sharing/ShareSheet'
@@ -27,6 +26,7 @@ import { ItemEditSheet } from './ItemEditSheet'
 import { ItemRow } from './ItemRow'
 import { ListFormDialog } from './ListFormDialog'
 import { categoryEmoji } from '@/data/categories'
+import { BottomToolbar, ToolbarButton } from '@/components/common/BottomToolbar'
 import { groupItems } from './grouping'
 
 export function ListPage() {
@@ -85,12 +85,8 @@ export function ListPage() {
     <>
       <PageHeader
         back="/"
-        title={
-          <span className="flex items-center gap-2">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg text-white" style={{ background: list.colour }}><AppIcon name={list.icon} className="size-4" /></span>
-            <span className="truncate">{list.name}</span>
-          </span>
-        }
+        large
+        title={<span style={{ color: list.colour }}>{list.name}</span>}
         actions={
           <>
             <SyncIndicator />
@@ -101,7 +97,7 @@ export function ListPage() {
             )}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="ghost" size="icon-lg" className="rounded-full" aria-label={t('common.more')}><MoreVertical className="size-5" /></Button>
+                <Button variant="ghost" size="icon-lg" className="rounded-full" aria-label={t('common.more')}><Ellipsis className="size-6" /></Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 {!readOnly && <DropdownMenuItem onClick={() => setEditList(true)}><Pencil /> {t('lists.edit')}</DropdownMenuItem>}
@@ -117,16 +113,16 @@ export function ListPage() {
           </>
         }
       >
-        <div className="mx-auto h-1 max-w-2xl bg-muted">
+        <div className="mx-auto h-[2px] max-w-2xl bg-transparent">
           <div className="h-full transition-[width] duration-500" style={{ width: `${total ? (done / total) * 100 : 0}%`, background: list.colour }} />
         </div>
       </PageHeader>
 
-      <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-4">
+      <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-1 pb-4">
         {!readOnly && <AddItemBar listId={list.id} items={items} />}
         {readOnly && <p className="rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">{t('lists.viewerNotice')}</p>}
 
-        <div className="flex items-center justify-between text-sm text-muted-foreground">
+        <div className="flex items-center justify-between px-1 text-[13px] text-muted-foreground">
           <span>{t('lists.progress', { done, total })}</span>
           {estimate > 0 && <span>{t('lists.estimate', { amount: formatMoney(estimate, list.currency, locale) })}</span>}
         </div>
@@ -137,31 +133,26 @@ export function ListPage() {
           <div className="flex flex-col gap-5">
             {groups.open.map((g) => (
               <section key={g.category.id}>
-                <h3 className="mb-1.5 flex items-center gap-2 px-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase">
-                  <span className="text-base leading-none" aria-hidden="true">{categoryEmoji(g.category.id)}</span>
+                <h3 className="ios-section-header flex items-center gap-1.5">
+                  <span className="text-[15px] leading-none" aria-hidden="true">{categoryEmoji(g.category.id)}</span>
                   {categoryName(g.category, t)}
-                  <span className="font-normal">{g.items.length}</span>
+                  <span className="ml-auto tabular-nums">{g.items.length}</span>
                 </h3>
-                <div className="divide-y divide-border/60 overflow-hidden rounded-2xl border border-border/70 bg-card shadow-xs">
+                <div className="ios-group [--ios-inset:52px]">
                   {g.items.map((i) => <ItemRow key={i.id} item={i} currency={list.currency} onToggle={() => toggle(i)} onOpen={() => setEditing(i)} readOnly={readOnly} />)}
                 </div>
               </section>
             ))}
             {groups.purchased.length > 0 && (
               <section>
-                <button className="mb-1.5 flex w-full items-center gap-1 px-1 text-xs font-semibold tracking-wide text-muted-foreground uppercase" onClick={() => setShowPurchased((v) => !v)}>
-                  <ChevronDown className={`size-4 transition-transform ${showPurchased ? '' : '-rotate-90'}`} />
+                <button className="ios-section-header flex w-full items-center gap-1" onClick={() => setShowPurchased((v) => !v)}>
+                  <ChevronDown className={`size-3.5 transition-transform ${showPurchased ? '' : '-rotate-90'}`} />
                   {t('items.purchasedSection', { count: groups.purchased.length })}
                 </button>
                 {showPurchased && (
-                  <div className="divide-y divide-border/40 rounded-2xl border border-dashed border-border/70">
+                  <div className="ios-group [--ios-inset:52px]">
                     {groups.purchased.map((i) => <ItemRow key={i.id} item={i} currency={list.currency} onToggle={() => toggle(i)} onOpen={() => setEditing(i)} readOnly={readOnly} />)}
                   </div>
-                )}
-                {!readOnly && (
-                  <Button variant="secondary" className="mt-3 h-11 w-full rounded-xl" onClick={() => setCompleting(true)}>
-                    <CheckCheck /> {t('trip.complete')}
-                  </Button>
                 )}
               </section>
             )}
@@ -170,14 +161,14 @@ export function ListPage() {
       </div>
 
       {total > 0 && !readOnly && (
-        <Button
-          size="lg"
-          onClick={() => navigate(`/lists/${list.id}/shop`)}
-          className="fixed right-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-20 h-14 rounded-2xl px-5 text-base shadow-lg shadow-primary/25"
-          data-testid="start-shopping"
-        >
-          <ShoppingCart className="size-5" /> {t('shopping.start')}
-        </Button>
+        <BottomToolbar>
+          <ToolbarButton onClick={() => setCompleting(true)} disabled={done === 0} className="font-normal" icon={<CheckCheck />}>
+            {t('trip.complete')}
+          </ToolbarButton>
+          <ToolbarButton onClick={() => navigate(`/lists/${list.id}/shop`)} data-testid="start-shopping" icon={<ShoppingCart />}>
+            {t('shopping.start')}
+          </ToolbarButton>
+        </BottomToolbar>
       )}
 
       <ItemEditSheet item={editing} currency={list.currency} onClose={() => setEditing(null)} readOnly={readOnly} />

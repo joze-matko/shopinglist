@@ -27,7 +27,7 @@ export function PendingInvitations() {
   if (!q.data?.length) return null
   return (
     <section className="grid gap-2">
-      <h2 className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground"><Mail className="size-4" /> {t('invitations.pending')}</h2>
+      <h2 className="ios-section-header flex items-center gap-1.5"><Mail className="size-4" /> {t('invitations.pending')}</h2>
       {q.data.map((i) => (
         <div key={i.key} className="flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-3">
           <div className="min-w-0 flex-1 text-sm">

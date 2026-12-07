@@ -58,7 +58,7 @@ export function NotificationSettingsPage() {
     <>
       <PageHeader title={t('notifications.title')} back="/settings" />
       <div className="mx-auto grid max-w-2xl gap-4 px-4 py-4">
-        <div className="flex items-center gap-3 rounded-2xl border bg-card p-4">
+        <div className="flex items-center gap-3 rounded-xl bg-card p-4">
           <BellRing className="size-6 text-primary" />
           <div className="flex-1">
             <div className="font-medium">{t('notifications.thisDevice')}</div>
@@ -70,14 +70,14 @@ export function NotificationSettingsPage() {
 
         {!n ? <Skeleton className="h-60 rounded-2xl" /> : (
           <>
-            <div className="divide-y rounded-2xl border bg-card">
+            <div className="ios-group">
               <Row label={t('notifications.all')} checked={n.enabled} onChange={(v) => update({ enabled: v })} />
               {TOGGLES.map((k) => <Row key={k} label={t(`notifications.types.${k}`)} checked={n[k]} disabled={!n.enabled} onChange={(v) => update({ [k]: v })} />)}
             </div>
             {lists.length > 0 && (
               <>
                 <h2 className="mt-2 text-sm font-medium text-muted-foreground">{t('notifications.perList')}</h2>
-                <div className="divide-y rounded-2xl border bg-card">
+                <div className="ios-group">
                   {lists.map((l) => (
                     <Row key={l.id} label={l.name} checked={!n.mutedLists.includes(l.id)} disabled={!n.enabled} onChange={(v) => update({ mutedLists: v ? n.mutedLists.filter((x) => x !== l.id) : [...n.mutedLists, l.id] })} />
                   ))}

@@ -58,10 +58,10 @@ export function AddItemBar({ listId, items }: { listId: string; items: ShoppingI
           maxLength={LIMITS.itemName + 12}
           enterKeyHint="done"
           autoComplete="off"
-          className="h-12 rounded-xl bg-card text-base shadow-xs"
+          className="h-11 rounded-[10px] border-0 bg-card text-[17px] shadow-none dark:bg-card"
           data-testid="add-item-input"
         />
-        <Button type="submit" size="icon-lg" className="size-12 shrink-0 rounded-xl" aria-label={t('items.add')} disabled={!parsed.name}>
+        <Button type="submit" size="icon-lg" className="size-11 shrink-0 rounded-[10px]" aria-label={t('items.add')} disabled={!parsed.name}>
           <Plus className="size-6" />
         </Button>
       </form>

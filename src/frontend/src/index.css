@@ -2,17 +2,18 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
-@import "@fontsource-variable/fraunces/soft.css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: 'Fraunces Variable', Georgia, serif;
+    --font-heading: var(--font-sans);
+    --color-bar: var(--bar);
     --color-success: var(--success);
     --color-success-foreground: var(--success-foreground);
     --color-highlight: var(--highlight);
     --color-highlight-foreground: var(--highlight-foreground);
-    --font-sans: 'Geist Variable', sans-serif;
+    /* SF Pro on Apple devices; Geist (similar metrics) elsewhere. */
+    --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Geist Variable', system-ui, sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -53,83 +54,85 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Light: "farmers' market" — cream paper, tomato, basil, saffron, espresso text. */
+/* iOS-style system colours with a warm tint: grouped background, white cells, tomato accent, iOS green for "done". */
 :root {
-    --background: oklch(0.975 0.014 85);
-    --foreground: oklch(0.27 0.03 45);
-    --card: oklch(0.995 0.006 85);
-    --card-foreground: oklch(0.27 0.03 45);
-    --popover: oklch(0.995 0.006 85);
-    --popover-foreground: oklch(0.27 0.03 45);
-    --primary: oklch(0.6 0.19 33);
-    --primary-foreground: oklch(0.985 0.01 85);
-    --secondary: oklch(0.94 0.03 80);
-    --secondary-foreground: oklch(0.32 0.04 45);
-    --muted: oklch(0.945 0.018 80);
-    --muted-foreground: oklch(0.5 0.03 50);
-    --accent: oklch(0.93 0.04 80);
-    --accent-foreground: oklch(0.3 0.04 45);
-    --destructive: oklch(0.55 0.22 27);
-    --border: oklch(0.89 0.025 75);
-    --input: oklch(0.88 0.025 75);
-    --ring: oklch(0.6 0.19 33);
-    --success: oklch(0.55 0.13 135);
-    --success-foreground: oklch(0.985 0.01 85);
-    --highlight: oklch(0.82 0.15 80);
+    --background: oklch(0.962 0.004 80);
+    --foreground: oklch(0.2 0.004 60);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.2 0.004 60);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.2 0.004 60);
+    --primary: oklch(0.62 0.19 33);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.93 0.004 80);
+    --secondary-foreground: oklch(0.2 0.004 60);
+    --muted: oklch(0.935 0.004 80);
+    --muted-foreground: oklch(0.56 0.008 70);
+    --accent: oklch(0.93 0.006 80);
+    --accent-foreground: oklch(0.2 0.004 60);
+    --destructive: oklch(0.63 0.24 27);
+    --border: oklch(0.86 0.004 80);
+    --input: oklch(0.9 0.004 80);
+    --ring: oklch(0.62 0.19 33);
+    --success: oklch(0.72 0.19 145);
+    --success-foreground: oklch(0.99 0 0);
+    --highlight: oklch(0.82 0.16 80);
     --highlight-foreground: oklch(0.3 0.06 60);
-    --chart-1: oklch(0.6 0.19 33);
-    --chart-2: oklch(0.55 0.13 135);
-    --chart-3: oklch(0.78 0.15 80);
-    --chart-4: oklch(0.45 0.12 350);
-    --chart-5: oklch(0.5 0.1 250);
-    --radius: 0.875rem;
-    --sidebar: oklch(0.96 0.018 82);
-    --sidebar-foreground: oklch(0.27 0.03 45);
-    --sidebar-primary: oklch(0.6 0.19 33);
-    --sidebar-primary-foreground: oklch(0.985 0.01 85);
-    --sidebar-accent: oklch(0.93 0.04 80);
-    --sidebar-accent-foreground: oklch(0.3 0.04 45);
-    --sidebar-border: oklch(0.89 0.025 75);
-    --sidebar-ring: oklch(0.6 0.19 33);
+    --chart-1: oklch(0.62 0.19 33);
+    --chart-2: oklch(0.72 0.19 145);
+    --chart-3: oklch(0.82 0.16 80);
+    --chart-4: oklch(0.6 0.2 300);
+    --chart-5: oklch(0.6 0.15 250);
+    --radius: 0.75rem;
+    --sidebar: oklch(0.962 0.004 80);
+    --sidebar-foreground: oklch(0.2 0.004 60);
+    --sidebar-primary: oklch(0.62 0.19 33);
+    --sidebar-primary-foreground: oklch(0.99 0 0);
+    --sidebar-accent: oklch(0.93 0.006 80);
+    --sidebar-accent-foreground: oklch(0.2 0.004 60);
+    --sidebar-border: oklch(0.86 0.004 80);
+    --sidebar-ring: oklch(0.62 0.19 33);
+    --bar: oklch(0.975 0.003 80 / 0.82);
 }
 
-/* Dark: "espresso kitchen" — roasted brown surfaces, warm cream text, brighter tomato and basil. */
+/* iOS dark: true-black background, elevated #1C1C1E-style cells. */
 .dark {
-    --background: oklch(0.19 0.014 50);
-    --foreground: oklch(0.94 0.02 80);
-    --card: oklch(0.235 0.017 50);
-    --card-foreground: oklch(0.94 0.02 80);
-    --popover: oklch(0.25 0.018 50);
-    --popover-foreground: oklch(0.94 0.02 80);
-    --primary: oklch(0.7 0.17 38);
-    --primary-foreground: oklch(0.2 0.03 40);
-    --secondary: oklch(0.3 0.02 55);
-    --secondary-foreground: oklch(0.94 0.02 80);
-    --muted: oklch(0.28 0.018 55);
-    --muted-foreground: oklch(0.73 0.03 70);
-    --accent: oklch(0.3 0.025 55);
-    --accent-foreground: oklch(0.94 0.02 80);
-    --destructive: oklch(0.68 0.19 25);
-    --border: oklch(0.95 0.03 80 / 10%);
-    --input: oklch(0.95 0.03 80 / 16%);
-    --ring: oklch(0.7 0.17 38);
-    --success: oklch(0.72 0.15 135);
-    --success-foreground: oklch(0.2 0.03 135);
-    --highlight: oklch(0.8 0.14 80);
+    --background: oklch(0 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.215 0.004 60);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.255 0.004 60);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.7 0.18 36);
+    --primary-foreground: oklch(0.99 0 0);
+    --secondary: oklch(0.29 0.004 60);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.27 0.004 60);
+    --muted-foreground: oklch(0.66 0.008 70);
+    --accent: oklch(0.29 0.004 60);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.67 0.22 25);
+    --border: oklch(0.34 0.004 60);
+    --input: oklch(0.29 0.004 60);
+    --ring: oklch(0.7 0.18 36);
+    --success: oklch(0.76 0.2 146);
+    --success-foreground: oklch(0.99 0 0);
+    --highlight: oklch(0.83 0.16 82);
     --highlight-foreground: oklch(0.22 0.04 60);
-    --chart-1: oklch(0.7 0.17 38);
-    --chart-2: oklch(0.72 0.15 135);
-    --chart-3: oklch(0.8 0.14 80);
-    --chart-4: oklch(0.65 0.13 350);
-    --chart-5: oklch(0.68 0.1 250);
-    --sidebar: oklch(0.22 0.016 50);
-    --sidebar-foreground: oklch(0.94 0.02 80);
-    --sidebar-primary: oklch(0.7 0.17 38);
-    --sidebar-primary-foreground: oklch(0.2 0.03 40);
-    --sidebar-accent: oklch(0.3 0.025 55);
-    --sidebar-accent-foreground: oklch(0.94 0.02 80);
-    --sidebar-border: oklch(0.95 0.03 80 / 10%);
-    --sidebar-ring: oklch(0.7 0.17 38);
+    --chart-1: oklch(0.7 0.18 36);
+    --chart-2: oklch(0.76 0.2 146);
+    --chart-3: oklch(0.83 0.16 82);
+    --chart-4: oklch(0.68 0.19 300);
+    --chart-5: oklch(0.68 0.14 250);
+    --sidebar: oklch(0.215 0.004 60);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.7 0.18 36);
+    --sidebar-primary-foreground: oklch(0.99 0 0);
+    --sidebar-accent: oklch(0.29 0.004 60);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(0.34 0.004 60);
+    --sidebar-ring: oklch(0.7 0.18 36);
+    --bar: oklch(0.16 0.003 60 / 0.82);
 }
 
 @layer base {
@@ -144,19 +147,37 @@
   body {
     @apply bg-background text-foreground antialiased;
     overscroll-behavior-y: none;
-    /* Faint linen dot pattern: a kitchen-paper feel without images. */
-    background-image: radial-gradient(circle at 1px 1px, color-mix(in oklch, var(--foreground) 5%, transparent) 1px, transparent 0);
-    background-size: 22px 22px;
-    background-attachment: fixed;
-  }
-  h1, h2, .font-heading {
-    font-family: var(--font-heading);
-    font-variation-settings: "SOFT" 100, "opsz" 36;
+    font-size: 17px;
     letter-spacing: -0.01em;
   }
+
   button, [role='button'], a {
     touch-action: manipulation;
   }
+}
+
+/* iOS inset-grouped list: white rounded group, hairline separators inset from the leading edge (--ios-inset). */
+@utility ios-group {
+  background-color: var(--card);
+  border-radius: 12px;
+  overflow: hidden;
+  & > * + * {
+    background-image: linear-gradient(var(--border), var(--border));
+    background-size: calc(100% - var(--ios-inset, 16px)) 0.5px;
+    background-position: right top;
+    background-repeat: no-repeat;
+  }
+}
+
+/* iOS grouped-section header: small uppercase secondary label. */
+@utility ios-section-header {
+  padding-inline: 16px;
+  padding-bottom: 6px;
+  font-size: 13px;
+  line-height: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0;
+  color: var(--muted-foreground);
 }
 
 @utility pb-safe {

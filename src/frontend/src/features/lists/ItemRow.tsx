@@ -18,7 +18,7 @@ export function ItemRow({ item, currency, onToggle, onOpen, large = false, readO
   const locale = currentLocale()
   const showQty = !(item.quantityMilli === 1000 && item.unit === 'pcs')
   return (
-    <div className={cn('flex items-center gap-1 rounded-xl bg-card transition-colors', large ? 'min-h-16' : 'min-h-13', item.isPurchased && 'bg-transparent')} data-testid="item-row" data-purchased={item.isPurchased}>
+    <div className={cn('flex items-center gap-1 bg-card transition-colors active:bg-muted/60', large ? 'min-h-16 rounded-xl' : 'min-h-11')} data-testid="item-row" data-purchased={item.isPurchased}>
       <button
         type="button"
         role="checkbox"
@@ -28,13 +28,13 @@ export function ItemRow({ item, currency, onToggle, onOpen, large = false, readO
         onClick={onToggle}
         className={cn('flex shrink-0 items-center justify-center self-stretch', large ? 'w-16' : 'w-13')}
       >
-        <span className={cn('flex items-center justify-center rounded-full border-2 transition-all', large ? 'size-8' : 'size-6', item.isPurchased ? 'border-success bg-success text-success-foreground scale-95' : 'border-muted-foreground/40 hover:border-success/70')}>
+        <span className={cn('flex items-center justify-center rounded-full border-[1.5px] transition-all', large ? 'size-8' : 'size-[22px]', item.isPurchased ? 'border-success bg-success text-success-foreground scale-95' : 'border-muted-foreground/40 hover:border-success/70')}>
           {item.isPurchased && <Check className={large ? 'size-5' : 'size-4'} strokeWidth={3} />}
         </span>
       </button>
       <button type="button" onClick={onOpen ?? onToggle} className="flex min-w-0 flex-1 items-center gap-2 self-stretch py-2 pr-3 text-left">
         <span className="min-w-0 flex-1">
-          <span className={cn('block truncate', large ? 'text-lg font-medium' : 'text-base', item.isPurchased && 'text-muted-foreground line-through decoration-2')}>
+          <span className={cn('block truncate', large ? 'text-lg font-medium' : 'text-[17px]', item.isPurchased && 'text-muted-foreground')}>
             {item.priority === 1 && !item.isPurchased && <Flag className="mr-1 inline size-3.5 -translate-y-px fill-rose-500 text-rose-500" />}
             {item.name}
           </span>
@@ -43,7 +43,7 @@ export function ItemRow({ item, currency, onToggle, onOpen, large = false, readO
           )}
         </span>
         {showQty && (
-          <span className={cn('shrink-0 rounded-md bg-muted px-2 py-0.5 tabular-nums text-muted-foreground', large ? 'text-base' : 'text-sm')}>
+          <span className={cn('shrink-0 tabular-nums text-muted-foreground', large ? 'text-base' : 'text-[15px]')}>
             {formatQuantity(item.quantityMilli, locale)} {t(`units.${item.unit}`, item.unit)}
           </span>
         )}

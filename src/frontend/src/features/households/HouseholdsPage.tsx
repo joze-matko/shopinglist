@@ -95,7 +95,7 @@ function HouseholdCard({ household, onChanged }: { household: HouseholdDto; onCh
   }
 
   return (
-    <div className="grid gap-3 rounded-2xl border bg-card p-4 shadow-xs">
+    <div className="grid gap-3 rounded-xl bg-card p-4">
       <div className="flex items-center gap-3">
         <span className="flex size-10 items-center justify-center rounded-xl bg-primary/10 text-primary"><Home className="size-5" /></span>
         <div className="flex-1">

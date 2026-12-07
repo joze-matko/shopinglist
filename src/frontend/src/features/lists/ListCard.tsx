@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Archive, ArchiveRestore, Copy, MoreVertical, Pencil, Star, Trash2, Users } from 'lucide-react'
+import { Archive, ArchiveRestore, ChevronRight, Copy, Ellipsis, Pencil, Star, Trash2, Users } from 'lucide-react'
 import { toast } from 'sonner'
 import { AppIcon } from '@/components/common/AppIcon'
 import { ConfirmDialog } from '@/components/common/ConfirmDialog'
@@ -22,35 +22,31 @@ export function ListCard({ list, memberCount }: { list: ShoppingList; memberCoun
   const isOwner = list.role === 'owner'
 
   return (
-    <div className="group relative flex items-center gap-3 rounded-2xl border border-border/70 bg-card p-3 shadow-xs transition-shadow hover:shadow-md" data-testid="list-card">
-      <Link to={`/lists/${list.id}`} className="absolute inset-0 rounded-2xl" aria-label={list.name} />
-      <div className="flex size-12 shrink-0 items-center justify-center rounded-xl text-white" style={{ background: list.colour }}>
-        <AppIcon name={list.icon} className="size-6" />
+    <div className="relative flex min-h-[60px] items-center gap-3 bg-card pr-2 pl-4 transition-colors active:bg-muted/60" data-testid="list-card">
+      <Link to={`/lists/${list.id}`} className="absolute inset-0" aria-label={list.name} />
+      <div className="flex size-8 shrink-0 items-center justify-center rounded-[8px] text-white" style={{ background: list.colour }}>
+        <AppIcon name={list.icon} className="size-[18px]" />
       </div>
-      <div className="min-w-0 flex-1">
+      <div className="min-w-0 flex-1 py-2">
         <div className="flex items-center gap-1.5">
-          <span className="font-heading truncate text-lg font-semibold">{list.name}</span>
-          {list.isFavourite && <Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" />}
+          <span className="truncate text-[17px]">{list.name}</span>
+          {list.isFavourite && <Star className="size-3.5 shrink-0 fill-highlight text-highlight" />}
           {memberCount > 1 && (
-            <span className="flex shrink-0 items-center gap-0.5 text-xs text-muted-foreground">
+            <span className="flex shrink-0 items-center gap-0.5 text-[13px] text-muted-foreground">
               <Users className="size-3.5" />
               {memberCount}
             </span>
           )}
         </div>
-        <div className="mt-1.5 flex items-center gap-2">
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted">
-            <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${pct}%`, background: list.colour }} />
-          </div>
-          <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-            {total === 0 ? t('lists.empty') : t('lists.progress', { done, total })}
-          </span>
+        <div className="text-[13px] tabular-nums text-muted-foreground">
+          {total === 0 ? t('lists.empty') : t('lists.progress', { done, total })}
         </div>
       </div>
+      {total > 0 && <ProgressRing pct={pct} colour={list.colour} />}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="ghost" size="icon-lg" className="relative z-10 rounded-full" aria-label={t('common.more')}>
-            <MoreVertical className="size-5" />
+          <Button variant="ghost" size="icon" className="relative z-10 rounded-full text-primary" aria-label={t('common.more')}>
+            <Ellipsis className="size-5" />
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
@@ -85,6 +81,7 @@ export function ListCard({ list, memberCount }: { list: ShoppingList; memberCoun
           )}
         </DropdownMenuContent>
       </DropdownMenu>
+      <ChevronRight className="size-4 shrink-0 text-muted-foreground/50" strokeWidth={2.5} />
       <ListFormDialog open={edit} onOpenChange={setEdit} list={list} />
       <ConfirmDialog
         open={confirmDelete}
@@ -96,5 +93,17 @@ export function ListCard({ list, memberCount }: { list: ShoppingList; memberCoun
         onConfirm={() => deleteList(list)}
       />
     </div>
+  )
+}
+
+/** Small Activity-style ring showing how much of the list is bought. */
+function ProgressRing({ pct, colour }: { pct: number; colour: string }) {
+  const r = 9
+  const c = 2 * Math.PI * r
+  return (
+    <svg viewBox="0 0 24 24" className="size-6 shrink-0 -rotate-90" aria-hidden="true">
+      <circle cx="12" cy="12" r={r} fill="none" strokeWidth="3" className="stroke-muted" />
+      <circle cx="12" cy="12" r={r} fill="none" strokeWidth="3" strokeLinecap="round" stroke={colour} strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} className="transition-[stroke-dashoffset] duration-500" />
+    </svg>
   )
 }
