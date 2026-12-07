@@ -49,10 +49,20 @@ az functionapp deployment source config-zip -g rg-shoppinglist-prod -n <function
 
 ## Custom domain (recommended)
 
-Use `app.example.com` (SWA custom domain, free) and `api.example.com` (Function App custom domain +
-free managed certificate). Then set `cookieSameSite=Lax`, add the origin to `extraAllowedOrigins`,
-rebuild the PWA with `VITE_API_BASE_URL=https://api.example.com`, and add the origin to the Google
-OAuth client. This avoids third-party-cookie restrictions (Safari ITP).
+Example: app at , API at . Same site → the refresh cookie is
+first-party (), which avoids Safari/third-party-cookie sign-outs. Both certificates are free.
+
+1. **App domain** — DNS:  (an apex domain needs a TXT validation
+   record instead; see Static Web App → Custom domains). Then
+   2. **API domain** — DNS:  and
+      (). Then
+    and in the portal:
+   Function App → Custom domains → *Add binding* → **App Service Managed Certificate** (free).
+3. **Redeploy with the domains**:    (without ): adds the origin to CORS, switches the cookie to , builds the PWA
+   against the API domain.
+4. **Google OAuth client** → Authorized JavaScript origins → add .
+
+Only an app domain (no API domain) also works; the cookie then stays .
 
 ## After deployment
 

@@ -13,5 +13,7 @@ param authSigningKey = readEnvironmentVariable('AUTH_SIGNING_KEY', '')
 param vapidPublicKey = readEnvironmentVariable('VAPID_PUBLIC_KEY', '')
 param vapidPrivateKey = readEnvironmentVariable('VAPID_PRIVATE_KEY', '')
 param vapidSubject = readEnvironmentVariable('VAPID_SUBJECT', 'mailto:admin@example.com')
+param extraAllowedOrigins = empty(readEnvironmentVariable('EXTRA_ALLOWED_ORIGINS', '')) ? [] : split(readEnvironmentVariable('EXTRA_ALLOWED_ORIGINS', ''), ',')
+param cookieSameSite = readEnvironmentVariable('COOKIE_SAMESITE', 'None')
 param monthlyBudget = 10
 param budgetAlertEmails = empty(readEnvironmentVariable('BUDGET_ALERT_EMAIL', '')) ? [] : [readEnvironmentVariable('BUDGET_ALERT_EMAIL', '')]
