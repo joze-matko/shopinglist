@@ -6,8 +6,11 @@
 
 .EXAMPLE
   ./infrastructure/scripts/deploy.ps1 -GoogleClientId 1234-abc.apps.googleusercontent.com -AdminEmail you@gmail.com
-  ./infrastructure/scripts/deploy.ps1 -GoogleClientId ... -AdminEmail ... -SkipInfrastructure   # code-only update
   ./infrastructure/scripts/deploy.ps1 ... -AppDomain shop.example.com -ApiDomain api.shop.example.com   # custom domains (see docs/azure-deployment.md)
+  ./infrastructure/scripts/deploy.ps1 -SkipInfrastructure   # code-only update, reuses the saved settings
+
+  Settings (client id, admin email, domains, resource group) are saved after each successful run in
+  infrastructure/secrets/deploy.json (git-ignored) and reused when not given. Pass -AppDomain '' to remove a domain.
 
   Run in PowerShell 7 (pwsh). Stop local dev servers first (they lock src/frontend/node_modules).
 
@@ -16,11 +19,11 @@
   existing push subscriptions, changing the signing key signs everyone out.
 #>
 param(
-  [Parameter(Mandatory)] [string] $GoogleClientId,
-  [Parameter(Mandatory)] [string] $AdminEmail,
-  [string] $BudgetEmail = $AdminEmail,
-  [string] $ResourceGroup = 'rg-shoppinglist-prod',
-  [string] $Location = 'westeurope',
+  [string] $GoogleClientId,
+  [string] $AdminEmail,
+  [string] $BudgetEmail,
+  [string] $ResourceGroup,
+  [string] $Location,
   [switch] $SkipInfrastructure,
   [string] $AppDomain,   # custom domain of the PWA, e.g. shop.example.com (bind it in the Static Web App first)
   [string] $ApiDomain    # custom domain of the API, e.g. api.shop.example.com (bind it in the Function App first)
@@ -28,6 +31,25 @@ param(
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $root = (Resolve-Path "$PSScriptRoot/../..").Path
+
+# ---------------------------------------------------------------- settings (explicit parameter > saved > default)
+$settingsFile = Join-Path $root 'infrastructure/secrets/deploy.json'
+$saved = if (Test-Path $settingsFile) { Get-Content $settingsFile -Raw | ConvertFrom-Json -AsHashtable } else { @{} }
+$bound = @{} + $PSBoundParameters
+function Setting([string] $name, $default = '') {
+  if ($bound.ContainsKey($name)) { return [string] $bound[$name] }
+  if ($saved.ContainsKey($name) -and $null -ne $saved[$name]) { return [string] $saved[$name] }
+  return $default
+}
+$GoogleClientId = Setting 'GoogleClientId'
+$AdminEmail = Setting 'AdminEmail'
+$BudgetEmail = Setting 'BudgetEmail' $AdminEmail
+$ResourceGroup = Setting 'ResourceGroup' 'rg-shoppinglist-prod'
+$Location = Setting 'Location' 'westeurope'
+$AppDomain = Setting 'AppDomain'
+$ApiDomain = Setting 'ApiDomain'
+if (-not $GoogleClientId -or -not $AdminEmail) { throw 'First run: pass -GoogleClientId and -AdminEmail (they are remembered afterwards).' }
+Write-Host "Resource group: $ResourceGroup | App domain: $(if ($AppDomain) { $AppDomain } else { '(default)' }) | API domain: $(if ($ApiDomain) { $ApiDomain } else { '(default)' })"
 
 function Step($text) { Write-Host "`n==> $text" -ForegroundColor Cyan }
 # Runs a native command and stops the script if it fails (exit code != 0).
@@ -133,6 +155,11 @@ for ($i = 1; $i -le 10 -and -not $healthy; $i++) {
   catch { Start-Sleep 15 }
 }
 if ($healthy) { Write-Host 'API is healthy.' -ForegroundColor Green } else { Write-Warning "API health check failed: see Application Insights / 'az functionapp log' for $functionApp" }
+
+# Remember the settings so later runs (e.g. -SkipInfrastructure) cannot accidentally drop the custom domains.
+New-Item -ItemType Directory -Force (Split-Path $settingsFile) | Out-Null
+@{ GoogleClientId = $GoogleClientId; AdminEmail = $AdminEmail; BudgetEmail = $BudgetEmail; ResourceGroup = $ResourceGroup
+   Location = $Location; AppDomain = $AppDomain; ApiDomain = $ApiDomain } | ConvertTo-Json | Set-Content $settingsFile -Encoding utf8
 
 Write-Host @"
 
