@@ -58,7 +58,7 @@ first-party (`SameSite=Lax`), which avoids Safari/third-party-cookie sign-outs. 
 2. **API domain**: DNS `CNAME api.shop → <func>.azurewebsites.net` and
    `TXT asuid.api.shop → <customDomainVerificationId>`
    (`az functionapp show -n <func> -g <rg> --query customDomainVerificationId -o tsv`). Then
-   `az functionapp config hostname add --webapp-name <func> -g <rg> --hostname api.shop.example.com`, and in the
+   `az functionapp config hostname add -n <func> -g <rg> --hostname api.shop.example.com`, and in the
    portal: Function App → Custom domains → *Add binding* → **App Service Managed Certificate** (free).
 3. **Redeploy with the domains** (without `-SkipInfrastructure`):
    `./infrastructure/scripts/deploy.ps1 ... -AppDomain shop.example.com -ApiDomain api.shop.example.com`
