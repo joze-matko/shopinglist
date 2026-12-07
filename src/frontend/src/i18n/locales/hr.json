@@ -1,0 +1,9 @@
+{
+  "app": { "name": "Popis za kupovinu" },
+  "nav": { "lists": "Popisi", "products": "Proizvodi", "history": "Povijest", "settings": "Postavke" },
+  "common": { "add": "Dodaj", "back": "Natrag", "cancel": "Odustani", "close": "Zatvori", "delete": "Izbriši", "save": "Spremi", "undo": "Poništi" },
+  "categories": { "produce": "Voće i povrće", "bakery": "Kruh i pekarski proizvodi", "dairy": "Mliječni proizvodi", "meat": "Meso i riba", "frozen": "Smrznuta hrana", "drinks": "Pića", "pantry": "Smočnica", "household": "Kućanski proizvodi", "personal": "Osobna njega", "other": "Ostalo" },
+  "units": { "pcs": "kom", "pack": "pak.", "bottle": "boca", "can": "limenka", "box": "kutija", "bunch": "vezica" },
+  "lists": { "new": "Novi popis" },
+  "shopping": { "start": "Kupuj" }
+}

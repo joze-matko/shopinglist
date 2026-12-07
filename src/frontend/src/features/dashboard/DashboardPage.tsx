@@ -1,0 +1,139 @@
+import { useMemo, useState } from 'react'
+import { Link } from 'react-router'
+import { useTranslation } from 'react-i18next'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { ChevronDown, Clock, Home, Plus, ShoppingBasket, UserRound } from 'lucide-react'
+import { PageHeader } from '@/components/common/PageHeader'
+import { SyncIndicator } from '@/components/common/SyncIndicator'
+import { EmptyState } from '@/components/common/EmptyState'
+import { AppIcon } from '@/components/common/AppIcon'
+import { Button } from '@/components/ui/button'
+import { Skeleton } from '@/components/ui/skeleton'
+import { getDb } from '@/data/db'
+import type { ShoppingList } from '@/data/types'
+import { useAccountKey, useLists } from '@/hooks/useData'
+import { authStore } from '@/auth/session'
+import { useStore } from '@/lib/store'
+import { ListCard } from '@/features/lists/ListCard'
+import { ListFormDialog } from '@/features/lists/ListFormDialog'
+import { PendingInvitations } from '@/features/invitations/PendingInvitations'
+import { InstallBanner } from '@/features/pwa/InstallBanner'
+
+export function DashboardPage() {
+  const { t } = useTranslation()
+  const lists = useLists()
+  const key = useAccountKey()
+  const auth = useStore(authStore)
+  const members = useLiveQuery(() => getDb().members.toArray(), [key]) ?? []
+  const households = useLiveQuery(() => getDb().households.toArray(), [key]) ?? []
+  const [creating, setCreating] = useState(false)
+  const [showArchived, setShowArchived] = useState(false)
+
+  const memberCounts = useMemo(() => {
+    const m = new Map<string, number>()
+    members.forEach((x) => m.set(x.listId, (m.get(x.listId) ?? 0) + 1))
+    return m
+  }, [members])
+
+  const groups = useMemo(() => {
+    const active = (lists ?? []).filter((l) => !l.isArchived)
+    const sortFn = (a: ShoppingList, b: ShoppingList) => Number(b.isFavourite) - Number(a.isFavourite) || (b.lastOpenedAt ?? b.updatedAt).localeCompare(a.lastOpenedAt ?? a.updatedAt)
+    const personal = active.filter((l) => !l.householdId).sort(sortFn)
+    const byHousehold = new Map<string, ShoppingList[]>()
+    active.filter((l) => l.householdId).forEach((l) => byHousehold.set(l.householdId!, [...(byHousehold.get(l.householdId!) ?? []), l]))
+    const recent = [...active].filter((l) => l.lastOpenedAt).sort((a, b) => b.lastOpenedAt!.localeCompare(a.lastOpenedAt!)).slice(0, 3)
+    const archived = (lists ?? []).filter((l) => l.isArchived)
+    return { personal, byHousehold: [...byHousehold.entries()].map(([id, ls]) => ({ id, name: households.find((h) => h.id === id)?.name ?? t('households.household'), lists: ls.sort(sortFn) })), recent, archived }
+  }, [lists, households, t])
+
+  return (
+    <>
+      <PageHeader
+        title={
+          <span className="flex items-center gap-2">
+            <span className="flex size-8 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+              <ShoppingBasket className="size-4.5" />
+            </span>
+            {t('app.name')}
+          </span>
+        }
+        actions={
+          <>
+            <SyncIndicator />
+            <Button variant="ghost" size="icon-lg" className="rounded-full" asChild aria-label={auth.account ? t('settings.account') : t('auth.signIn')}>
+              <Link to={auth.account ? '/settings' : '/signin'}>
+                {auth.account ? (
+                  <span className="flex size-8 items-center justify-center rounded-full bg-primary/15 text-sm font-semibold text-primary">{auth.account.displayName.slice(0, 1).toUpperCase()}</span>
+                ) : (
+                  <UserRound className="size-5" />
+                )}
+              </Link>
+            </Button>
+          </>
+        }
+      />
+      <div className="mx-auto flex max-w-2xl flex-col gap-6 px-4 py-4">
+        <InstallBanner />
+        {auth.status === 'signed-in' && <PendingInvitations />}
+
+        {lists === undefined ? (
+          <div className="grid gap-3">
+            {[0, 1, 2].map((i) => <Skeleton key={i} className="h-[74px] rounded-2xl" />)}
+          </div>
+        ) : lists.length === 0 ? (
+          <EmptyState
+            icon={<ShoppingBasket />}
+            title={t('dashboard.emptyTitle')}
+            description={t('dashboard.emptyDescription')}
+            action={<Button size="lg" className="mt-2 h-11 rounded-full px-6" onClick={() => setCreating(true)}><Plus /> {t('lists.new')}</Button>}
+          />
+        ) : (
+          <>
+            {groups.recent.length > 1 && (
+              <section>
+                <h2 className="mb-2 flex items-center gap-1.5 text-sm font-medium text-muted-foreground"><Clock className="size-4" /> {t('dashboard.recent')}</h2>
+                <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+                  {groups.recent.map((l) => (
+                    <Link key={l.id} to={`/lists/${l.id}`} className="flex shrink-0 items-center gap-2 rounded-full border bg-card py-1.5 pr-4 pl-1.5 text-sm font-medium shadow-xs">
+                      <span className="flex size-7 items-center justify-center rounded-full text-white" style={{ background: l.colour }}><AppIcon name={l.icon} className="size-3.5" /></span>
+                      {l.name}
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
+            <section className="grid gap-2.5">
+              <h2 className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground"><UserRound className="size-4" /> {t('dashboard.myLists')}</h2>
+              {groups.personal.length === 0 ? <p className="text-sm text-muted-foreground">{t('dashboard.noPersonal')}</p> : groups.personal.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}
+            </section>
+            {groups.byHousehold.map((g) => (
+              <section key={g.id} className="grid gap-2.5">
+                <h2 className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground"><Home className="size-4" /> {g.name}</h2>
+                {g.lists.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}
+              </section>
+            ))}
+            {groups.archived.length > 0 && (
+              <section className="grid gap-2.5">
+                <button className="flex items-center gap-1.5 text-sm font-medium text-muted-foreground" onClick={() => setShowArchived((v) => !v)}>
+                  <ChevronDown className={`size-4 transition-transform ${showArchived ? '' : '-rotate-90'}`} /> {t('dashboard.archived', { count: groups.archived.length })}
+                </button>
+                {showArchived && groups.archived.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}
+              </section>
+            )}
+          </>
+        )}
+      </div>
+      {lists && lists.length > 0 && (
+        <Button
+          size="lg"
+          onClick={() => setCreating(true)}
+          className="fixed right-4 bottom-[calc(5.25rem+env(safe-area-inset-bottom))] z-20 h-14 rounded-2xl px-5 text-base shadow-lg shadow-primary/25"
+          data-testid="create-list"
+        >
+          <Plus className="size-5" /> {t('lists.new')}
+        </Button>
+      )}
+      <ListFormDialog open={creating} onOpenChange={setCreating} />
+    </>
+  )
+}

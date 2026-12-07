@@ -1,0 +1,9 @@
+{
+  "app": { "name": "Lista della spesa" },
+  "nav": { "lists": "Liste", "products": "Prodotti", "history": "Cronologia", "settings": "Impostazioni" },
+  "common": { "add": "Aggiungi", "back": "Indietro", "cancel": "Annulla", "close": "Chiudi", "delete": "Elimina", "save": "Salva", "undo": "Annulla azione" },
+  "categories": { "produce": "Frutta e verdura", "bakery": "Pane e prodotti da forno", "dairy": "Latticini", "meat": "Carne e pesce", "frozen": "Surgelati", "drinks": "Bevande", "pantry": "Dispensa", "household": "Prodotti per la casa", "personal": "Cura della persona", "other": "Altro" },
+  "units": { "pcs": "pz", "pack": "conf.", "bottle": "bott.", "can": "lattina", "box": "scatola", "bunch": "mazzo" },
+  "lists": { "new": "Nuova lista" },
+  "shopping": { "start": "Fai la spesa" }
+}

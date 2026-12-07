@@ -1,0 +1,34 @@
+# Dependencies & build output
+node_modules/
+dist/
+dev-dist/
+bin/
+obj/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+TestResults/
+
+# Local environment & secrets (never commit)
+.env
+.env.*
+!.env.example
+local.settings.json
+*.publish.settings
+*.pfx
+*.pem
+secrets/
+
+# Azurite local storage
+.azurite/
+__azurite_db_*
+__blobstorage__/
+__queuestorage__/
+
+# Tooling
+.vs/
+.idea/
+*.user
+.DS_Store
+Thumbs.db

@@ -1,0 +1,9 @@
+{
+  "app": { "name": "Einkaufsliste" },
+  "nav": { "lists": "Listen", "products": "Produkte", "history": "Verlauf", "settings": "Einstellungen" },
+  "common": { "add": "Hinzufügen", "back": "Zurück", "cancel": "Abbrechen", "close": "Schließen", "delete": "Löschen", "save": "Speichern", "undo": "Rückgängig" },
+  "categories": { "produce": "Obst und Gemüse", "bakery": "Brot und Backwaren", "dairy": "Milchprodukte", "meat": "Fleisch und Fisch", "frozen": "Tiefkühlkost", "drinks": "Getränke", "pantry": "Vorrat", "household": "Haushaltswaren", "personal": "Körperpflege", "other": "Sonstiges" },
+  "units": { "pcs": "Stk.", "pack": "Pkg.", "bottle": "Fl.", "can": "Dose", "box": "Schachtel", "bunch": "Bund" },
+  "lists": { "new": "Neue Liste" },
+  "shopping": { "start": "Einkaufen" }
+}

@@ -1,0 +1,245 @@
+{
+  "app": { "name": "Nakupovalni seznam" },
+  "nav": { "main": "Glavna navigacija", "lists": "Seznami", "products": "Izdelki", "history": "Zgodovina", "settings": "Nastavitve" },
+  "common": {
+    "add": "Dodaj", "back": "Nazaj", "backHome": "Nazaj na sezname", "cancel": "Prekliči", "close": "Zapri", "confirm": "Potrdi",
+    "delete": "Izbriši", "loadMore": "Naloži več", "more": "Več možnosti", "save": "Shrani", "saved": "Shranjeno", "undo": "Razveljavi"
+  },
+  "sync": {
+    "localOnly": "Shranjeno samo na tej napravi",
+    "signedOut": "Ni sinhronizirano – ponovno se prijavite",
+    "synced": "Vse spremembe so sinhronizirane",
+    "syncing": "Sinhroniziram …",
+    "pending_one": "{{count}} sprememba čaka na sinhronizacijo",
+    "pending_two": "{{count}} spremembi čakata na sinhronizacijo",
+    "pending_few": "{{count}} spremembe čakajo na sinhronizacijo",
+    "pending_other": "{{count}} sprememb čaka na sinhronizacijo",
+    "offline": "Brez povezave – spremembe so shranjene na napravi",
+    "offlinePending_one": "Brez povezave – {{count}} sprememba je shranjena na napravi",
+    "offlinePending_two": "Brez povezave – {{count}} spremembi sta shranjeni na napravi",
+    "offlinePending_few": "Brez povezave – {{count}} spremembe so shranjene na napravi",
+    "offlinePending_other": "Brez povezave – {{count}} sprememb je shranjenih na napravi",
+    "failed": "Sinhronizacija ni uspela – poskusim znova",
+    "rejected_one": "{{count}} spremembe ni bilo mogoče uveljaviti",
+    "rejected_two": "{{count}} sprememb ni bilo mogoče uveljaviti",
+    "rejected_few": "{{count}} sprememb ni bilo mogoče uveljaviti",
+    "rejected_other": "{{count}} sprememb ni bilo mogoče uveljaviti",
+    "rejectedReason": {
+      "rejected": "Strežnik je spremembo zavrnil. Seznam je osvežen.",
+      "forbidden": "Nimate več dovoljenja za urejanje tega seznama.",
+      "not_found": "Seznam ali izdelek ne obstaja več.",
+      "expired": "Sprememba je bila prestara za varno uveljavitev. Seznam je osvežen."
+    },
+    "state": {
+      "local-only": "Samo lokalno", "signed-out": "Seja je potekla", "synced": "Sinhronizirano", "syncing": "Sinhroniziram",
+      "pending": "Spremembe čakajo", "offline": "Brez povezave", "error": "Sinhronizacija ni uspela"
+    }
+  },
+  "dashboard": {
+    "emptyTitle": "Še nimate nakupovalnih seznamov",
+    "emptyDescription": "Ustvarite prvi seznam. Deluje tudi brez povezave, kasneje ga lahko delite z družino.",
+    "recent": "Nedavno uporabljeni",
+    "myLists": "Moji seznami",
+    "noPersonal": "Ni osebnih seznamov.",
+    "archived_one": "Arhivirano ({{count}})",
+    "archived_two": "Arhivirano ({{count}})",
+    "archived_few": "Arhivirano ({{count}})",
+    "archived_other": "Arhivirano ({{count}})"
+  },
+  "lists": {
+    "new": "Nov seznam", "create": "Ustvari seznam", "edit": "Uredi seznam", "name": "Ime", "namePlaceholder": "npr. Tedenski nakup",
+    "colour": "Barva", "icon": "Ikona", "owner": "Pripada", "personal": "Osebno", "currency": "Valuta",
+    "progress": "{{done}} od {{total}} kupljeno", "empty": "Prazen", "estimate": "Ocena {{amount}}",
+    "favourite": "Dodaj med priljubljene", "unfavourite": "Odstrani iz priljubljenih", "duplicate": "Podvoji (nekupljeni izdelki)",
+    "duplicated": "Seznam podvojen", "copyOf": "{{name}} (kopija)", "archive": "Arhiviraj", "unarchive": "Obnovi iz arhiva",
+    "deleteTitle": "Izbrišem »{{name}}«?", "deleteWarning": "Seznam in vsi izdelki bodo izbrisani.",
+    "deleteSharedWarning": "Seznam bo izbrisan za vse člane.",
+    "notFound": "Seznama ni mogoče najti", "notFoundDescription": "Morda je bil izbrisan ali do njega nimate več dostopa.",
+    "viewerNotice": "Seznam lahko pregledujete, ne morete pa ga spreminjati."
+  },
+  "items": {
+    "add": "Dodaj izdelek", "addPlaceholder": "Dodaj izdelek, npr. 2 kg jabolk", "edit": "Uredi izdelek", "name": "Izdelek",
+    "quantity": "Količina", "unit": "Enota", "category": "Kategorija", "note": "Opomba", "estimatedPrice": "Cena ({{currency}})",
+    "important": "Pomembno", "deleted": "»{{name}}« izbrisan", "purchased": "»{{name}}« kupljen",
+    "markPurchased": "Označi {{name}} kot kupljeno", "markUnpurchased": "Označi {{name}} kot nekupljeno",
+    "purchasedSection": "V košarici ({{count}})", "emptyTitle": "Seznam je prazen",
+    "emptyDescription": "Dodajte prvi izdelek zgoraj. Predlogi temeljijo na vaših preteklih nakupih.",
+    "limitReached": "Seznam lahko vsebuje največ {{max}} izdelkov."
+  },
+  "units": { "pcs": "kos", "kg": "kg", "g": "g", "l": "l", "ml": "ml", "pack": "pak.", "bottle": "stekl.", "can": "pločev.", "box": "škatla", "bunch": "šopek" },
+  "categories": {
+    "produce": "Sadje in zelenjava", "bakery": "Kruh in pekovski izdelki", "dairy": "Mlečni izdelki", "meat": "Meso in ribe",
+    "frozen": "Zamrznjena hrana", "drinks": "Pijače", "pantry": "Shramba", "household": "Gospodinjski izdelki",
+    "personal": "Osebna nega", "other": "Drugo",
+    "title": "Kategorije", "description": "Kategorije razvrstite v vrstnem redu, kot hodite po trgovini. Seznami so razvrščeni po tem vrstnem redu.",
+    "newPlaceholder": "Nova kategorija", "up": "Premakni gor", "down": "Premakni dol", "reset": "Obnovi privzeti vrstni red"
+  },
+  "shopping": {
+    "start": "Nakupuj", "exit": "Zapri nakupovalni način", "hidePurchased": "Skrij kupljene", "showPurchased": "Prikaži kupljene",
+    "allDone": "Vse je v košarici!"
+  },
+  "trip": {
+    "complete": "Zaključi nakup",
+    "summary_one": "Kupljen {{count}} izdelek.",
+    "summary_two": "Kupljena {{count}} izdelka.",
+    "summary_few": "Kupljeni {{count}} izdelki.",
+    "summary_other": "Kupljenih {{count}} izdelkov.",
+    "mode": {
+      "remove": "Odstrani kupljene izdelke", "removeDescription": "Nekupljeni izdelki ostanejo na seznamu.",
+      "reset": "Ohrani seznam za naslednjič", "resetDescription": "Kupljeni izdelki se odznačijo in ostanejo na seznamu."
+    },
+    "enterPrices": "Vnesi dejanske cene", "total": "Skupaj", "confirm": "Zaključi",
+    "completed_one": "Nakup zaključen – {{count}} izdelek shranjen v zgodovino",
+    "completed_two": "Nakup zaključen – {{count}} izdelka shranjena v zgodovino",
+    "completed_few": "Nakup zaključen – {{count}} izdelki shranjeni v zgodovino",
+    "completed_other": "Nakup zaključen – {{count}} izdelkov shranjenih v zgodovino"
+  },
+  "products": {
+    "title": "Izdelki", "search": "Išči izdelke", "recent": "Nedavni", "frequent": "Pogosti",
+    "bought_one": "kupljeno {{count}}×", "bought_two": "kupljeno {{count}}×", "bought_few": "kupljeno {{count}}×", "bought_other": "kupljeno {{count}}×",
+    "addTo": "Dodaj na seznam", "added": "{{name}} dodan na {{list}}",
+    "emptyTitle": "Zgodovine izdelkov še ni", "emptyDescription": "Izdelki, ki jih dodajate in kupujete, se prikažejo tukaj za hitro ponovno dodajanje."
+  },
+  "history": {
+    "title": "Zgodovina", "allOnDevice": "Vse (ta naprava)",
+    "items_one": "{{count}} izdelek", "items_two": "{{count}} izdelka", "items_few": "{{count}} izdelki", "items_other": "{{count}} izdelkov",
+    "emptyTitle": "Ni zaključenih nakupov", "emptyDescription": "Zaključite nakup in tukaj se prikaže povzetek."
+  },
+  "sharing": {
+    "share": "Deli", "title": "Člani in deljenje", "description": "Povabite osebe, da si seznam ogledajo ali ga urejajo.",
+    "householdNote": "Do seznama imajo dostop člani gospodinjstva. Upravljate jih v nastavitvah gospodinjstva.",
+    "notSynced": "Seznam še ni sinhroniziran. Deljenje bo na voljo, ko pride na strežnik.",
+    "members_one": "{{count}} član", "members_two": "{{count}} člana", "members_few": "{{count}} člani", "members_other": "{{count}} članov",
+    "you": "vi", "deletedUser": "Izbrisan uporabnik",
+    "remove": "Odstrani", "leave": "Zapusti seznam", "leaveTitle": "Zapustim »{{name}}«?", "invite": "Povabi",
+    "emailOptional": "E-pošta (neobvezno – povezavo omeji na to osebo)", "role": "Vloga", "createLink": "Ustvari in deli povezavo s povabilom",
+    "linkHint": "Povezave so za enkratno uporabo in potečejo po 7 dneh. Pošljete jih lahko prek katere koli aplikacije za sporočanje.",
+    "activeLinks": "Aktivna povabila", "anyone": "Kdorkoli s povezavo", "expires": "poteče {{date}}", "revoke": "Prekliči",
+    "inviteTitle": "Povabilo na »{{name}}«", "inviteText": "Pridruži se mojemu nakupovalnemu seznamu »{{name}}«:", "linkCopied": "Povezava s povabilom kopirana",
+    "copyManually": "Kopirajte to povezavo s povabilom"
+  },
+  "roles": {
+    "owner": "Lastnik", "editor": "Urednik", "viewer": "Bralec", "member": "Član",
+    "household": { "owner": "Lastnik gospodinjstva", "member": "Član gospodinjstva" }
+  },
+  "households": {
+    "title": "Gospodinjstva", "household": "Gospodinjstvo",
+    "description": "Vsi člani gospodinjstva samodejno dobijo dostop do nakupovalnih seznamov gospodinjstva.",
+    "namePlaceholder": "Ime gospodinjstva, npr. Družina Novak", "create": "Ustvari", "empty": "Niste član nobenega gospodinjstva.",
+    "memberCount_one": "{{count}} član", "memberCount_two": "{{count}} člana", "memberCount_few": "{{count}} člani", "memberCount_other": "{{count}} članov",
+    "invite": "Povabi",
+    "inviteTitle": "Povabilo v gospodinjstvo »{{name}}«", "inviteText": "Pridruži se našemu gospodinjstvu »{{name}}« za skupne nakupovalne sezname:",
+    "leave": "Zapusti gospodinjstvo", "leaveTitle": "Zapustim »{{name}}«?", "signInRequired": "Za uporabo gospodinjstev se prijavite."
+  },
+  "invitations": {
+    "title": "Povabilo", "pending": "Povabila", "accept": "Sprejmi", "reject": "Zavrni", "accepted": "Povabilo sprejeto",
+    "invalid": "To povabilo ni veljavno", "fromList": "{{name}} vas vabi na nakupovalni seznam",
+    "fromHousehold": "{{name}} vas vabi v gospodinjstvo",
+    "signInFirst": "Za sprejem povabila se prijavite", "signInFirstDescription": "Potrebujete račun, da se skupni seznami sinhronizirajo med vami.",
+    "status": { "accepted": "To povabilo je že bilo uporabljeno", "rejected": "To povabilo je bilo zavrnjeno", "revoked": "To povabilo je bilo preklicano", "expired": "To povabilo je poteklo", "pending": "Čaka" }
+  },
+  "auth": {
+    "signIn": "Prijava", "signOut": "Odjava", "tagline": "Skupni nakupovalni seznami za vso družino – tudi brez povezave.",
+    "continueOffline": "Nadaljuj brez računa", "notConfigured": "Prijava ni nastavljena.", "devMode": "Razvojna prijava",
+    "displayName": "Prikazno ime", "offline": "Niste povezani. Prijavite se, ko boste imeli povezavo.",
+    "legalPrefix": "S prijavo se strinjate s pravili:", "welcome": "Dobrodošli!",
+    "sessionExpired": "Seja je potekla. Vaše spremembe so shranjene na tej napravi.",
+    "signOutTitle": "Se odjavim?", "signOutDescription": "Seznami bodo odstranjeni s te naprave. V vašem računu ostanejo.",
+    "signOutPending_one": "{{count}} sprememba še ni sinhronizirana in bo izgubljena. Se vseeno odjavim?",
+    "signOutPending_two": "{{count}} spremembi še nista sinhronizirani in bosta izgubljeni. Se vseeno odjavim?",
+    "signOutPending_few": "{{count}} spremembe še niso sinhronizirane in bodo izgubljene. Se vseeno odjavim?",
+    "signOutPending_other": "{{count}} sprememb še ni sinhroniziranih in bodo izgubljene. Se vseeno odjavim?",
+    "importTitle": "Prenesem sezname v vaš račun?",
+    "importDescription_one": "Na tej napravi imate {{count}} seznam, ustvarjen brez računa. Ga prenesem v vaš račun, da se sinhronizira?",
+    "importDescription_two": "Na tej napravi imate {{count}} seznama, ustvarjena brez računa. Ju prenesem v vaš račun, da se sinhronizirata?",
+    "importDescription_few": "Na tej napravi imate {{count}} sezname, ustvarjene brez računa. Jih prenesem v vaš račun, da se sinhronizirajo?",
+    "importDescription_other": "Na tej napravi imate {{count}} seznamov, ustvarjenih brez računa. Jih prenesem v vaš račun, da se sinhronizirajo?",
+    "importConfirm": "Prenesi", "importSkip": "Ne zdaj",
+    "errors": {
+      "generic": "Prijava ni uspela. Poskusite znova.", "network_error": "Strežnik ni dosegljiv. Preverite povezavo.",
+      "gsi_unavailable": "Prijave z Googlom ni bilo mogoče naložiti.", "invalid_token": "Prijave z Googlom ni bilo mogoče preveriti.",
+      "email_not_verified": "Vaš e-poštni naslov pri Googlu ni potrjen.", "registration_closed": "Registracija je trenutno zaprta.",
+      "not_allowlisted": "Aplikacija je na voljo samo povabljenim. Prosite skrbnika, naj doda vaš e-poštni naslov.",
+      "invitation_required": "Za registracijo potrebujete veljavno povabilo.", "account_disabled": "Vaš račun je onemogočen.",
+      "pending_approval": "Vaš račun čaka na odobritev skrbnika.", "user_limit_reached": "Doseženo je največje število uporabnikov.",
+      "rate_limited": "Preveč poskusov. Počakajte trenutek.", "dev_auth_disabled": "Razvojna prijava je onemogočena."
+    }
+  },
+  "settings": {
+    "title": "Nastavitve", "account": "Račun", "preferences": "Nastavitve", "about": "O aplikaciji", "language": "Jezik", "theme": "Tema",
+    "themes": { "system": "Sistemska", "light": "Svetla", "dark": "Temna" },
+    "guestTitle": "Niste prijavljeni", "guestDescription": "Prijavite se za sinhronizacijo in deljenje seznamov.",
+    "export": "Izvozi moje podatke", "deleteAccount": "Izbriši račun", "deleteTitle": "Izbrišem vaš račun?",
+    "deleteDescription": "Vaš profil in osebni podatki bodo izbrisani. Seznami, ki jih imate v lasti in jih delite z drugimi, preidejo na drugega člana; ostali seznami bodo izbrisani. Tega ni mogoče razveljaviti.",
+    "deleteConfirm": "Trajno izbriši", "deleted": "Vaš račun je izbrisan", "version": "Različica {{version}}"
+  },
+  "notifications": {
+    "title": "Obvestila", "thisDevice": "Ta naprava", "deviceOn": "Obvestila so vklopljena", "deviceOff": "Obvestila so izklopljena",
+    "enable": "Vklopi", "disable": "Izklopi", "enabled": "Obvestila vklopljena", "all": "Vsa obvestila",
+    "types": { "itemsAdded": "Novi izdelki na skupnih seznamih", "listChanged": "Druge spremembe seznamov", "tripCompleted": "Zaključeni nakupi", "invitations": "Nova povabila", "household": "Dogajanje v gospodinjstvu" },
+    "perList": "Po seznamih", "signInRequired": "Za prejemanje obvestil se prijavite.",
+    "iosHint": "Na iPhonu in iPadu obvestila delujejo šele, ko aplikacijo dodate na domači zaslon (iOS 16.4 ali novejši).",
+    "result": { "denied": "Obvestila so blokirana v nastavitvah brskalnika.", "unsupported": "Ta brskalnik ne podpira obvestil.", "not_configured": "Obvestila na strežniku niso nastavljena." }
+  },
+  "install": {
+    "title": "Namesti aplikacijo", "bannerTitle": "Namestite aplikacijo", "bannerDescription": "Hitrejši zagon in delovanje brez interneta.",
+    "install": "Namesti", "how": "Kako?", "installed": "Aplikacija je nameščena.",
+    "ios1": "V Safariju tapnite gumb Deli.", "ios2": "Izberite »Dodaj na začetni zaslon«.", "ios3": "Potrdite z »Dodaj«.",
+    "android1": "Odprite meni brskalnika (⋮).", "android2": "Izberite »Namesti aplikacijo« ali »Dodaj na začetni zaslon«.",
+    "desktop": "Računalnik (Chrome, Edge)", "desktop1": "Kliknite ikono za namestitev na desni strani naslovne vrstice."
+  },
+  "pwa": { "updateAvailable": "Na voljo je nova različica.", "reload": "Posodobi" },
+  "admin": {
+    "title": "Administracija", "forbidden": "Potrebne so skrbniške pravice.", "users": "Uporabniki", "allowlist": "Dovoljeni",
+    "configuration": "Nastavitve", "admin": "Skrbnik", "approve": "Odobri", "disable": "Onemogoči", "enable": "Omogoči",
+    "lastLogin": "zadnja prijava {{date}}",
+    "status": { "Active": "Aktiven", "PendingApproval": "Čaka na odobritev", "Disabled": "Onemogočen" },
+    "stats": { "registeredUsers": "Registrirani", "activeUsers": "Aktivni", "pendingUsers": "Čakajo na odobritev", "disabledUsers": "Onemogočeni" },
+    "allowlistDescription": "V načinu »Seznam dovoljenih« se lahko registrirajo samo ti (potrjeni Google) e-poštni naslovi. Ponovna namestitev ni potrebna.",
+    "allowlistEmpty": "Seznam dovoljenih je prazen.", "registrationMode": "Način registracije",
+    "modes": { "Disabled": "Onemogočena", "Allowlist": "Seznam dovoljenih", "InvitationOnly": "Samo s povabilom", "Public": "Javna" },
+    "modesHelp": {
+      "Disabled": "Nihče se ne more registrirati. Obstoječi uporabniki se še vedno lahko prijavijo.",
+      "Allowlist": "Registrirajo se lahko samo e-poštni naslovi s seznama dovoljenih.",
+      "InvitationOnly": "Registrirajo se lahko samo osebe z veljavno povezavo s povabilom.",
+      "Public": "Registrira se lahko vsak z Google računom (do omejitve števila uporabnikov)."
+    },
+    "limits": "Omejitve",
+    "limit": {
+      "maxUsers": "Registrirani uporabniki", "householdsPerUser": "Gospodinjstva na uporabnika", "listsPerUser": "Seznami na uporabnika",
+      "itemsPerList": "Izdelki na seznam", "membersPerList": "Člani na seznam", "productHistorySize": "Velikost zgodovine izdelkov",
+      "shoppingHistoryRetentionDays": "Hramba zgodovine nakupov (dni)", "changeRetentionDays": "Hramba izbrisanih izdelkov (dni)",
+      "idempotencyRetentionDays": "Hramba operacij (dni)", "pushSubscriptionsPerUser": "Naprave na uporabnika (obvestila)",
+      "notificationsPerUserPerDay": "Obvestila na uporabnika na dan", "maxRequestBytes": "Največja velikost zahteve (bajti)",
+      "syncBatchSize": "Velikost paketa sinhronizacije", "invitationExpiryDays": "Veljavnost povabila (dni)",
+      "activeListPollSeconds": "Osveževanje odprtega seznama (s)", "dashboardPollSeconds": "Osveževanje nadzorne plošče (s)"
+    }
+  },
+  "errors": {
+    "generic": "Prišlo je do napake. Poskusite znova.", "network_error": "Strežnik ni dosegljiv.", "forbidden": "Za to nimate dovoljenja.",
+    "not_found": "Ni najdeno.", "limit_reached": "Dosežena je omejitev.", "validation_failed": "Neveljaven vnos.",
+    "invitation_expired": "Povabilo je poteklo.", "invitation_used": "Povabilo je že bilo uporabljeno.",
+    "invitation_revoked": "Povabilo je bilo preklicano.", "invitation_not_for_you": "To povabilo je namenjeno drugemu e-poštnemu naslovu.",
+    "already_member": "Že ste član.", "owner_cannot_leave": "Lastnik ne more zapustiti. Najprej prenesite lastništvo.",
+    "rate_limited": "Preveč zahtev. Počakajte trenutek.", "not_authenticated": "Ponovno se prijavite.", "conflict": "Podatki so se medtem spremenili. Poskusite znova."
+  },
+  "legal": {
+    "privacy": "Politika zasebnosti", "terms": "Pogoji uporabe",
+    "placeholderNotice": "Predloga – besedilo v [OKLEPAJIH] mora upravljavec dopolniti pred javno uporabo.",
+    "privacySections": [
+      { "h": "Upravljavec", "p": "[IME UPRAVLJAVCA], [NASLOV], [KONTAKTNI E-NASLOV]." },
+      { "h": "Kaj hranimo", "p": "Identifikator vašega Google računa, ime, potrjen e-poštni naslov, nakupovalne sezname, izdelke in gospodinjstva, ki jih ustvarite ali se jim pridružite, vaše nastavitve ter naročnine na potisna obvestila za vaše naprave. Seznami so za delo brez povezave shranjeni tudi v vašem brskalniku (IndexedDB)." },
+      { "h": "Zakaj", "p": "Za zagotavljanje storitve: sinhronizacijo in deljenje seznamov (izvajanje pogodbe, 6(1)(b) člen GDPR). Ne uporabljamo sledenja, analitike tretjih oseb ali oglaševanja." },
+      { "h": "Kje", "p": "Podatki so shranjeni v podatkovnih centrih Microsoft Azure v EU (Zahodna Evropa). Potisna sporočila se dostavljajo šifrirano prek storitve ponudnika vašega brskalnika." },
+      { "h": "Hramba", "p": "Podatke hranimo, dokler obstaja vaš račun. Izbrisani izdelki in tehnični zapisi se samodejno odstranijo po [30] dneh. Zgodovina nakupov se hrani [365] dni." },
+      { "h": "Vaše pravice", "p": "Podatke lahko kadar koli izvozite in račun izbrišete v Nastavitvah. Pišete nam lahko na [KONTAKTNI E-NASLOV] in vložite pritožbo pri nadzornem organu ([ORGAN])." }
+    ],
+    "termsSections": [
+      { "h": "Storitev", "p": "[IME STORITVE] zagotavlja [IME UPRAVLJAVCA] brezplačno in brez jamstva." },
+      { "h": "Sprejemljiva uporaba", "p": "Storitve ne zlorabljajte, ne poskušajte dostopati do podatkov drugih uporabnikov in ne ovirajte njenega delovanja." },
+      { "h": "Razpoložljivost", "p": "Prizadevamo si za visoko razpoložljivost, vendar je ne jamčimo. Vaši podatki so za delo brez povezave shranjeni tudi na vaši napravi." },
+      { "h": "Spremembe", "p": "Pogoje lahko posodobimo. O bistvenih spremembah vas obvestimo v aplikaciji." },
+      { "h": "Pravo", "p": "[VELJAVNO PRAVO IN PRISTOJNOST]." }
+    ]
+  }
+}

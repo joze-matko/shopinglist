@@ -1,0 +1,225 @@
+{
+  "app": { "name": "Shopping List" },
+  "nav": { "main": "Main navigation", "lists": "Lists", "products": "Products", "history": "History", "settings": "Settings" },
+  "common": {
+    "add": "Add", "back": "Back", "backHome": "Back to lists", "cancel": "Cancel", "close": "Close", "confirm": "Confirm",
+    "delete": "Delete", "loadMore": "Load more", "more": "More options", "save": "Save", "saved": "Saved", "undo": "Undo"
+  },
+  "sync": {
+    "localOnly": "Saved on this device only",
+    "signedOut": "Not synchronized – sign in again",
+    "synced": "All changes synchronized",
+    "syncing": "Synchronizing…",
+    "pending_one": "{{count}} change waiting to sync",
+    "pending_other": "{{count}} changes waiting to sync",
+    "offline": "Offline – changes are saved on this device",
+    "offlinePending_one": "Offline – {{count}} change saved on this device",
+    "offlinePending_other": "Offline – {{count}} changes saved on this device",
+    "failed": "Synchronization failed – will retry",
+    "rejected_one": "{{count}} change could not be applied",
+    "rejected_other": "{{count}} changes could not be applied",
+    "rejectedReason": {
+      "rejected": "The server refused the change. The list was refreshed.",
+      "forbidden": "You no longer have permission to change this list.",
+      "not_found": "The list or item no longer exists.",
+      "expired": "The change was too old to apply safely. The list was refreshed."
+    },
+    "state": {
+      "local-only": "Local only", "signed-out": "Session expired", "synced": "Synchronized", "syncing": "Synchronizing",
+      "pending": "Changes pending", "offline": "Offline", "error": "Synchronization failed"
+    }
+  },
+  "dashboard": {
+    "emptyTitle": "No shopping lists yet",
+    "emptyDescription": "Create your first list. It works offline and you can share it with your family later.",
+    "recent": "Recently used",
+    "myLists": "My lists",
+    "noPersonal": "No personal lists.",
+    "archived_one": "Archived ({{count}})",
+    "archived_other": "Archived ({{count}})"
+  },
+  "lists": {
+    "new": "New list", "create": "Create list", "edit": "Edit list", "name": "Name", "namePlaceholder": "e.g. Weekly groceries",
+    "colour": "Colour", "icon": "Icon", "owner": "Belongs to", "personal": "Personal", "currency": "Currency",
+    "progress": "{{done}} of {{total}} bought", "empty": "Empty", "estimate": "Estimated {{amount}}",
+    "favourite": "Add to favourites", "unfavourite": "Remove from favourites", "duplicate": "Duplicate (unbought items)",
+    "duplicated": "List duplicated", "copyOf": "{{name}} (copy)", "archive": "Archive", "unarchive": "Restore from archive",
+    "deleteTitle": "Delete “{{name}}”?", "deleteWarning": "The list and all its items will be deleted.",
+    "deleteSharedWarning": "The list will be deleted for all members.",
+    "notFound": "List not found", "notFoundDescription": "It may have been deleted or you no longer have access.",
+    "viewerNotice": "You can view this list but not change it."
+  },
+  "items": {
+    "add": "Add item", "addPlaceholder": "Add item, e.g. 2 kg apples", "edit": "Edit item", "name": "Product",
+    "quantity": "Quantity", "unit": "Unit", "category": "Category", "note": "Note", "estimatedPrice": "Price ({{currency}})",
+    "important": "Important", "deleted": "“{{name}}” deleted", "purchased": "“{{name}}” bought",
+    "markPurchased": "Mark {{name}} as bought", "markUnpurchased": "Mark {{name}} as not bought",
+    "purchasedSection": "In the basket ({{count}})", "emptyTitle": "The list is empty",
+    "emptyDescription": "Add your first item above. Suggestions come from your previous purchases.",
+    "limitReached": "A list can contain at most {{max}} items."
+  },
+  "units": { "pcs": "pcs", "kg": "kg", "g": "g", "l": "l", "ml": "ml", "pack": "pack", "bottle": "bottle", "can": "can", "box": "box", "bunch": "bunch" },
+  "categories": {
+    "produce": "Fruit and vegetables", "bakery": "Bread and bakery", "dairy": "Dairy products", "meat": "Meat and fish",
+    "frozen": "Frozen food", "drinks": "Drinks", "pantry": "Pantry", "household": "Household products",
+    "personal": "Personal care", "other": "Other",
+    "title": "Categories", "description": "Order categories the way you walk through your store. Lists are grouped in this order.",
+    "newPlaceholder": "New category", "up": "Move up", "down": "Move down", "reset": "Restore default order"
+  },
+  "shopping": {
+    "start": "Shop", "exit": "Exit shopping mode", "hidePurchased": "Hide bought items", "showPurchased": "Show bought items",
+    "allDone": "Everything is in the basket!"
+  },
+  "trip": {
+    "complete": "Finish shopping",
+    "summary_one": "{{count}} item bought.",
+    "summary_other": "{{count}} items bought.",
+    "mode": {
+      "remove": "Remove bought items", "removeDescription": "Unbought items stay on the list.",
+      "reset": "Keep the list for next time", "resetDescription": "Bought items are unchecked and stay on the list."
+    },
+    "enterPrices": "Enter actual prices", "total": "Total", "confirm": "Finish",
+    "completed_one": "Shopping finished – {{count}} item saved to history",
+    "completed_other": "Shopping finished – {{count}} items saved to history"
+  },
+  "products": {
+    "title": "Products", "search": "Search products", "recent": "Recent", "frequent": "Frequent",
+    "bought_one": "bought {{count}}×", "bought_other": "bought {{count}}×", "addTo": "Add to list", "added": "{{name}} added to {{list}}",
+    "emptyTitle": "No product history yet", "emptyDescription": "Products you add and buy appear here for quick re-adding."
+  },
+  "history": {
+    "title": "History", "allOnDevice": "All (this device)", "items_one": "{{count}} item", "items_other": "{{count}} items",
+    "emptyTitle": "No completed shopping trips", "emptyDescription": "Finish a shopping trip to see a summary here."
+  },
+  "sharing": {
+    "share": "Share", "title": "Members and sharing", "description": "Invite people to view or edit this list.",
+    "householdNote": "Members of the household have access to this list. Manage them in household settings.",
+    "notSynced": "The list has not been synchronized yet. Sharing is available once it reaches the server.",
+    "members_one": "{{count}} member", "members_other": "{{count}} members", "you": "you", "deletedUser": "Deleted user",
+    "remove": "Remove", "leave": "Leave list", "leaveTitle": "Leave “{{name}}”?", "invite": "Invite",
+    "emailOptional": "Email (optional – restricts the link to this person)", "role": "Role", "createLink": "Create and share invitation link",
+    "linkHint": "Links are single-use and expire after 7 days. Send them via any messaging app.",
+    "activeLinks": "Active invitations", "anyone": "Anyone with the link", "expires": "expires {{date}}", "revoke": "Revoke",
+    "inviteTitle": "Invitation to “{{name}}”", "inviteText": "Join my shopping list “{{name}}”:", "linkCopied": "Invitation link copied",
+    "copyManually": "Copy this invitation link"
+  },
+  "roles": {
+    "owner": "Owner", "editor": "Editor", "viewer": "Viewer", "member": "Member",
+    "household": { "owner": "Household owner", "member": "Household member" }
+  },
+  "households": {
+    "title": "Households", "household": "Household",
+    "description": "All household members automatically get access to the household's shopping lists.",
+    "namePlaceholder": "Household name, e.g. Novak family", "create": "Create", "empty": "You are not a member of any household.",
+    "memberCount_one": "{{count}} member", "memberCount_other": "{{count}} members", "invite": "Invite",
+    "inviteTitle": "Invitation to household “{{name}}”", "inviteText": "Join our household “{{name}}” to share shopping lists:",
+    "leave": "Leave household", "leaveTitle": "Leave “{{name}}”?", "signInRequired": "Sign in to use households."
+  },
+  "invitations": {
+    "title": "Invitation", "pending": "Invitations", "accept": "Accept", "reject": "Decline", "accepted": "Invitation accepted",
+    "invalid": "This invitation is not valid", "fromList": "{{name}} invites you to a shopping list",
+    "fromHousehold": "{{name}} invites you to a household",
+    "signInFirst": "Sign in to accept the invitation", "signInFirstDescription": "You need an account so shared lists can synchronize between you.",
+    "status": { "accepted": "This invitation was already used", "rejected": "This invitation was declined", "revoked": "This invitation was revoked", "expired": "This invitation has expired", "pending": "Pending" }
+  },
+  "auth": {
+    "signIn": "Sign in", "signOut": "Sign out", "tagline": "Shared shopping lists for the whole family – even offline.",
+    "continueOffline": "Continue without an account", "notConfigured": "Sign-in is not configured.", "devMode": "Development sign-in",
+    "displayName": "Display name", "offline": "You are offline. Sign in when you are connected.",
+    "legalPrefix": "By signing in you agree to the", "welcome": "Welcome!",
+    "sessionExpired": "Your session expired. Your changes are saved on this device.",
+    "signOutTitle": "Sign out?", "signOutDescription": "Your lists will be removed from this device. They stay in your account.",
+    "signOutPending_one": "{{count}} change has not been synchronized yet and will be lost. Sign out anyway?",
+    "signOutPending_other": "{{count}} changes have not been synchronized yet and will be lost. Sign out anyway?",
+    "importTitle": "Move lists into your account?",
+    "importDescription_one": "You have {{count}} list on this device created without an account. Move it into your account so it syncs?",
+    "importDescription_other": "You have {{count}} lists on this device created without an account. Move them into your account so they sync?",
+    "importConfirm": "Move", "importSkip": "Not now",
+    "errors": {
+      "generic": "Sign-in failed. Please try again.", "network_error": "Cannot reach the server. Check your connection.",
+      "gsi_unavailable": "Google sign-in could not be loaded.", "invalid_token": "Google sign-in could not be verified.",
+      "email_not_verified": "Your Google email address is not verified.", "registration_closed": "Registration is currently closed.",
+      "not_allowlisted": "This app is invite-only. Ask the administrator to add your email address.",
+      "invitation_required": "You need a valid invitation to register.", "account_disabled": "Your account is disabled.",
+      "pending_approval": "Your account is waiting for administrator approval.", "user_limit_reached": "The maximum number of users has been reached.",
+      "rate_limited": "Too many attempts. Please wait a moment.", "dev_auth_disabled": "Development sign-in is disabled."
+    }
+  },
+  "settings": {
+    "title": "Settings", "account": "Account", "preferences": "Preferences", "about": "About", "language": "Language", "theme": "Theme",
+    "themes": { "system": "System", "light": "Light", "dark": "Dark" },
+    "guestTitle": "Not signed in", "guestDescription": "Sign in to synchronize and share lists.",
+    "export": "Export my data", "deleteAccount": "Delete account", "deleteTitle": "Delete your account?",
+    "deleteDescription": "Your profile and personal data are deleted. Lists you own and share with others are transferred to another member; other lists are deleted. This cannot be undone.",
+    "deleteConfirm": "Delete permanently", "deleted": "Your account was deleted", "version": "Version {{version}}"
+  },
+  "notifications": {
+    "title": "Notifications", "thisDevice": "This device", "deviceOn": "Notifications are enabled", "deviceOff": "Notifications are off",
+    "enable": "Enable", "disable": "Disable", "enabled": "Notifications enabled", "all": "All notifications",
+    "types": { "itemsAdded": "New items on shared lists", "listChanged": "Other list changes", "tripCompleted": "Completed shopping trips", "invitations": "New invitations", "household": "Household activity" },
+    "perList": "Per list", "signInRequired": "Sign in to receive notifications.",
+    "iosHint": "On iPhone and iPad, notifications work only after adding the app to the Home Screen (iOS 16.4 or later).",
+    "result": { "denied": "Notifications are blocked in the browser settings.", "unsupported": "This browser does not support notifications.", "not_configured": "Notifications are not configured on the server." }
+  },
+  "install": {
+    "title": "Install app", "bannerTitle": "Install the app", "bannerDescription": "Faster start and works without internet.",
+    "install": "Install", "how": "How?", "installed": "The app is installed.",
+    "ios1": "Tap the Share button in Safari.", "ios2": "Choose “Add to Home Screen”.", "ios3": "Confirm with “Add”.",
+    "android1": "Open the browser menu (⋮).", "android2": "Choose “Install app” or “Add to Home screen”.",
+    "desktop": "Computer (Chrome, Edge)", "desktop1": "Click the install icon at the right end of the address bar."
+  },
+  "pwa": { "updateAvailable": "A new version is available.", "reload": "Update" },
+  "admin": {
+    "title": "Administration", "forbidden": "Administrator access required.", "users": "Users", "allowlist": "Allowlist",
+    "configuration": "Settings", "admin": "Admin", "approve": "Approve", "disable": "Disable", "enable": "Enable",
+    "lastLogin": "last login {{date}}",
+    "status": { "Active": "Active", "PendingApproval": "Awaiting approval", "Disabled": "Disabled" },
+    "stats": { "registeredUsers": "Registered", "activeUsers": "Active", "pendingUsers": "Awaiting approval", "disabledUsers": "Disabled" },
+    "allowlistDescription": "In Allowlist mode only these (verified Google) email addresses can register. No redeployment needed.",
+    "allowlistEmpty": "The allowlist is empty.", "registrationMode": "Registration mode",
+    "modes": { "Disabled": "Disabled", "Allowlist": "Allowlist", "InvitationOnly": "Invitation only", "Public": "Public" },
+    "modesHelp": {
+      "Disabled": "Nobody can register. Existing users can still sign in.",
+      "Allowlist": "Only email addresses on the allowlist can register.",
+      "InvitationOnly": "Only people with a valid invitation link can register.",
+      "Public": "Anyone with a Google account can register (subject to the user limit)."
+    },
+    "limits": "Limits",
+    "limit": {
+      "maxUsers": "Registered users", "householdsPerUser": "Households per user", "listsPerUser": "Lists per user",
+      "itemsPerList": "Items per list", "membersPerList": "Members per list", "productHistorySize": "Product history size",
+      "shoppingHistoryRetentionDays": "Shopping history retention (days)", "changeRetentionDays": "Deleted item retention (days)",
+      "idempotencyRetentionDays": "Operation retention (days)", "pushSubscriptionsPerUser": "Devices per user (push)",
+      "notificationsPerUserPerDay": "Notifications per user per day", "maxRequestBytes": "Max request size (bytes)",
+      "syncBatchSize": "Sync batch size", "invitationExpiryDays": "Invitation expiry (days)",
+      "activeListPollSeconds": "Active list poll interval (s)", "dashboardPollSeconds": "Dashboard poll interval (s)"
+    }
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.", "network_error": "Cannot reach the server.", "forbidden": "You do not have permission for this.",
+    "not_found": "Not found.", "limit_reached": "A limit has been reached.", "validation_failed": "Invalid input.",
+    "invitation_expired": "The invitation has expired.", "invitation_used": "The invitation was already used.",
+    "invitation_revoked": "The invitation was revoked.", "invitation_not_for_you": "This invitation is meant for a different email address.",
+    "already_member": "You are already a member.", "owner_cannot_leave": "The owner cannot leave. Transfer ownership first.",
+    "rate_limited": "Too many requests. Please wait a moment.", "not_authenticated": "Please sign in again.", "conflict": "The data changed in the meantime. Please try again."
+  },
+  "legal": {
+    "privacy": "Privacy policy", "terms": "Terms of use",
+    "placeholderNotice": "Template – text in [BRACKETS] must be completed by the operator before public use.",
+    "privacySections": [
+      { "h": "Controller", "p": "[OPERATOR NAME], [ADDRESS], [CONTACT EMAIL]." },
+      { "h": "What we store", "p": "Your Google account identifier, name, verified email address, the shopping lists, items and households you create or join, your preferences, and push notification subscriptions for your devices. Lists are also stored in your browser (IndexedDB) for offline use." },
+      { "h": "Why", "p": "To provide the service: synchronizing and sharing your lists (contract performance, Art. 6(1)(b) GDPR). We do not use tracking, third-party analytics or advertising." },
+      { "h": "Where", "p": "Data is stored in Microsoft Azure data centres in the EU (West Europe). Push messages are delivered through your browser vendor's push service in encrypted form." },
+      { "h": "Retention", "p": "Data is kept while your account exists. Deleted items and technical records are removed automatically after [30] days. Shopping history is kept for [365] days." },
+      { "h": "Your rights", "p": "You can export your data and delete your account at any time in Settings. You may also contact [CONTACT EMAIL] and lodge a complaint with the supervisory authority ([AUTHORITY])." }
+    ],
+    "termsSections": [
+      { "h": "Service", "p": "[SERVICE NAME] is provided by [OPERATOR NAME] free of charge and without warranty." },
+      { "h": "Acceptable use", "p": "Do not misuse the service, attempt to access other users' data or disrupt its operation." },
+      { "h": "Availability", "p": "We aim for high availability but do not guarantee it. Your data is also kept on your device for offline use." },
+      { "h": "Changes", "p": "We may update these terms. Material changes will be announced in the app." },
+      { "h": "Law", "p": "[GOVERNING LAW AND JURISDICTION]." }
+    ]
+  }
+}
