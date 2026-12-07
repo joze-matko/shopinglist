@@ -202,6 +202,7 @@ public sealed class MaintenanceAndBackupTests(TestHost host)
         await host.SyncAsync(user, TestHost.AddItem(listId, "Čokolada", extra: new { name = "Čokolada", quantityMilli = 2500, unit = "kg", estimatedPriceMinor = 399 }));
 
         var backups = host.Get<BackupService>();
+        var before = (await host.PullAsync(user, listId, 0)).Lists.Single().Version;
         var name = await backups.BackupAsync(default, keep: 3);
         Assert.Contains(name, await backups.ListAsync(default));
 
@@ -213,6 +214,8 @@ public sealed class MaintenanceAndBackupTests(TestHost host)
         await backups.RestoreAsync(name, default, [Tables.ShoppingLists]);
         var restored = (await host.PullAsync(user, listId, 0)).Lists.Single();
         Assert.Equal("Backup me", restored.Meta!.Name);
+        Assert.True(restored.Version > before + BackupService.RestoreVersionJump - 1);
+        Assert.Equal(ChangeStatus.Full, (await host.PullAsync(user, listId, before)).Lists.Single().Status); // stale clients resync fully
         var item = Assert.Single(restored.Items!);
         Assert.Equal("Čokolada", item.Name);
         Assert.Equal(2500, item.QuantityMilli);

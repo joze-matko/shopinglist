@@ -17,7 +17,8 @@
     "test:web": "npm --prefix src/frontend test",
     "test:api": "dotnet test tests/backend/ShoppingList.Api.Tests",
     "test:e2e": "playwright test",
-    "build": "npm --prefix src/frontend run build && dotnet build src/backend/ShoppingList.Api -c Release"
+    "build": "npm --prefix src/frontend run build && dotnet build src/backend/ShoppingList.Api -c Release",
+    "maintenance": "dotnet run --project src/tools/ShoppingList.Tools -- maintenance"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",

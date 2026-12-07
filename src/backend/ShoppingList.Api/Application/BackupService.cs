@@ -80,6 +80,7 @@ public sealed class BackupService(TableStore store, TimeProvider clock, ILogger<
             {
                 if (line.Length == 0) continue;
                 var e = Deserialize(line);
+                if (table == Tables.ShoppingLists && e.RowKey == Keys.Meta) ForceFullResync(e);
                 if (batch.Count > 0 && (batch[0].PartitionKey != e.PartitionKey || batch.Count == 100))
                 {
                     await FlushAsync(store[table], batch, ct);
@@ -93,6 +94,19 @@ public sealed class BackupService(TableStore store, TimeProvider clock, ILogger<
         logger.LogInformation("Restored backup {Name} ({Entities} entities)", name, total);
         return total;
     }
+
+    /// <summary>
+    /// Restored lists jump far ahead in version and purge watermark, so every client (whatever version it
+    /// last saw, before or after the backup) receives a full snapshot instead of a misleading delta.
+    /// </summary>
+    private static void ForceFullResync(TableEntity meta)
+    {
+        var v = (meta.GetInt64("Version") ?? 0) + RestoreVersionJump;
+        meta["Version"] = v;
+        meta["PurgedThroughVersion"] = v;
+    }
+
+    public const long RestoreVersionJump = 1_000_000;
 
     private static Task FlushAsync(TableClient table, List<TableEntity> batch, CancellationToken ct) =>
         table.SubmitTransactionAsync(batch.Select(e => new TableTransactionAction(TableTransactionActionType.UpsertReplace, e)).ToList(), ct);
