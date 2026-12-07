@@ -40,7 +40,11 @@ test('two users share a list and see each other’s changes', async ({ browser }
 
   // Ana creates an invitation (same account via the API, as the UI share sheet would).
   const anaApi = await (await api.post(`${API}/auth/dev`, { headers, data: { email: anaEmail, displayName: 'Ana' } })).json()
-  await expect.poll(async () => (await api.get(`${API}/lists/${listId}/members`, { headers: { Authorization: `Bearer ${anaApi.accessToken}` } })).status(), { timeout: 20_000 }).toBe(200)
+  // Wait until Ana's device has pushed the list and its item, so Bor's first snapshot contains it.
+  await expect.poll(async () => {
+    const r = await api.get(`${API}/lists/${listId}/changes?since=0`, { headers: { Authorization: `Bearer ${anaApi.accessToken}` } })
+    return r.ok() ? ((await r.json()).items ?? []).map((i: { name: string }) => i.name) : []
+  }, { timeout: 20_000 }).toContain('Milk')
   const inv = await (await api.post(`${API}/lists/${listId}/invitations`, { headers: { ...headers, Authorization: `Bearer ${anaApi.accessToken}` }, data: { role: 'editor', recipientEmail: null } })).json()
 
   await b.goto(`/invite#${encodeURIComponent(inv.token)}`)

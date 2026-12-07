@@ -26,11 +26,14 @@ export function AddItemBar({ listId, items }: { listId: string; items: ShoppingI
   const locale = currentLocale()
 
   const add = async (name: string, extra: { quantityMilli?: number | null; unit?: string | null } = {}) => {
+    // Clear immediately so fast typing of the next item is never wiped by this add completing later.
+    const submitted = text
+    setText('')
+    inputRef.current?.focus()
     try {
       await addItem(listId, { name, ...extra })
-      setText('')
-      inputRef.current?.focus()
     } catch (e) {
+      setText((current) => current || submitted) // give the text back unless the user already typed more
       if ((e as Error).message === 'limit_items') toast.error(t('items.limitReached', { max: LIMITS.itemsPerList }))
     }
   }
