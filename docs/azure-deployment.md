@@ -49,20 +49,23 @@ az functionapp deployment source config-zip -g rg-shoppinglist-prod -n <function
 
 ## Custom domain (recommended)
 
-Example: app at , API at . Same site → the refresh cookie is
-first-party (), which avoids Safari/third-party-cookie sign-outs. Both certificates are free.
+Example: app at `shop.example.com`, API at `api.shop.example.com`. Same site → the refresh cookie is
+first-party (`SameSite=Lax`), which avoids Safari/third-party-cookie sign-outs. Both certificates are free.
 
-1. **App domain** — DNS:  (an apex domain needs a TXT validation
+1. **App domain**: DNS `CNAME shop → <app>.azurestaticapps.net` (an apex domain needs a TXT validation
    record instead; see Static Web App → Custom domains). Then
-   2. **API domain** — DNS:  and
-      (). Then
-    and in the portal:
-   Function App → Custom domains → *Add binding* → **App Service Managed Certificate** (free).
-3. **Redeploy with the domains**:    (without ): adds the origin to CORS, switches the cookie to , builds the PWA
-   against the API domain.
-4. **Google OAuth client** → Authorized JavaScript origins → add .
+   `az staticwebapp hostname set -n <swa> -g <rg> --hostname shop.example.com`
+2. **API domain**: DNS `CNAME api.shop → <func>.azurewebsites.net` and
+   `TXT asuid.api.shop → <customDomainVerificationId>`
+   (`az functionapp show -n <func> -g <rg> --query customDomainVerificationId -o tsv`). Then
+   `az functionapp config hostname add --webapp-name <func> -g <rg> --hostname api.shop.example.com`, and in the
+   portal: Function App → Custom domains → *Add binding* → **App Service Managed Certificate** (free).
+3. **Redeploy with the domains** (without `-SkipInfrastructure`):
+   `./infrastructure/scripts/deploy.ps1 ... -AppDomain shop.example.com -ApiDomain api.shop.example.com`
+   This adds the origin to CORS, switches the cookie to `Lax` and builds the PWA against the API domain.
+4. **Google OAuth client** → Authorized JavaScript origins → add `https://shop.example.com`.
 
-Only an app domain (no API domain) also works; the cookie then stays .
+An app domain alone (no API domain) also works; the cookie then stays `SameSite=None`.
 
 ## After deployment
 
