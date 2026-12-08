@@ -11,6 +11,7 @@ public sealed class AdminService(
     ISessionRepository sessions,
     AppConfigService config,
     Auth.UserStatusCache userCache,
+    Auth.PasskeyService passkeys,
     TimeProvider clock)
 {
     private static void RequireAdmin(CurrentUser user)
@@ -74,6 +75,13 @@ public sealed class AdminService(
         RequireAdmin(admin);
         if (id.Length != 64 || !id.All(char.IsAsciiHexDigitLower)) throw ApiException.NotFound();
         await configRepo.DeleteAllowedAsync(id, ct);
+    }
+
+    /// <summary>One-time link with which the allowlisted person creates their account with a passkey (no Google needed).</summary>
+    public Task<PasskeySetupLinkDto> CreatePasskeySetupLinkAsync(CurrentUser admin, string allowlistId, CancellationToken ct)
+    {
+        RequireAdmin(admin);
+        return passkeys.CreateSetupLinkAsync(allowlistId, ct);
     }
 
     public async Task<AdminConfigDto> GetConfigAsync(CurrentUser admin, CancellationToken ct)

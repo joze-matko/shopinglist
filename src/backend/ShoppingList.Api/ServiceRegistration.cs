@@ -51,6 +51,7 @@ public static class ServiceRegistration
         services.AddSingleton<IUserRepository, UserRepository>();
         services.AddSingleton<IUserIdentityRepository, UserIdentityRepository>();
         services.AddSingleton<ISessionRepository, SessionRepository>();
+        services.AddSingleton<IPasskeyRepository, PasskeyRepository>();
         services.AddSingleton<IMembershipIndexRepository, MembershipIndexRepository>();
         services.AddSingleton<IHouseholdRepository, HouseholdRepository>();
         services.AddSingleton<IInvitationRepository, InvitationRepository>();
@@ -66,6 +67,7 @@ public static class ServiceRegistration
         services.AddSingleton<SessionService>();
         services.AddSingleton<UserStatusCache>();
         services.AddSingleton<AuthService>();
+        services.AddSingleton<PasskeyService>();
         services.AddSingleton<RequestAuthenticator>();
         services.AddSingleton<IExternalIdentityValidator, GoogleIdentityValidator>();
 

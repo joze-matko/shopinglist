@@ -1,3 +1,4 @@
+import { startAuthentication, startRegistration, type PublicKeyCredentialCreationOptionsJSON, type PublicKeyCredentialRequestOptionsJSON } from '@simplewebauthn/browser'
 import { config } from '@/config'
 import { createStore } from '@/lib/store'
 import { GUEST_ACCOUNT, deleteAccountDatabase, openAccountDatabase } from '@/data/db'
@@ -107,6 +108,78 @@ export async function signInDev(email: string, displayName: string): Promise<Acc
   const s = (await res.json()) as SessionResponse
   await switchAccount(s)
   return s.user
+}
+
+// ---------------------------------------------------------------- passkeys
+
+interface PasskeyOptions<T> {
+  challengeId: string
+  options: T
+}
+
+/** Runs a WebAuthn ceremony; the user dismissing the system sheet becomes AuthError('passkey_cancelled'). */
+async function ceremony<T>(run: () => Promise<T>): Promise<T> {
+  try {
+    return await run()
+  } catch (e) {
+    const name = (e as { name?: string; cause?: { name?: string } }).cause?.name ?? (e as { name?: string }).name
+    if (name === 'NotAllowedError' || name === 'AbortError') throw new AuthError('passkey_cancelled')
+    if (name === 'SecurityError') throw new AuthError('origin_not_allowed')
+    if (name === 'InvalidStateError') throw new AuthError('passkey_exists') // already registered on this device
+    throw new AuthError('invalid_passkey')
+  }
+}
+
+async function postJson<T>(path: string, body?: unknown): Promise<T> {
+  const res = await authRequest(path, body)
+  if (!res.ok) throw await readError(res)
+  return (await res.json()) as T
+}
+
+/** Short, non-identifying label for a new passkey so the user can tell them apart in Settings. */
+export function deviceLabel(): string {
+  const ua = navigator.userAgent
+  if (/iPhone/.test(ua)) return 'iPhone'
+  if (/iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'iPad'
+  if (/Android/.test(ua)) return 'Android'
+  if (/Macintosh/.test(ua)) return 'Mac'
+  if (/Windows/.test(ua)) return 'Windows'
+  if (/CrOS/.test(ua)) return 'ChromeOS'
+  if (/Linux/.test(ua)) return 'Linux'
+  return ''
+}
+
+/** Sign-in with a discoverable passkey: the device offers this site's passkeys, no username needed. */
+export async function signInWithPasskey(): Promise<AccountInfo> {
+  const begin = await postJson<PasskeyOptions<PublicKeyCredentialRequestOptionsJSON>>('passkey/options')
+  const credential = await ceremony(() => startAuthentication({ optionsJSON: begin.options }))
+  const s = await postJson<SessionResponse>('passkey', { challengeId: begin.challengeId, credential })
+  await switchAccount(s)
+  return s.user
+}
+
+/** Which account an administrator's setup link is for. */
+export function checkPasskeySetup(token: string): Promise<{ email: string }> {
+  return postJson('passkey/setup/check', { token })
+}
+
+/** Creates the account of an administrator's setup link with a new passkey and signs in. */
+export async function signUpWithPasskey(token: string, displayName: string): Promise<AccountInfo> {
+  const begin = await postJson<PasskeyOptions<PublicKeyCredentialCreationOptionsJSON>>('passkey/setup/options', { token, displayName })
+  const credential = await ceremony(() => startRegistration({ optionsJSON: begin.options }))
+  const s = await postJson<SessionResponse>('passkey/setup', { challengeId: begin.challengeId, credential, deviceName: deviceLabel() })
+  await switchAccount(s)
+  return s.user
+}
+
+/** Registers a passkey for the signed-in user; the API calls are passed in to keep this module free of the sync layer. */
+export async function createPasskey<T>(
+  begin: () => Promise<PasskeyOptions<PublicKeyCredentialCreationOptionsJSON>>,
+  complete: (body: { challengeId: string; credential: unknown; deviceName: string }) => Promise<T>,
+): Promise<T> {
+  const options = await begin()
+  const credential = await ceremony(() => startRegistration({ optionsJSON: options.options }))
+  return complete({ challengeId: options.challengeId, credential, deviceName: deviceLabel() })
 }
 
 async function switchAccount(s: SessionResponse): Promise<void> {

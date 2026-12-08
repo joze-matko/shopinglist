@@ -9,7 +9,7 @@ using ShoppingList.Api.Infrastructure;
 namespace ShoppingList.Api.Functions;
 
 public sealed class AccountFunctions(
-    Api api, AccountService accounts, PreferencesService preferences, PushSubscriptionService push, AppConfigService config, IOptions<PushOptions> pushOptions)
+    Api api, AccountService accounts, Auth.PasskeyService passkeys, PreferencesService preferences, PushSubscriptionService push, AppConfigService config, IOptions<PushOptions> pushOptions)
 {
     [Function("Me")]
     public Task<IActionResult> Me([HttpTrigger(AuthorizationLevel.Anonymous, "get", "delete", Route = "me")] HttpRequest req) =>
@@ -23,6 +23,28 @@ public sealed class AccountFunctions(
     [Function("MeExport")]
     public Task<IActionResult> Export([HttpTrigger(AuthorizationLevel.Anonymous, "get", Route = "me/export")] HttpRequest req) =>
         api.RunAsync(req, async user => Api.Ok(await accounts.ExportAsync(user, req.HttpContext.RequestAborted)), perMinute: 5);
+
+    [Function("Passkeys")]
+    public Task<IActionResult> Passkeys([HttpTrigger(AuthorizationLevel.Anonymous, "get", "post", Route = "me/passkeys")] HttpRequest req) =>
+        api.RunAsync(req, async user =>
+        {
+            var ct = req.HttpContext.RequestAborted;
+            if (HttpMethods.IsGet(req.Method)) return Api.Ok(await passkeys.ListAsync(user, ct));
+            var body = await api.BodyAsync<PasskeyCompleteRequest>(req);
+            return Api.Ok(await passkeys.CompleteAddAsync(user, api.RequireAppOrigin(req), body.ChallengeId, body.Credential, body.DeviceName, ct), 201);
+        }, perMinute: 20);
+
+    [Function("PasskeyOptions")]
+    public Task<IActionResult> PasskeyAddOptions([HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "me/passkeys/options")] HttpRequest req) =>
+        api.RunAsync(req, async user => Api.Ok(await passkeys.BeginAddAsync(user, api.RequireAppOrigin(req), req.HttpContext.RequestAborted)), perMinute: 20);
+
+    [Function("Passkey")]
+    public Task<IActionResult> PasskeyDelete([HttpTrigger(AuthorizationLevel.Anonymous, "delete", Route = "me/passkeys/{id}")] HttpRequest req, string id) =>
+        api.RunAsync(req, async user =>
+        {
+            await passkeys.DeleteAsync(user, id, req.HttpContext.RequestAborted);
+            return Api.NoContent();
+        }, perMinute: 20);
 
     [Function("Preferences")]
     public Task<IActionResult> Preferences([HttpTrigger(AuthorizationLevel.Anonymous, "get", "patch", Route = "preferences")] HttpRequest req) =>

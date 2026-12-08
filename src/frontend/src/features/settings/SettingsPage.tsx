@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { Bell, ChevronRight, Download, FileText, Home, Languages, LogOut, Moon, Shield, Smartphone, Tags, Trash2, UserRound } from 'lucide-react'
+import { Bell, ChevronRight, Download, FileText, Home, KeyRound, Languages, LogOut, Moon, Shield, Smartphone, Tags, Trash2, UserRound } from 'lucide-react'
 import { toast } from 'sonner'
 import { PageHeader } from '@/components/common/PageHeader'
 import { SyncIndicator } from '@/components/common/SyncIndicator'
@@ -87,6 +87,7 @@ export function SettingsPage() {
               </Link>
             )}
             {account && <NavRow to="/settings/households" tile="bg-gradient-to-br from-amber-400 to-orange-500" icon={<Home />} label={t('households.title')} />}
+            {account && <NavRow to="/settings/passkeys" tile="bg-brand" icon={<KeyRound />} label={t('passkeys.title')} />}
             {account && <NavRow to="/settings/notifications" tile="bg-gradient-to-br from-rose-400 to-red-500" icon={<Bell />} label={t('notifications.title')} />}
             {account?.isAdmin && <NavRow to="/admin" tile="bg-gradient-to-br from-slate-500 to-slate-700" icon={<Shield />} label={t('admin.title')} />}
           </div>

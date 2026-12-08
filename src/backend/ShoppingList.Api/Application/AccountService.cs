@@ -11,6 +11,7 @@ public sealed class AccountService(
     IUserRepository users,
     IUserIdentityRepository identities,
     ISessionRepository sessions,
+    IPasskeyRepository passkeys,
     IMembershipIndexRepository index,
     IShoppingListRepository lists,
     IHouseholdRepository households,
@@ -57,6 +58,7 @@ public sealed class AccountService(
             preferences = new { p?.PreferredLanguage, categories = p?.CategoriesJson is null ? null : Json.Deserialize<List<CategoryDto>>(p.CategoriesJson) },
             notificationSettings = PreferencesService.ToSettings(await prefs.GetNotificationRowsAsync(user.UserId, ct)),
             sessions = (await sessions.ListAsync(user.UserId, ct)).Select(s => new { s.CreatedAt, s.LastUsedAt, s.ExpiresAt, s.Device }),
+            passkeys = (await passkeys.ListAsync(user.UserId, ct)).Select(k => new { k.Name, k.CreatedAt, k.LastUsedAt }),
             pushDevices = (await push.ListAsync(user.UserId, ct)).Select(s => new { deviceId = s.RowKey, s.Platform, s.CreatedAt, s.LastSuccessfulDeliveryAt }),
             households = (await index.GetUserHouseholdsAsync(user.UserId, ct)).Select(h => new { h.HouseholdId, h.HouseholdName, h.MembershipRole, h.JoinedAt }),
             lists = exportedLists,
@@ -80,6 +82,7 @@ public sealed class AccountService(
         foreach (var entry in await index.GetUserHouseholdsAsync(user.UserId, ct)) await LeaveOrDeleteHouseholdAsync(user.UserId, entry.HouseholdId, ct);
 
         await sessions.DeleteAllAsync(user.UserId, ct);
+        foreach (var k in await passkeys.ListAsync(user.UserId, ct)) await passkeys.DeleteAsync(user.UserId, k.RowKey[Keys.PasskeyPrefix.Length..], ct);
         foreach (var s in await push.ListAsync(user.UserId, ct)) await push.DeleteAsync(user.UserId, s.RowKey, ct);
         await prefs.DeleteAsync(user.UserId, ct);
         await prefs.DeleteAllNotificationRowsAsync(user.UserId, ct);

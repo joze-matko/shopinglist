@@ -25,6 +25,13 @@ setting does not demote an existing admin (use the admin page).
    `Public`.
 3. Users in `PendingApproval` can be activated in Admin → **Users**.
 
+### People without a Google account
+
+Add their email to the **Allowlist**, then tap **Passkey link** on that entry and send them the link
+(share sheet or copy). It works once, for 7 days, and creates an account that signs in with a passkey
+(Face ID / fingerprint / device PIN). Anyone already signed in can add passkeys in Settings → Passkeys.
+See [authentication](authentication.md#passkeys-sign-in-without-google).
+
 CLI alternative: `STORAGE_ACCOUNT_NAME=… dotnet run --project src/tools/ShoppingList.Tools -- allow user@example.com`
 (uses your Azure login; requires the *Storage Table Data Contributor* role).
 

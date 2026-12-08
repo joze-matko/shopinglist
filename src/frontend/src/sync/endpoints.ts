@@ -1,3 +1,4 @@
+import type { PublicKeyCredentialCreationOptionsJSON } from '@simplewebauthn/browser'
 import { apiJson } from './api'
 import type { ListRole } from '@/data/types'
 import type { MemberDto } from './contracts'
@@ -98,6 +99,22 @@ export interface AllowlistEntryDto {
   enabled: boolean
 }
 
+/** Mirrors PasskeyDto in Contracts/Dtos.cs. */
+export interface PasskeyDto {
+  id: string
+  name: string | null
+  createdAt: string
+  lastUsedAt: string | null
+  synced: boolean
+}
+
+/** Mirrors PasskeySetupLinkDto in Contracts/Dtos.cs. */
+export interface PasskeySetupLinkDto {
+  token: string
+  email: string
+  expiresAt: string
+}
+
 export interface AdminConfigDto {
   registrationMode: PublicConfigDto['registrationMode']
   limits: Record<string, number>
@@ -118,6 +135,11 @@ export const api = {
   deleteMe: () => apiJson<void>('me', { method: 'DELETE' }),
   exportMe: () => apiJson<unknown>('me/export'),
   publicConfig: () => apiJson<PublicConfigDto>('config/public'),
+
+  passkeys: () => apiJson<PasskeyDto[]>('me/passkeys'),
+  passkeyOptions: () => apiJson<{ challengeId: string; options: PublicKeyCredentialCreationOptionsJSON }>('me/passkeys/options', { method: 'POST' }),
+  addPasskey: (body: { challengeId: string; credential: unknown; deviceName: string }) => apiJson<PasskeyDto>('me/passkeys', { method: 'POST', body }),
+  deletePasskey: (id: string) => apiJson<void>(`me/passkeys/${enc(id)}`, { method: 'DELETE' }),
 
   members: (listId: string) => apiJson<MemberDto[]>(`lists/${enc(listId)}/members`),
   changeMemberRole: (listId: string, userId: string, role: ListRole) => apiJson<void>(`lists/${enc(listId)}/members/${enc(userId)}`, { method: 'PATCH', body: { role } }),
@@ -150,6 +172,7 @@ export const api = {
     allowlist: () => apiJson<AllowlistEntryDto[]>('manage/allowlist'),
     addAllowlist: (email: string) => apiJson<AllowlistEntryDto>('manage/allowlist', { method: 'POST', body: { email } }),
     removeAllowlist: (id: string) => apiJson<void>(`manage/allowlist/${enc(id)}`, { method: 'DELETE' }),
+    passkeyLink: (id: string) => apiJson<PasskeySetupLinkDto>(`manage/allowlist/${enc(id)}/passkey-link`, { method: 'POST' }),
     configuration: () => apiJson<AdminConfigDto>('manage/configuration'),
     updateConfiguration: (patch: Partial<AdminConfigDto>) => apiJson<AdminConfigDto>('manage/configuration', { method: 'PATCH', body: patch }),
     stats: () => apiJson<AdminStatsDto>('manage/stats'),

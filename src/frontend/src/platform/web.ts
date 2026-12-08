@@ -46,8 +46,9 @@ export const webNotifications: NotificationPlatform = {
     return { endpoint: sub.endpoint, p256dh: toBase64Url(sub.getKey('p256dh')), auth: toBase64Url(sub.getKey('auth')) }
   },
   async unsubscribe() {
-    const reg = await navigator.serviceWorker.ready
-    const sub = await reg.pushManager.getSubscription()
+    // Not `serviceWorker.ready`: it never settles without a registered worker, which would hang sign-out.
+    const reg = await navigator.serviceWorker?.getRegistration()
+    const sub = await reg?.pushManager.getSubscription()
     await sub?.unsubscribe()
   },
 }

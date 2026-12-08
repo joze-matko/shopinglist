@@ -1,13 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { ShoppingBasket, WifiOff } from 'lucide-react'
+import { KeyRound, ShoppingBasket, WifiOff } from 'lucide-react'
+import { browserSupportsWebAuthn } from '@simplewebauthn/browser'
 import { toast } from 'sonner'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { config } from '@/config'
-import { AuthError, signInDev, signInWithGoogleCredential } from '@/auth/session'
+import { AuthError, signInDev, signInWithGoogleCredential, signInWithPasskey } from '@/auth/session'
 import { renderGoogleButton } from '@/auth/google'
 import { INVITE_TOKEN_KEY } from '@/features/invitations/InvitationPage'
 import { GuestImportDialog } from './GuestImportDialog'
@@ -25,6 +26,7 @@ export function SignInPage() {
   const [importOpen, setImportOpen] = useState(false)
   const [devEmail, setDevEmail] = useState('ana@example.com')
   const [devName, setDevName] = useState('Ana')
+  const passkeys = config.backendEnabled && browserSupportsWebAuthn()
 
   const afterSignIn = async () => {
     void refreshHouseholds().catch(() => undefined)
@@ -39,7 +41,8 @@ export function SignInPage() {
       await fn()
       await afterSignIn()
     } catch (e) {
-      setError(e instanceof AuthError ? e.code : 'network_error')
+      const code = e instanceof AuthError ? e.code : 'network_error'
+      if (code !== 'passkey_cancelled') setError(code)
     } finally {
       setBusy(false)
     }
@@ -67,7 +70,21 @@ export function SignInPage() {
 
       <div className="grid w-full max-w-xs gap-4">
         {!navigator.onLine && <p className="flex items-center gap-2 rounded-xl bg-muted p-3 text-sm"><WifiOff className="size-4" /> {t('auth.offline')}</p>}
-        {config.googleClientId ? <div ref={buttonRef} className="flex min-h-11 justify-center" aria-busy={busy} /> : !config.devAuth && <p className="text-center text-sm text-muted-foreground">{t('auth.notConfigured')}</p>}
+        {config.googleClientId ? <div ref={buttonRef} className="flex min-h-11 justify-center" aria-busy={busy} /> : !config.devAuth && !passkeys && <p className="text-center text-sm text-muted-foreground">{t('auth.notConfigured')}</p>}
+
+        {passkeys && (
+          <>
+            {config.googleClientId && (
+              <div className="flex items-center gap-3 text-xs font-medium text-muted-foreground uppercase" aria-hidden="true">
+                <span className="h-px flex-1 bg-border" /> {t('passkeys.or')} <span className="h-px flex-1 bg-border" />
+              </div>
+            )}
+            <Button variant="outline" size="lg" className="h-11 rounded-full bg-card text-[15px] font-semibold shadow-card" disabled={busy} onClick={() => void handle(signInWithPasskey)} data-testid="passkey-signin">
+              <KeyRound className="size-5" /> {t('passkeys.signIn')}
+            </Button>
+            <p className="text-center text-xs text-muted-foreground">{t('passkeys.noGoogle')}</p>
+          </>
+        )}
 
         {config.devAuth && (
           <form className="grid gap-3 rounded-2xl border border-dashed border-amber-400 p-4" onSubmit={(e) => { e.preventDefault(); void handle(() => signInDev(devEmail, devName)) }}>

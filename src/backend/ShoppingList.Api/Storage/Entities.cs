@@ -81,6 +81,49 @@ public sealed class AllowedUserEntity : EntityBase
     public DateTimeOffset AddedAt { get; set; }
     public string AddedBy { get; set; } = "";
     public bool Enabled { get; set; } = true;
+    /// <summary>SHA-256 of the one-time passkey setup secret issued by an administrator (null when none is open).</summary>
+    public string? PasskeySetupHash { get; set; }
+    public DateTimeOffset? PasskeySetupExpiresAt { get; set; }
+}
+
+/// <summary>
+/// Users: PK = UserId, RK = "PASSKEY:{sha256(credentialId)}". Authoritative passkey credential, stored in the
+/// owner's partition so sign-in is a point read by (userHandle, credential id) and account deletion finds it.
+/// </summary>
+public sealed class PasskeyEntity : EntityBase
+{
+    /// <summary>Credential id (base64url).</summary>
+    public string CredentialId { get; set; } = "";
+    /// <summary>COSE public key (base64url).</summary>
+    public string PublicKey { get; set; } = "";
+    public long SignCount { get; set; }
+    /// <summary>User-visible label (e.g. the device it was created on).</summary>
+    public string? Name { get; set; }
+    public string? AaGuid { get; set; }
+    /// <summary>Comma-separated authenticator transports reported at registration.</summary>
+    public string? Transports { get; set; }
+    public bool BackupEligible { get; set; }
+    public DateTimeOffset CreatedAt { get; set; }
+    public DateTimeOffset? LastUsedAt { get; set; }
+}
+
+/// <summary>
+/// Sessions: PK = "WEBAUTHN", RK = ChallengeId. One-time WebAuthn ceremony state (the options sent to the
+/// browser); deleted when used, expired rows are purged by maintenance.
+/// </summary>
+public sealed class WebAuthnChallengeEntity : EntityBase
+{
+    /// <summary>signin | register | add</summary>
+    public string Purpose { get; set; } = "";
+    public string Origin { get; set; } = "";
+    public string OptionsJson { get; set; } = "";
+    public string? UserId { get; set; }
+    /// <summary>For "register": the allowlist entry (email hash) whose setup link is being redeemed.</summary>
+    public string? SetupId { get; set; }
+    /// <summary>The setup secret hash seen when the ceremony began; redeeming requires it to be unchanged (single use).</summary>
+    public string? SetupHash { get; set; }
+    public string? DisplayName { get; set; }
+    public DateTimeOffset ExpiresAt { get; set; }
 }
 
 /// <summary>Configuration: PK = "SYSTEM", RK = key. Application configuration only — never secrets.</summary>

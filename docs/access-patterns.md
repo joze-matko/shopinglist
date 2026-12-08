@@ -22,6 +22,8 @@ transactions (≈ €0.0003 per 10 000).
 | 15 | Accept invitation | point read + conditional update (claim) + membership EGT + final update | 4–6 |
 | 16 | Notification processing | list partition load, conditional delete of NOTIFY, per recipient: preferences partition, user, subscriptions | 3 + 3r |
 | 17 | Daily maintenance | `Maintenance PK le today` (only due days) + per task work | 1 + tasks |
+| 19 | Passkey sign-in | challenge insert; then challenge point read + conditional delete, `Users(userHandle, PASSKEY:{hash})`, `Users(userId, PROFILE)`, counter update, session insert | 6 |
+| 20 | My passkeys | `Users PK=userId and RK in [PASSKEY:, PASSKEY;)` | 1 |
 | 18 | Registration checks | `Configuration PK=SYSTEM` (cached) + `AllowedUsers(ALLOWLIST, emailHash)` | 1–2 |
 
 **Admin-only scans** (bounded, rare): user list (paged) and stats over `Users`.

@@ -19,6 +19,8 @@ const InvitationPage = lazy(() => import('@/features/invitations/InvitationPage'
 const SignInPage = lazy(() => import('@/features/auth/SignInPage').then((m) => ({ default: m.SignInPage })))
 const AdminPage = lazy(() => import('@/features/admin/AdminPage').then((m) => ({ default: m.AdminPage })))
 const InstallPage = lazy(() => import('@/features/pwa/InstallPage').then((m) => ({ default: m.InstallPage })))
+const PasskeySetupPage = lazy(() => import('@/features/auth/PasskeySetupPage').then((m) => ({ default: m.PasskeySetupPage })))
+const PasskeysPage = lazy(() => import('@/features/settings/PasskeysPage').then((m) => ({ default: m.PasskeysPage })))
 const LegalPage = lazy(() => import('@/features/legal/LegalPage').then((m) => ({ default: m.LegalPage })))
 
 const queryClient = new QueryClient({
@@ -36,6 +38,7 @@ export function App() {
           <Suspense fallback={null}>
             <Routes>
               <Route path="/signin" element={<SignInPage />} />
+              <Route path="/passkey-setup" element={<PasskeySetupPage />} />
               <Route element={<AppShell />}>
                 <Route index element={<DashboardPage />} />
                 <Route path="lists/:listId" element={<ListPage />} />
@@ -47,6 +50,7 @@ export function App() {
                 <Route path="settings/categories" element={<CategoriesPage />} />
                 <Route path="settings/households" element={<HouseholdsPage />} />
                 <Route path="settings/install" element={<InstallPage />} />
+                <Route path="settings/passkeys" element={<PasskeysPage />} />
                 <Route path="invite" element={<InvitationPage />} />
                 <Route path="admin" element={<AdminPage />} />
                 <Route path="privacy" element={<LegalPage kind="privacy" />} />

@@ -22,10 +22,15 @@ public static class Keys
     public const string SystemPartition = "SYSTEM";
     public const string AllowlistPartition = "ALLOWLIST";
     public const string InvitationRow = "INVITATION";
+    /// <summary>Users partition rows holding a user's passkey credentials (RK = prefix + SHA-256 of the credential id).</summary>
+    public const string PasskeyPrefix = "PASSKEY:";
+    /// <summary>Sessions-table partition for short-lived, one-time WebAuthn challenges.</summary>
+    public const string WebAuthnChallengePartition = "WEBAUTHN";
 
     public static string Item(string itemId) => ItemPrefix + itemId;
     public static string Member(string userId) => MemberPrefix + userId;
     public static string Op(string opId) => OpPrefix + opId;
+    public static string Passkey(string credentialIdHash) => PasskeyPrefix + credentialIdHash;
     public static string List(string listId) => ListPrefix + listId;
 
     /// <summary>Upper bound for a prefix range query (prefix with its last character incremented).</summary>

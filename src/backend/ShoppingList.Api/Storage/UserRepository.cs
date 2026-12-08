@@ -7,6 +7,8 @@ public interface IUserRepository
 {
     Task<UserEntity?> GetAsync(string userId, CancellationToken ct);
     Task AddAsync(UserEntity user, CancellationToken ct);
+    /// <summary>Inserts a new profile and its first passkey in one transaction. Throws <see cref="ConcurrencyException"/> if either exists.</summary>
+    Task AddWithPasskeyAsync(UserEntity user, PasskeyEntity passkey, CancellationToken ct);
     /// <summary>Conditional update (ETag). Throws <see cref="ConcurrencyException"/> when the user changed meanwhile.</summary>
     Task UpdateAsync(UserEntity user, CancellationToken ct);
     Task DeleteAsync(string userId, CancellationToken ct);
@@ -29,6 +31,21 @@ public sealed class UserRepository(TableStore store) : IUserRepository
         user.PartitionKey = user.UserId;
         user.RowKey = Keys.Profile;
         return Table.AddEntityAsync(user, ct);
+    }
+
+    public async Task AddWithPasskeyAsync(UserEntity user, PasskeyEntity passkey, CancellationToken ct)
+    {
+        user.PartitionKey = user.UserId;
+        user.RowKey = Keys.Profile;
+        passkey.PartitionKey = user.UserId;
+        try
+        {
+            await Table.SubmitTransactionAsync([new TableTransactionAction(TableTransactionActionType.Add, user), new TableTransactionAction(TableTransactionActionType.Add, passkey)], ct);
+        }
+        catch (TableTransactionFailedException ex) when (ex.Status == 409)
+        {
+            throw new ConcurrencyException("User or passkey already exists.");
+        }
     }
 
     public async Task UpdateAsync(UserEntity user, CancellationToken ct)

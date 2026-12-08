@@ -156,6 +156,9 @@
     "importDescription_other": "Na tej napravi imate {{count}} seznamov, ustvarjenih brez računa. Jih prenesem v vaš račun, da se sinhronizirajo?",
     "importConfirm": "Prenesi", "importSkip": "Ne zdaj",
     "errors": {
+      "invalid_passkey": "Ključa za dostop ni bilo mogoče preveriti.", "passkey_expired": "Prijava je trajala predolgo. Poskusite znova.",
+      "setup_link_invalid": "Povezava je neveljavna, že uporabljena ali potekla. Prosite skrbnika za novo.", "account_exists": "Za ta e-naslov račun že obstaja. Prijavite se z Googlom in ključ za dostop dodajte v Nastavitvah.",
+      "origin_not_allowed": "Prijava s tega naslova ni dovoljena.", "passkey_unsupported": "Ta brskalnik ne podpira ključev za dostop.",
       "generic": "Prijava ni uspela. Poskusite znova.", "network_error": "Strežnik ni dosegljiv. Preverite povezavo.",
       "gsi_unavailable": "Prijave z Googlom ni bilo mogoče naložiti.", "invalid_token": "Prijave z Googlom ni bilo mogoče preveriti.",
       "email_not_verified": "Vaš e-poštni naslov pri Googlu ni potrjen.", "registration_closed": "Registracija je trenutno zaprta.",
@@ -216,6 +219,10 @@
     }
   },
   "errors": {
+    "account_exists": "Ta oseba že ima račun. Ključ za dostop lahko doda sama v Nastavitvah.", "allowlist_disabled": "Ta vnos je onemogočen.",
+    "last_passkey": "To je vaš edini način prijave, zato ga ne morete odstraniti. Najprej dodajte drug ključ za dostop.", "passkey_limit": "Dosegli ste največje število ključev za dostop (10).",
+    "passkey_exists": "Ta ključ za dostop je že dodan.", "invalid_passkey": "Ključa za dostop ni bilo mogoče preveriti.",
+    "passkey_expired": "Trajalo je predolgo. Poskusite znova.", "origin_not_allowed": "Ta naslov ni dovoljen.",
     "generic": "Prišlo je do napake. Poskusite znova.", "network_error": "Strežnik ni dosegljiv.", "forbidden": "Za to nimate dovoljenja.",
     "not_found": "Ni najdeno.", "limit_reached": "Dosežena je omejitev.", "validation_failed": "Neveljaven vnos.",
     "invitation_expired": "Povabilo je poteklo.", "invitation_used": "Povabilo je že bilo uporabljeno.",
@@ -241,5 +248,22 @@
       { "h": "Spremembe", "p": "Pogoje lahko posodobimo. O bistvenih spremembah vas obvestimo v aplikaciji." },
       { "h": "Pravo", "p": "[VELJAVNO PRAVO IN PRISTOJNOST]." }
     ]
+  },
+  "passkeys": {
+    "title": "Ključi za dostop", "signIn": "Prijava s ključem za dostop",
+    "or": "ali", "noGoogle": "Nimate Google računa? Prosite skrbnika za povezavo, s katero ustvarite ključ za dostop.",
+    "description": "Prijavljajte se s Face ID, prstnim odtisom ali kodo naprave – brez gesla. Ključi se varno sinhronizirajo prek iCloud Keychain ali Google Password Manager.", "add": "Dodaj ključ za dostop",
+    "added": "Ključ za dostop je dodan", "removed": "Ključ za dostop je odstranjen",
+    "empty": "Še nimate ključa za dostop.", "unnamed": "Ključ za dostop",
+    "created": "Ustvarjen {{date}}", "lastUsed": "nazadnje uporabljen {{date}}",
+    "synced": "Sinhroniziran", "removeTitle": "Odstranim ključ za dostop?",
+    "removeDescription": "S tem ključem se ne boste več mogli prijaviti. Iz upravitelja gesel na napravi ga odstranite posebej.", "remove": "Odstrani",
+    "unsupported": "Ta brskalnik ne podpira ključev za dostop.", "setupTitle": "Ustvarite ključ za dostop",
+    "setupDescription": "Račun za {{email}}. Prijavljali se boste s Face ID, prstnim odtisom ali kodo naprave – brez gesla in brez Google računa.", "setupName": "Vaše ime",
+    "setupCreate": "Ustvari ključ za dostop", "setupChecking": "Preverjam povezavo …",
+    "adminLink": "Povezava za ključ", "adminLinkTitle": "Povezava za ključ za dostop",
+    "adminLinkDescription": "Pošljite to povezavo osebi {{email}}. Z njo ustvari račun s ključem za dostop, brez Google računa. Povezava je enkratna in velja do {{date}}.", "adminLinkShareText": "Ustvari svoj račun za Nakupovalni seznam:",
+    "copy": "Kopiraj", "copied": "Povezava je kopirana",
+    "share": "Deli"
   }
 }

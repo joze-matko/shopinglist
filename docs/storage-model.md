@@ -10,9 +10,9 @@ helpers: `Storage/Keys.cs`.
 |---|---|---|---|---|
 | **ShoppingLists** | `listId` | `META` · `ITEM:{itemId}` · `MEMBER:{userId}` · `NOTIFY` · `OP:{opId}` | ✅ lists, items, direct membership | One partition per list; see below |
 | **Households** | `householdId` | `META` · `MEMBER:{userId}` · `LIST:{listId}` | ✅ household membership | `LIST:` rows are an index of household lists |
-| **Users** | `userId` | `PROFILE` | ✅ | Role (`User`/`SystemAdmin`), status (`Active`/`PendingApproval`/`Disabled`/`Deleting`), `IdentityKey` |
+| **Users** | `userId` | `PROFILE` · `PASSKEY:{sha256(credentialId)}` | ✅ | Role (`User`/`SystemAdmin`), status (`Active`/`PendingApproval`/`Disabled`/`Deleting`), `IdentityKey`; passkey rows: public key, sign counter, AAGUID, device label (≤ 10) |
 | **UserIdentities** | `{provider}:{sha256(provider:subject)}` or `email:{emailHash}` | `ID` | ✅ (identity → user) | Insert-only (`AddEntity`), one partition per identity |
-| **Sessions** | `userId` | `sessionId` | ✅ | Refresh-token hashes (current + previous), expiry |
+| **Sessions** | `userId` · `WEBAUTHN` | `sessionId` · `challengeId` | ✅ | Refresh-token hashes (current + previous), expiry; `WEBAUTHN`: one-time passkey challenges (5 min) |
 | **UserLists** | `userId` | `listId` | ❌ index | Discovery + per-user favourite flag |
 | **UserHouseholds** | `userId` | `householdId` | ❌ index | Discovery |
 | **Invitations** | `sha256(token)` / `R:{emailHash}` / `T:{targetId}` | `INVITATION` / `tokenHash` | ✅ main row | Raw token never stored; `R:`/`T:` partitions are indexes |
@@ -21,7 +21,7 @@ helpers: `Storage/Keys.cs`.
 | **PushSubscriptions** | `userId` | `deviceId` | ✅ | Endpoint must be a known push service host |
 | **UserPreferences** | `userId` | `PREFERENCES` | ✅ | Language, categories (JSON, ≤ 40) |
 | **NotificationPreferences** | `userId` | `GLOBAL` · `LIST:{listId}` · `DAILY` | ✅ | Flags, per-list mute, daily delivery counter |
-| **AllowedUsers** | `ALLOWLIST` | `sha256(email)` | ✅ | Registration allowlist |
+| **AllowedUsers** | `ALLOWLIST` | `sha256(email)` | ✅ | Registration allowlist; optional one-time passkey setup link (`PasskeySetupHash`, expiry) |
 | **Configuration** | `SYSTEM` | `RegistrationMode` · `Limits` · `UserCount` | ✅ | Runtime config (no secrets); cached 60 s |
 | **Maintenance** | due day `yyyyMMdd` | `{kind}:{key}` | ✅ (work queue) | Expiry index: `cleanup-list`, `purge-list`, `expire-invitation` |
 

@@ -19,6 +19,7 @@ public sealed class MaintenanceService(
     ITripRepository trips,
     ListWriter writer,
     AppConfigService config,
+    IPasskeyRepository passkeys,
     TimeProvider clock,
     ILogger<MaintenanceService> logger)
 {
@@ -44,6 +45,15 @@ public sealed class MaintenanceService(
                 // Left in place: retried on the next run (tasks are idempotent).
                 logger.LogWarning(ex, "Maintenance task {Kind} failed", task.Kind);
             }
+        }
+        try
+        {
+            var purged = await passkeys.PurgeExpiredChallengesAsync(clock.GetUtcNow(), ct);
+            if (purged > 0) logger.LogInformation("Purged {Count} expired passkey challenges", purged);
+        }
+        catch (Exception ex) when (ex is not OperationCanceledException)
+        {
+            logger.LogWarning(ex, "Purging expired passkey challenges failed");
         }
         logger.LogInformation("Maintenance completed {Done}/{Due} tasks", done, due.Count);
         return done;

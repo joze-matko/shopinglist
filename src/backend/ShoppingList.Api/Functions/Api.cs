@@ -1,3 +1,4 @@
+using System.Runtime.CompilerServices;
 using System.Net;
 using System.Text.Json;
 using Microsoft.AspNetCore.Http;
@@ -21,18 +22,19 @@ public sealed class Api(RequestAuthenticator authenticator, RateLimiter limiter,
     public const string CsrfHeader = "X-Requested-With";
     public const string CsrfValue = "shoppinglist";
 
-    public Task<IActionResult> RunAsync(HttpRequest req, Func<CurrentUser, Task<IActionResult>> handler, int perMinute = 120) =>
+    // Each endpoint has its own window (bucket = calling function), so one busy endpoint cannot exhaust a stricter one.
+    public Task<IActionResult> RunAsync(HttpRequest req, Func<CurrentUser, Task<IActionResult>> handler, int perMinute = 120, [CallerMemberName] string bucket = "") =>
         ExecuteAsync(req, async () =>
         {
             var user = await authenticator.AuthenticateAsync(req, req.HttpContext.RequestAborted);
-            limiter.Enforce("u:" + user.UserId, perMinute, TimeSpan.FromMinutes(1));
+            limiter.Enforce($"u:{user.UserId}:{bucket}", perMinute, TimeSpan.FromMinutes(1));
             return await handler(user);
         });
 
-    public Task<IActionResult> RunAnonymousAsync(HttpRequest req, Func<Task<IActionResult>> handler, int perMinute = 30) =>
+    public Task<IActionResult> RunAnonymousAsync(HttpRequest req, Func<Task<IActionResult>> handler, int perMinute = 30, [CallerMemberName] string bucket = "") =>
         ExecuteAsync(req, async () =>
         {
-            limiter.Enforce("ip:" + ClientIp(req), perMinute, TimeSpan.FromMinutes(1));
+            limiter.Enforce($"ip:{ClientIp(req)}:{bucket}", perMinute, TimeSpan.FromMinutes(1));
             return await handler();
         });
 
@@ -81,6 +83,19 @@ public sealed class Api(RequestAuthenticator authenticator, RateLimiter limiter,
         if (req.Headers[CsrfHeader] != CsrfValue) throw ApiException.Forbidden("csrf_check_failed");
         var origin = req.Headers.Origin.ToString();
         if (origin.Length > 0 && !IsAllowedOrigin(origin, req)) throw ApiException.Forbidden("origin_not_allowed");
+    }
+
+    /// <summary>
+    /// The calling page's origin, required and allowed (passkeys bind the relying party to it). Same-origin
+    /// proxies are not accepted here: the relying party must be an explicitly configured app origin.
+    /// </summary>
+    public string RequireAppOrigin(HttpRequest req)
+    {
+        var origin = req.Headers.Origin.ToString();
+        if (origin.Length == 0 || !cors.Value.Origins.Contains(origin, StringComparer.OrdinalIgnoreCase)
+            || !Uri.TryCreate(origin, UriKind.Absolute, out var o) || o.AbsolutePath != "/" || (o.Scheme != "https" && !o.IsLoopback))
+            throw ApiException.Forbidden("origin_not_allowed");
+        return origin;
     }
 
     private bool IsAllowedOrigin(string origin, HttpRequest req)

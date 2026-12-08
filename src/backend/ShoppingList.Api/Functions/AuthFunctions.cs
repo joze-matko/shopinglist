@@ -18,6 +18,7 @@ public sealed class AuthFunctions(
     IExternalIdentityValidator google,
     AuthService auth,
     SessionService sessions,
+    PasskeyService passkeys,
     TokenService tokens,
     UserStatusCache users,
     IUserPreferencesRepository prefs,
@@ -51,6 +52,44 @@ public sealed class AuthFunctions(
             var user = await auth.SignInAsync(identity, null, req.HttpContext.RequestAborted);
             return await StartSessionAsync(req, user);
         }, perMinute: 60);
+
+    [Function("AuthPasskeyOptions")]
+    public Task<IActionResult> PasskeyOptions([HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "auth/passkey/options")] HttpRequest req) =>
+        api.RunAnonymousAsync(req, async () => Api.Ok(await passkeys.BeginSignInAsync(api.RequireAppOrigin(req), req.HttpContext.RequestAborted)), perMinute: 30);
+
+    [Function("AuthPasskey")]
+    public Task<IActionResult> Passkey([HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "auth/passkey")] HttpRequest req) =>
+        api.RunAnonymousAsync(req, async () =>
+        {
+            var origin = api.RequireAppOrigin(req);
+            var body = await api.BodyAsync<PasskeyCompleteRequest>(req);
+            var user = await passkeys.CompleteSignInAsync(origin, body.ChallengeId, body.Credential, req.HttpContext.RequestAborted);
+            return await StartSessionAsync(req, user);
+        }, perMinute: 30);
+
+    [Function("AuthPasskeySetupCheck")]
+    public Task<IActionResult> PasskeySetupCheck([HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "auth/passkey/setup/check")] HttpRequest req) =>
+        api.RunAnonymousAsync(req, async () =>
+            Api.Ok(await passkeys.CheckSetupAsync((await api.BodyAsync<PasskeySetupRequest>(req)).Token, req.HttpContext.RequestAborted)), perMinute: 30);
+
+    [Function("AuthPasskeySetupOptions")]
+    public Task<IActionResult> PasskeySetupOptions([HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "auth/passkey/setup/options")] HttpRequest req) =>
+        api.RunAnonymousAsync(req, async () =>
+        {
+            var origin = api.RequireAppOrigin(req);
+            var body = await api.BodyAsync<PasskeySetupRequest>(req);
+            return Api.Ok(await passkeys.BeginRegistrationAsync(origin, body.Token, body.DisplayName, req.HttpContext.RequestAborted));
+        }, perMinute: 30);
+
+    [Function("AuthPasskeySetup")]
+    public Task<IActionResult> PasskeySetup([HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "auth/passkey/setup")] HttpRequest req) =>
+        api.RunAnonymousAsync(req, async () =>
+        {
+            var origin = api.RequireAppOrigin(req);
+            var body = await api.BodyAsync<PasskeyCompleteRequest>(req);
+            var user = await passkeys.CompleteRegistrationAsync(origin, body.ChallengeId, body.Credential, body.DeviceName, req.HttpContext.RequestAborted);
+            return await StartSessionAsync(req, user);
+        }, perMinute: 30);
 
     [Function("AuthRefresh")]
     public Task<IActionResult> Refresh([HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "auth/refresh")] HttpRequest req) =>

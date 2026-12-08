@@ -41,6 +41,10 @@ public sealed class AdminFunctions(Api api, AdminService admin)
             return Api.NoContent();
         });
 
+    [Function("AdminPasskeySetupLink")]
+    public Task<IActionResult> PasskeySetupLink([HttpTrigger(AuthorizationLevel.Anonymous, "post", Route = "manage/allowlist/{id}/passkey-link")] HttpRequest req, string id) =>
+        api.RunAsync(req, async user => Api.Ok(await admin.CreatePasskeySetupLinkAsync(user, id, req.HttpContext.RequestAborted), 201), perMinute: 20);
+
     [Function("AdminConfiguration")]
     public Task<IActionResult> Configuration([HttpTrigger(AuthorizationLevel.Anonymous, "get", "patch", Route = "manage/configuration")] HttpRequest req) =>
         api.RunAsync(req, async user =>

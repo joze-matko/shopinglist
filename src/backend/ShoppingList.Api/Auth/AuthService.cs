@@ -36,6 +36,59 @@ public sealed class AuthService(
         return await CompleteSignInAsync(created, identity, ct);
     }
 
+    /// <summary>Signs in an existing account whose credential was verified by the caller (passkeys).</summary>
+    public Task<UserEntity> SignInUserAsync(UserEntity user, CancellationToken ct) =>
+        CompleteSignInAsync(user, new ExternalIdentity("passkey", "", user.Email, true, user.DisplayName), ct);
+
+    /// <summary>The account registered with this email, if any (email index verified against the profile).</summary>
+    public async Task<UserEntity?> FindByEmailAsync(string email, CancellationToken ct)
+    {
+        var index = await identities.FindAsync(Keys.EmailIndex(email), ct);
+        if (index is null) return null;
+        var user = await users.GetAsync(index.UserId, ct);
+        return user is not null && string.Equals(user.EmailHash, Hashing.EmailHash(email), StringComparison.Ordinal) ? user : null;
+    }
+
+    /// <summary>
+    /// Creates an account from an administrator-issued passkey setup link. The administrator's allowlist entry
+    /// is the admission (registration mode is not consulted); the user limit still applies. Profile and first
+    /// passkey are written atomically in the user's partition, then the identity mapping and email index.
+    /// </summary>
+    public async Task<UserEntity> RegisterWithPasskeyAsync(string userId, string email, string displayName, PasskeyEntity passkey, CancellationToken ct)
+    {
+        var (_, limits) = await config.GetAsync(ct);
+        var bootstrap = IsBootstrapAdmin(email);
+        if (!await config.TryReserveUserSlotAsync(bootstrap ? int.MaxValue : limits.MaxUsers, ct)) throw ApiException.Forbidden("user_limit_reached");
+        var now = clock.GetUtcNow();
+        var identityKey = Keys.Identity("passkey", passkey.CredentialId);
+        var user = new UserEntity
+        {
+            UserId = userId,
+            DisplayName = TextNormalizer.Clean(displayName, 60) is { Length: > 0 } n ? n : email.Split('@')[0],
+            Email = email,
+            EmailHash = Hashing.EmailHash(email),
+            EmailVerified = true, // vouched for by the administrator who issued the setup link
+            Role = bootstrap ? "SystemAdmin" : "User",
+            Status = "Active",
+            RegistrationDate = now,
+            LastLoginDate = now,
+            IdentityKey = identityKey,
+        };
+        try
+        {
+            await users.AddWithPasskeyAsync(user, passkey, ct);
+        }
+        catch (ConcurrencyException)
+        {
+            await config.ReleaseUserSlotAsync(ct);
+            throw ApiException.Conflict();
+        }
+        await identities.TryAddAsync(identityKey, new IdentityEntity { UserId = userId, Provider = "passkey", ProviderSubjectHash = identityKey, CreatedAt = now }, ct);
+        await identities.UpsertEmailIndexAsync(email, userId, ct);
+        logger.LogInformation("Registered user {UserId} with a passkey setup link", userId);
+        return await CompleteSignInAsync(user, new ExternalIdentity("passkey", "", email, true, user.DisplayName), ct);
+    }
+
     private async Task<UserEntity> CompleteSignInAsync(UserEntity user, ExternalIdentity identity, CancellationToken ct)
     {
         if (user.Status == "Disabled" || user.Status == "Deleting") throw ApiException.Forbidden("account_disabled");

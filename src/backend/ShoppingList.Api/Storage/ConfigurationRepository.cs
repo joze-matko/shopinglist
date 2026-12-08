@@ -14,6 +14,8 @@ public interface IConfigurationRepository
     Task<List<AllowedUserEntity>> GetAllowlistAsync(CancellationToken ct);
     Task<AllowedUserEntity?> GetAllowedAsync(string emailHash, CancellationToken ct);
     Task UpsertAllowedAsync(AllowedUserEntity entity, CancellationToken ct);
+    /// <summary>Conditional update (ETag). Returns false when the entry changed or disappeared meanwhile.</summary>
+    Task<bool> TryUpdateAllowedAsync(AllowedUserEntity entity, CancellationToken ct);
     Task DeleteAllowedAsync(string emailHash, CancellationToken ct);
 }
 
@@ -67,6 +69,19 @@ public sealed class ConfigurationRepository(TableStore store) : IConfigurationRe
     }
 
     public Task UpsertAllowedAsync(AllowedUserEntity e, CancellationToken ct) => Allow.UpsertEntityAsync(e, TableUpdateMode.Replace, ct);
+
+    public async Task<bool> TryUpdateAllowedAsync(AllowedUserEntity e, CancellationToken ct)
+    {
+        try
+        {
+            await Allow.UpdateEntityAsync(e, e.ETag, TableUpdateMode.Replace, ct);
+            return true;
+        }
+        catch (RequestFailedException ex) when (ex.Status is 404 or 412)
+        {
+            return false;
+        }
+    }
 
     public async Task DeleteAllowedAsync(string emailHash, CancellationToken ct) => await Allow.DeleteEntityAsync(Keys.AllowlistPartition, emailHash, ETag.All, ct);
 }

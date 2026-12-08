@@ -14,6 +14,16 @@ public sealed record AccountDto(string UserId, string DisplayName, string Email,
 public sealed record SessionDto(string AccessToken, int ExpiresIn, AccountDto User);
 public sealed record MeDto(string UserId, string DisplayName, string Email, bool IsAdmin, string? PreferredLanguage, DateTimeOffset RegistrationDate);
 
+// ---------- Passkeys ----------
+/// <summary>WebAuthn options for navigator.credentials.create/get, plus the one-time id of the stored ceremony.</summary>
+public sealed record PasskeyOptionsDto(string ChallengeId, JsonElement Options);
+/// <summary>Completes a ceremony. Credential is the browser's PublicKeyCredential as JSON (base64url fields).</summary>
+public sealed record PasskeyCompleteRequest(string? ChallengeId, JsonElement Credential, string? DeviceName);
+public sealed record PasskeySetupRequest(string? Token, string? DisplayName);
+public sealed record PasskeySetupInfoDto(string Email);
+public sealed record PasskeySetupLinkDto(string Token, string Email, DateTimeOffset ExpiresAt);
+public sealed record PasskeyDto(string Id, string? Name, DateTimeOffset CreatedAt, DateTimeOffset? LastUsedAt, bool Synced);
+
 // ---------- Sync ----------
 public sealed record OperationDto(string OpId, string ListId, string Type, string EntityId, long BaseVersion, DateTimeOffset ClientTime, JsonElement Payload);
 public sealed record KnownListDto(string ListId, long SinceVersion);

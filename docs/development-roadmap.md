@@ -38,6 +38,7 @@
 | ADR-8 | Expiry index table instead of scans for retention | Accepted |
 | ADR-9 | Logical JSONL backups with restore that forces full client resync | Accepted |
 | ADR-10 | Managed identity only; shared-key access disabled on the storage account | Accepted |
+| ADR-11 | Passkeys (WebAuthn, Fido2NetLib) as the non-Google sign-in; accounts only via admin one-time setup links, no passwords or email delivery | Accepted |
 
 Details and trade-offs: [architecture](architecture.md), [concurrency](concurrency.md),
 [synchronization](synchronization.md), [authentication](authentication.md).
@@ -45,7 +46,7 @@ Details and trade-offs: [architecture](architecture.md), [concurrency](concurren
 ## Assumptions made without asking
 
 - West Europe, EUR, single production environment.
-- Google is the only sign-in provider for the MVP.
+- Google and passkeys are the sign-in methods; passkey-only accounts are created by an administrator's setup link.
 - Default limits (50 users, 300 items/list, 20 members) suit a family/friends deployment and are
   changeable at runtime.
 - Weekly backups with up to 7 days recovery point are acceptable.

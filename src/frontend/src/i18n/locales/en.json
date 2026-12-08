@@ -136,6 +136,9 @@
     "importDescription_other": "You have {{count}} lists on this device created without an account. Move them into your account so they sync?",
     "importConfirm": "Move", "importSkip": "Not now",
     "errors": {
+      "invalid_passkey": "The passkey could not be verified.", "passkey_expired": "That took too long. Please try again.",
+      "setup_link_invalid": "This link is invalid, already used or expired. Ask the administrator for a new one.", "account_exists": "An account with this email already exists. Sign in with Google and add a passkey in Settings.",
+      "origin_not_allowed": "Signing in from this address is not allowed.", "passkey_unsupported": "This browser does not support passkeys.",
       "generic": "Sign-in failed. Please try again.", "network_error": "Cannot reach the server. Check your connection.",
       "gsi_unavailable": "Google sign-in could not be loaded.", "invalid_token": "Google sign-in could not be verified.",
       "email_not_verified": "Your Google email address is not verified.", "registration_closed": "Registration is currently closed.",
@@ -196,6 +199,10 @@
     }
   },
   "errors": {
+    "account_exists": "This person already has an account. They can add a passkey themselves in Settings.", "allowlist_disabled": "This entry is disabled.",
+    "last_passkey": "This is your only way to sign in, so it can't be removed. Add another passkey first.", "passkey_limit": "You have reached the maximum number of passkeys (10).",
+    "passkey_exists": "This passkey has already been added.", "invalid_passkey": "The passkey could not be verified.",
+    "passkey_expired": "That took too long. Please try again.", "origin_not_allowed": "This address is not allowed.",
     "generic": "Something went wrong. Please try again.", "network_error": "Cannot reach the server.", "forbidden": "You do not have permission for this.",
     "not_found": "Not found.", "limit_reached": "A limit has been reached.", "validation_failed": "Invalid input.",
     "invitation_expired": "The invitation has expired.", "invitation_used": "The invitation was already used.",
@@ -221,5 +228,22 @@
       { "h": "Changes", "p": "We may update these terms. Material changes will be announced in the app." },
       { "h": "Law", "p": "[GOVERNING LAW AND JURISDICTION]." }
     ]
+  },
+  "passkeys": {
+    "title": "Passkeys", "signIn": "Sign in with a passkey",
+    "or": "or", "noGoogle": "No Google account? Ask the administrator for a link to create a passkey.",
+    "description": "Sign in with Face ID, your fingerprint or your device PIN – no password. Passkeys sync securely through iCloud Keychain or Google Password Manager.", "add": "Add a passkey",
+    "added": "Passkey added", "removed": "Passkey removed",
+    "empty": "You have no passkeys yet.", "unnamed": "Passkey",
+    "created": "Created {{date}}", "lastUsed": "last used {{date}}",
+    "synced": "Synced", "removeTitle": "Remove this passkey?",
+    "removeDescription": "You won't be able to sign in with it anymore. Remove it from your device's password manager separately.", "remove": "Remove",
+    "unsupported": "This browser does not support passkeys.", "setupTitle": "Create your passkey",
+    "setupDescription": "Account for {{email}}. You will sign in with Face ID, your fingerprint or your device PIN – no password and no Google account.", "setupName": "Your name",
+    "setupCreate": "Create passkey", "setupChecking": "Checking the link…",
+    "adminLink": "Passkey link", "adminLinkTitle": "Passkey setup link",
+    "adminLinkDescription": "Send this link to {{email}}. With it they create an account with a passkey, no Google account needed. The link works once and is valid until {{date}}.", "adminLinkShareText": "Create your Shopping List account:",
+    "copy": "Copy", "copied": "Link copied",
+    "share": "Share"
   }
 }
