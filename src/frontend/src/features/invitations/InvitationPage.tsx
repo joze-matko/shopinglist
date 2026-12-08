@@ -80,7 +80,7 @@ export function InvitationPage() {
           preview.data.status !== 'pending' ? (
             <EmptyState icon={<MailX />} title={t(`invitations.status.${preview.data.status}`)} action={<Button onClick={() => navigate('/')}>{t('common.backHome')}</Button>} />
           ) : (
-            <div className="flex flex-col items-center gap-4 rounded-3xl border bg-card p-6 text-center shadow-sm">
+            <div className="flex flex-col items-center gap-4 rounded-[28px] bg-card p-6 text-center shadow-card">
               <div className="flex size-16 items-center justify-center rounded-3xl bg-primary/10 text-primary">{preview.data.kind === 'list' ? <ListChecks className="size-8" /> : <Home className="size-8" />}</div>
               <div>
                 <p className="text-sm text-muted-foreground">{t(preview.data.kind === 'list' ? 'invitations.fromList' : 'invitations.fromHousehold', { name: preview.data.invitedByName })}</p>

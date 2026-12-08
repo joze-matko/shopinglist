@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { useLiveQuery } from 'dexie-react-hooks'
-import { ChevronDown, CirclePlus, Home, Plus, UserRound } from 'lucide-react'
+import { ChevronDown, Home, Plus, UserRound } from 'lucide-react'
 import { PageHeader } from '@/components/common/PageHeader'
 import { SyncIndicator } from '@/components/common/SyncIndicator'
 import { EmptyState } from '@/components/common/EmptyState'
@@ -20,6 +20,8 @@ import { ListFormDialog } from '@/features/lists/ListFormDialog'
 import { PendingInvitations } from '@/features/invitations/PendingInvitations'
 import { InstallBanner } from '@/features/pwa/InstallBanner'
 import { ThemeToggle } from '@/app/ThemeToggle'
+import { listGradient } from '@/data/categories'
+import { currentLocale } from '@/i18n'
 
 export function DashboardPage() {
   const { t } = useTranslation()
@@ -52,6 +54,7 @@ export function DashboardPage() {
     <>
       <PageHeader
         title={t('app.name')}
+        eyebrow={new Date().toLocaleDateString(currentLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}
         actions={
           <>
             <SyncIndicator />
@@ -59,7 +62,7 @@ export function DashboardPage() {
             <Button variant="ghost" size="icon-lg" className="rounded-full" asChild aria-label={auth.account ? t('settings.account') : t('auth.signIn')}>
               <Link to={auth.account ? '/settings' : '/signin'}>
                 {auth.account ? (
-                  <span className="flex size-[30px] items-center justify-center rounded-full bg-gradient-to-b from-muted-foreground/70 to-muted-foreground text-[13px] font-semibold text-white">{auth.account.displayName.slice(0, 1).toUpperCase()}</span>
+                  <span className="bg-brand flex size-[32px] items-center justify-center rounded-full text-[14px] font-bold text-white shadow-glow">{auth.account.displayName.slice(0, 1).toUpperCase()}</span>
                 ) : (
                   <UserRound className="size-6" />
                 )}
@@ -73,26 +76,35 @@ export function DashboardPage() {
         {auth.status === 'signed-in' && <PendingInvitations />}
 
         {lists === undefined ? (
-          <div className="ios-group [--ios-inset:60px]">
-            {[0, 1, 2].map((i) => <div key={i} className="flex h-[60px] items-center gap-3 px-4"><Skeleton className="size-8 rounded-[8px]" /><Skeleton className="h-4 flex-1" /></div>)}
+          <div className="ios-group [--ios-inset:72px]">
+            {[0, 1, 2].map((i) => <div key={i} className="flex h-[72px] items-center gap-3.5 px-3.5"><Skeleton className="size-11 rounded-[14px]" /><Skeleton className="h-4 flex-1" /></div>)}
           </div>
         ) : lists.length === 0 ? (
           <EmptyState
             icon="🧺"
             title={t('dashboard.emptyTitle')}
             description={t('dashboard.emptyDescription')}
-            action={<Button size="lg" className="h-11 rounded-full px-6 text-[17px]" onClick={() => setCreating(true)}><Plus /> {t('lists.new')}</Button>}
+            action={<Button size="lg" className="h-12 rounded-full px-7 text-[17px] font-semibold" onClick={() => setCreating(true)}><Plus className="size-5" /> {t('lists.new')}</Button>}
           />
         ) : (
           <>
             {groups.recent.length > 1 && (
               <section>
                 <h2 className="ios-section-header">{t('dashboard.recent')}</h2>
-                <div className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+                <div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 pt-0.5 pb-3 [scrollbar-width:none]">
                   {groups.recent.map((l) => (
-                    <Link key={l.id} to={`/lists/${l.id}`} className="flex shrink-0 items-center gap-2 rounded-full bg-card py-1.5 pr-4 pl-1.5 text-[15px] font-medium active:bg-muted/60">
-                      <span className="flex size-7 items-center justify-center rounded-full text-white" style={{ background: l.colour }}><AppIcon name={l.icon} className="size-3.5" /></span>
-                      {l.name}
+                    <Link
+                      key={l.id}
+                      to={`/lists/${l.id}`}
+                      className="relative flex h-[108px] w-[150px] shrink-0 snap-start flex-col justify-between overflow-hidden rounded-[22px] p-3.5 text-white shadow-card transition-transform active:scale-[0.97]"
+                      style={{ background: listGradient(l.colour) }}
+                    >
+                      <span className="absolute -top-6 -right-6 size-20 rounded-full bg-white/20" aria-hidden="true" />
+                      <span className="relative flex size-9 items-center justify-center rounded-xl bg-white/25 backdrop-blur-sm"><AppIcon name={l.icon} className="size-5" /></span>
+                      <span className="relative min-w-0">
+                        <span className="block truncate text-[16px] leading-5 font-bold">{l.name}</span>
+                        <span className="block text-[12px] font-medium tabular-nums opacity-85">{l.itemCount === 0 ? t('lists.empty') : t('lists.progress', { done: l.purchasedCount, total: l.itemCount })}</span>
+                      </span>
                     </Link>
                   ))}
                 </div>
@@ -103,13 +115,13 @@ export function DashboardPage() {
               {groups.personal.length === 0 ? (
                 <p className="px-4 text-[15px] text-muted-foreground">{t('dashboard.noPersonal')}</p>
               ) : (
-                <div className="ios-group [--ios-inset:60px]">{groups.personal.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}</div>
+                <div className="ios-group [--ios-inset:72px]">{groups.personal.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}</div>
               )}
             </section>
             {groups.byHousehold.map((g) => (
               <section key={g.id}>
                 <h2 className="ios-section-header flex items-center gap-1.5"><Home className="size-3.5" /> {g.name}</h2>
-                <div className="ios-group [--ios-inset:60px]">{g.lists.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}</div>
+                <div className="ios-group [--ios-inset:72px]">{g.lists.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}</div>
               </section>
             ))}
             {groups.archived.length > 0 && (
@@ -117,7 +129,7 @@ export function DashboardPage() {
                 <button className="ios-section-header flex items-center gap-1" onClick={() => setShowArchived((v) => !v)}>
                   <ChevronDown className={`size-3.5 transition-transform ${showArchived ? '' : '-rotate-90'}`} /> {t('dashboard.archived', { count: groups.archived.length })}
                 </button>
-                {showArchived && <div className="ios-group [--ios-inset:60px]">{groups.archived.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}</div>}
+                {showArchived && <div className="ios-group [--ios-inset:72px]">{groups.archived.map((l) => <ListCard key={l.id} list={l} memberCount={memberCounts.get(l.id) ?? 1} />)}</div>}
               </section>
             )}
           </>
@@ -125,7 +137,7 @@ export function DashboardPage() {
       </div>
       {lists && lists.length > 0 && (
         <BottomToolbar>
-          <ToolbarButton onClick={() => setCreating(true)} data-testid="create-list" icon={<CirclePlus className="fill-primary text-primary-foreground" strokeWidth={2.2} />}>
+          <ToolbarButton prominent onClick={() => setCreating(true)} data-testid="create-list" icon={<Plus strokeWidth={2.6} />}>
             {t('lists.new')}
           </ToolbarButton>
         </BottomToolbar>

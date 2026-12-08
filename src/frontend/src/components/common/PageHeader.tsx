@@ -16,12 +16,14 @@ function useBackLabel(back: string | boolean | undefined): string {
  * iOS-style navigation bar. Top-level screens (no `back`) get a large title that collapses into the
  * translucent bar on scroll; pushed screens get a centred inline title and a "‹ Previous" back button.
  */
-export function PageHeader({ title, back, actions, children, large = !back }: {
+export function PageHeader({ title, back, actions, children, large = !back, eyebrow }: {
   title: ReactNode
   back?: string | boolean
   actions?: ReactNode
   children?: ReactNode
   large?: boolean
+  /** Small line above the large title (e.g. today's date). */
+  eyebrow?: ReactNode
 }) {
   const navigate = useNavigate()
   const backLabel = useBackLabel(back)
@@ -30,7 +32,7 @@ export function PageHeader({ title, back, actions, children, large = !back }: {
 
   useEffect(() => {
     if (!large || !sentinel.current) return
-    const observer = new IntersectionObserver(([entry]) => setCollapsed(!entry!.isIntersecting), { rootMargin: '-52px 0px 0px 0px' })
+    const observer = new IntersectionObserver(([entry]) => setCollapsed(!entry!.isIntersecting), { rootMargin: '-56px 0px 0px 0px' })
     observer.observe(sentinel.current)
     return () => observer.disconnect()
   }, [large])
@@ -40,18 +42,18 @@ export function PageHeader({ title, back, actions, children, large = !back }: {
       <header
         className={cn(
           'sticky top-0 z-20 pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-200',
-          collapsed ? 'border-b-[0.5px] border-border bg-bar backdrop-blur-xl backdrop-saturate-150' : 'border-b-[0.5px] border-transparent bg-background',
+          collapsed ? 'glass border-b-[0.5px] border-border/70' : 'border-b-[0.5px] border-transparent',
         )}
       >
-        <div className="mx-auto grid h-11 max-w-2xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 px-2">
+        <div className="mx-auto grid h-12 max-w-2xl grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-1 px-2">
           <div className="flex min-w-0 items-center">
             {back && (
               <button
                 type="button"
                 onClick={() => (typeof back === 'string' ? navigate(back) : navigate(-1))}
-                className="-ml-1 flex h-11 min-w-0 items-center text-[17px] text-primary active:opacity-40"
+                className="flex h-9 min-w-0 items-center gap-0.5 rounded-full pr-3 pl-1.5 text-[16px] font-medium text-primary transition-transform active:scale-95 glass shadow-card"
               >
-                <ChevronLeft className="size-7 shrink-0" strokeWidth={2.5} />
+                <ChevronLeft className="size-6 shrink-0" strokeWidth={2.6} />
                 <span className="truncate">{backLabel}</span>
               </button>
             )}
@@ -68,8 +70,9 @@ export function PageHeader({ title, back, actions, children, large = !back }: {
         {children}
       </header>
       {large && (
-        <div className="mx-auto max-w-2xl px-4 pt-0.5 pb-2">
-          <h1 className="text-[34px] leading-[41px] font-bold tracking-[0.011em]">{title}</h1>
+        <div className="mx-auto max-w-2xl px-4 pt-1 pb-3">
+          {eyebrow && <div className="mb-0.5 text-[13px] font-semibold tracking-[0.06em] text-muted-foreground uppercase">{eyebrow}</div>}
+          <h1 className="text-[36px] leading-[42px] font-extrabold tracking-[-0.02em]">{title}</h1>
           <div ref={sentinel} className="h-px" />
         </div>
       )}

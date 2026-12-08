@@ -25,7 +25,7 @@ import { AddItemBar } from './AddItemBar'
 import { ItemEditSheet } from './ItemEditSheet'
 import { ItemRow } from './ItemRow'
 import { ListFormDialog } from './ListFormDialog'
-import { categoryEmoji } from '@/data/categories'
+import { categoryEmoji, listColour, listGradient } from '@/data/categories'
 import { BottomToolbar, ToolbarButton } from '@/components/common/BottomToolbar'
 import { groupItems } from './grouping'
 
@@ -69,7 +69,7 @@ export function ListPage() {
   if (!list || !items) {
     return (
       <div className="mx-auto grid max-w-2xl gap-3 p-4 pt-20">
-        {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-13 rounded-xl" />)}
+        {[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-13 rounded-[20px]" />)}
       </div>
     )
   }
@@ -86,7 +86,7 @@ export function ListPage() {
       <PageHeader
         back="/"
         large
-        title={<span style={{ color: list.colour }}>{list.name}</span>}
+        title={<span style={{ color: listColour(list.colour) }}>{list.name}</span>}
         actions={
           <>
             <SyncIndicator />
@@ -112,20 +112,23 @@ export function ListPage() {
             </DropdownMenu>
           </>
         }
-      >
-        <div className="mx-auto h-[2px] max-w-2xl bg-transparent">
-          <div className="h-full transition-[width] duration-500" style={{ width: `${total ? (done / total) * 100 : 0}%`, background: list.colour }} />
-        </div>
-      </PageHeader>
+      />
 
       <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 pt-1 pb-4">
         {!readOnly && <AddItemBar listId={list.id} items={items} />}
         {readOnly && <p className="rounded-xl bg-muted px-4 py-3 text-sm text-muted-foreground">{t('lists.viewerNotice')}</p>}
 
-        <div className="flex items-center justify-between px-1 text-[13px] text-muted-foreground">
-          <span>{t('lists.progress', { done, total })}</span>
-          {estimate > 0 && <span>{t('lists.estimate', { amount: formatMoney(estimate, list.currency, locale) })}</span>}
-        </div>
+        {total > 0 && (
+          <div className="rounded-[20px] bg-card px-4 py-3.5 shadow-card">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="text-[15px] font-semibold tabular-nums">{t('lists.progress', { done, total })}</span>
+              {estimate > 0 && <span className="text-[13px] text-muted-foreground tabular-nums">{t('lists.estimate', { amount: formatMoney(estimate, list.currency, locale) })}</span>}
+            </div>
+            <div className="mt-2.5 h-2 overflow-hidden rounded-full bg-muted">
+              <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${(done / total) * 100}%`, background: listGradient(list.colour) }} />
+            </div>
+          </div>
+        )}
 
         {total === 0 ? (
           <EmptyState icon="🥕" title={t('items.emptyTitle')} description={t('items.emptyDescription')} />
@@ -133,10 +136,16 @@ export function ListPage() {
           <div className="flex flex-col gap-5">
             {groups.open.map((g) => (
               <section key={g.category.id}>
-                <h3 className="ios-section-header flex items-center gap-1.5">
-                  <span className="text-[15px] leading-none" aria-hidden="true">{categoryEmoji(g.category.id)}</span>
+                <h3 className="flex items-center gap-2.5 px-1 pb-2 text-[16px] font-bold tracking-tight">
+                  <span
+                    className="flex size-8 items-center justify-center rounded-[10px] text-[17px] leading-none"
+                    style={{ background: `color-mix(in oklch, ${g.category.colour} 20%, transparent)` }}
+                    aria-hidden="true"
+                  >
+                    {categoryEmoji(g.category.id)}
+                  </span>
                   {categoryName(g.category, t)}
-                  <span className="ml-auto tabular-nums">{g.items.length}</span>
+                  <span className="ml-auto rounded-full bg-card px-2.5 py-0.5 text-[12px] font-semibold text-muted-foreground tabular-nums shadow-card">{g.items.length}</span>
                 </h3>
                 <div className="ios-group [--ios-inset:52px]">
                   {g.items.map((i) => <ItemRow key={i.id} item={i} currency={list.currency} onToggle={() => toggle(i)} onOpen={() => setEditing(i)} readOnly={readOnly} />)}
@@ -161,11 +170,11 @@ export function ListPage() {
       </div>
 
       {total > 0 && !readOnly && (
-        <BottomToolbar>
-          <ToolbarButton onClick={() => setCompleting(true)} disabled={done === 0} className="font-normal" icon={<CheckCheck />}>
+        <BottomToolbar className="justify-between">
+          <ToolbarButton onClick={() => setCompleting(true)} disabled={done === 0} icon={<CheckCheck />}>
             {t('trip.complete')}
           </ToolbarButton>
-          <ToolbarButton onClick={() => navigate(`/lists/${list.id}/shop`)} data-testid="start-shopping" icon={<ShoppingCart />}>
+          <ToolbarButton prominent onClick={() => navigate(`/lists/${list.id}/shop`)} data-testid="start-shopping" icon={<ShoppingCart />}>
             {t('shopping.start')}
           </ToolbarButton>
         </BottomToolbar>

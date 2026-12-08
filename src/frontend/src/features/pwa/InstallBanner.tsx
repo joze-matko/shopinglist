@@ -21,7 +21,7 @@ export function InstallBanner() {
     setDismissed(true)
   }
   return (
-    <div className="flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-3">
+    <div className="flex items-center gap-3 rounded-[20px] bg-card p-3 shadow-card ring-1 ring-primary/20">
       <Download className="size-5 shrink-0 text-primary" />
       <div className="flex-1 text-sm">
         <div className="font-medium">{t('install.bannerTitle')}</div>

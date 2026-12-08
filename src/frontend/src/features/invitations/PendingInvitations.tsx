@@ -29,7 +29,7 @@ export function PendingInvitations() {
     <section className="grid gap-2">
       <h2 className="ios-section-header flex items-center gap-1.5"><Mail className="size-4" /> {t('invitations.pending')}</h2>
       {q.data.map((i) => (
-        <div key={i.key} className="flex items-center gap-3 rounded-2xl border border-primary/30 bg-primary/5 p-3">
+        <div key={i.key} className="flex items-center gap-3 rounded-[20px] bg-card p-3 shadow-card ring-1 ring-primary/20">
           <div className="min-w-0 flex-1 text-sm">
             <div className="font-medium">{i.targetName}</div>
             <div className="text-muted-foreground">{t(i.kind === 'list' ? 'invitations.fromList' : 'invitations.fromHousehold', { name: i.invitedByName })}</div>

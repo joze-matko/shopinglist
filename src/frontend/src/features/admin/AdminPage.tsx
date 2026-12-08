@@ -66,7 +66,7 @@ function UsersTab() {
       {stats.data && (
         <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {(['registeredUsers', 'activeUsers', 'pendingUsers', 'disabledUsers'] as const).map((k) => (
-            <div key={k} className="rounded-xl bg-card p-3">
+            <div key={k} className="rounded-[20px] bg-card shadow-card p-3">
               <div className="text-2xl font-bold tabular-nums">{stats.data[k]}</div>
               <div className="text-xs text-muted-foreground">{t(`admin.stats.${k}`)}</div>
             </div>
@@ -139,7 +139,7 @@ function ConfigTab() {
   if (!draft) return null
   return (
     <div className="grid gap-4">
-      <div className="grid gap-2 rounded-xl bg-card p-4">
+      <div className="grid gap-2 rounded-[20px] bg-card shadow-card p-4">
         <label className="text-sm font-medium">{t('admin.registrationMode')}</label>
         <Select value={draft.registrationMode} onValueChange={(v) => setDraft({ ...draft, registrationMode: v as AdminConfigDto['registrationMode'] })}>
           <SelectTrigger className="w-full"><SelectValue /></SelectTrigger>
@@ -149,7 +149,7 @@ function ConfigTab() {
         </Select>
         <p className="text-xs text-muted-foreground">{t(`admin.modesHelp.${draft.registrationMode}`)}</p>
       </div>
-      <div className="grid gap-2 rounded-xl bg-card p-4">
+      <div className="grid gap-2 rounded-[20px] bg-card shadow-card p-4">
         <h3 className="text-sm font-medium">{t('admin.limits')}</h3>
         {Object.entries(draft.limits).map(([k, v]) => (
           <label key={k} className="flex items-center gap-3 text-sm">

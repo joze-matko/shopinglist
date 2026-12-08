@@ -66,10 +66,10 @@ export function SettingsPage() {
       <PageHeader title={t('settings.title')} actions={<SyncIndicator />} />
       <div className="mx-auto grid max-w-2xl gap-7 px-4 pt-2 pb-4">
         <section>
-          <div className="ios-group [--ios-inset:58px]">
+          <div className="ios-group [--ios-inset:61px]">
             {account ? (
               <div className="flex items-center gap-3 px-4 py-3">
-                <span className="flex size-[60px] shrink-0 items-center justify-center rounded-full bg-gradient-to-b from-muted-foreground/60 to-muted-foreground text-2xl font-medium text-white">{account.displayName.slice(0, 1).toUpperCase()}</span>
+                <span className="bg-brand flex size-[64px] shrink-0 items-center justify-center rounded-full text-[26px] font-bold text-white shadow-glow">{account.displayName.slice(0, 1).toUpperCase()}</span>
                 <div className="min-w-0 flex-1">
                   <div className="truncate text-[20px] leading-6 font-semibold">{account.displayName}</div>
                   <div className="truncate text-[13px] text-muted-foreground">{account.email}</div>
@@ -78,7 +78,7 @@ export function SettingsPage() {
               </div>
             ) : (
               <Link to="/signin" className="flex items-center gap-3 px-4 py-3 active:bg-muted/60">
-                <span className="flex size-[60px] shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground"><UserRound className="size-8" /></span>
+                <span className="bg-brand flex size-[64px] shrink-0 items-center justify-center rounded-full text-white shadow-glow"><UserRound className="size-8" /></span>
                 <div className="min-w-0 flex-1">
                   <div className="text-[20px] leading-6 font-semibold">{t('settings.guestTitle')}</div>
                   <div className="text-[13px] text-muted-foreground">{t('settings.guestDescription')}</div>
@@ -86,22 +86,22 @@ export function SettingsPage() {
                 <ChevronRight className="size-4 shrink-0 text-muted-foreground/50" strokeWidth={2.5} />
               </Link>
             )}
-            {account && <NavRow to="/settings/households" tile="bg-[#ff9500]" icon={<Home />} label={t('households.title')} />}
-            {account && <NavRow to="/settings/notifications" tile="bg-[#ff3b30]" icon={<Bell />} label={t('notifications.title')} />}
-            {account?.isAdmin && <NavRow to="/admin" tile="bg-[#8e8e93]" icon={<Shield />} label={t('admin.title')} />}
+            {account && <NavRow to="/settings/households" tile="bg-gradient-to-br from-amber-400 to-orange-500" icon={<Home />} label={t('households.title')} />}
+            {account && <NavRow to="/settings/notifications" tile="bg-gradient-to-br from-rose-400 to-red-500" icon={<Bell />} label={t('notifications.title')} />}
+            {account?.isAdmin && <NavRow to="/admin" tile="bg-gradient-to-br from-slate-500 to-slate-700" icon={<Shield />} label={t('admin.title')} />}
           </div>
         </section>
 
         <section>
           <h2 className="ios-section-header">{t('settings.preferences')}</h2>
-          <div className="ios-group [--ios-inset:58px]">
-            <Row tile="bg-[#007aff]" icon={<Languages />} label={t('settings.language')}>
+          <div className="ios-group [--ios-inset:61px]">
+            <Row tile="bg-gradient-to-br from-sky-400 to-blue-600" icon={<Languages />} label={t('settings.language')}>
               <Select value={i18n.resolvedLanguage} onValueChange={(v) => void saveLanguage(v)}>
                 <SelectTrigger className="h-auto w-auto gap-1 border-0 bg-transparent p-0 text-[17px] text-muted-foreground shadow-none focus-visible:ring-0 dark:bg-transparent"><SelectValue /></SelectTrigger>
                 <SelectContent align="end">{LANGUAGES.map((l) => <SelectItem key={l.code} value={l.code}>{l.label}{!l.complete && ' (beta)'}</SelectItem>)}</SelectContent>
               </Select>
             </Row>
-            <Row tile="bg-[#5856d6]" icon={<Moon />} label={t('settings.theme')}>
+            <Row tile="bg-gradient-to-br from-indigo-400 to-violet-600" icon={<Moon />} label={t('settings.theme')}>
               <Select value={theme} onValueChange={(v) => setTheme(v as Theme)}>
                 <SelectTrigger className="h-auto w-auto gap-1 border-0 bg-transparent p-0 text-[17px] text-muted-foreground shadow-none focus-visible:ring-0 dark:bg-transparent"><SelectValue /></SelectTrigger>
                 <SelectContent align="end">
@@ -111,16 +111,16 @@ export function SettingsPage() {
                 </SelectContent>
               </Select>
             </Row>
-            <NavRow to="/settings/categories" tile="bg-[#34c759]" icon={<Tags />} label={t('categories.title')} />
-            <NavRow to="/settings/install" tile="bg-[#007aff]" icon={<Smartphone />} label={t('install.title')} />
+            <NavRow to="/settings/categories" tile="bg-gradient-to-br from-emerald-400 to-green-600" icon={<Tags />} label={t('categories.title')} />
+            <NavRow to="/settings/install" tile="bg-gradient-to-br from-fuchsia-400 to-pink-600" icon={<Smartphone />} label={t('install.title')} />
           </div>
         </section>
 
         <section>
           <h2 className="ios-section-header">{t('settings.about')}</h2>
-          <div className="ios-group [--ios-inset:58px]">
-            <NavRow to="/privacy" tile="bg-[#8e8e93]" icon={<Shield />} label={t('legal.privacy')} />
-            <NavRow to="/terms" tile="bg-[#8e8e93]" icon={<FileText />} label={t('legal.terms')} />
+          <div className="ios-group [--ios-inset:61px]">
+            <NavRow to="/privacy" tile="bg-gradient-to-br from-teal-400 to-cyan-600" icon={<Shield />} label={t('legal.privacy')} />
+            <NavRow to="/terms" tile="bg-gradient-to-br from-slate-400 to-slate-600" icon={<FileText />} label={t('legal.terms')} />
           </div>
           <p className="px-4 pt-1.5 text-[13px] text-muted-foreground">{t('settings.version', { version: __APP_VERSION__ })}</p>
         </section>
@@ -153,12 +153,12 @@ export function SettingsPage() {
 
 /** iOS Settings-style coloured symbol tile. */
 function Tile({ className, children }: { className: string; children: React.ReactNode }) {
-  return <span className={`flex size-[29px] shrink-0 items-center justify-center rounded-[7px] text-white [&_svg]:size-[18px] ${className}`}>{children}</span>
+  return <span className={`flex size-[32px] shrink-0 items-center justify-center rounded-[10px] text-white shadow-sm [&_svg]:size-[18px] ${className}`}>{children}</span>
 }
 
 function Row({ tile, icon, label, children }: { tile: string; icon: React.ReactNode; label: string; children: React.ReactNode }) {
   return (
-    <div className="flex min-h-11 items-center gap-[13px] pr-4 pl-4">
+    <div className="flex min-h-[52px] items-center gap-[13px] pr-4 pl-4">
       <Tile className={tile}>{icon}</Tile>
       <span className="flex-1 text-[17px]">{label}</span>
       {children}
@@ -168,7 +168,7 @@ function Row({ tile, icon, label, children }: { tile: string; icon: React.ReactN
 
 function NavRow({ to, tile, icon, label }: { to: string; tile: string; icon: React.ReactNode; label: string }) {
   return (
-    <Link to={to} className="flex min-h-11 items-center gap-[13px] pr-4 pl-4 active:bg-muted/60">
+    <Link to={to} className="flex min-h-[52px] items-center gap-[13px] pr-4 pl-4 active:bg-muted/60">
       <Tile className={tile}>{icon}</Tile>
       <span className="flex-1 text-[17px]">{label}</span>
       <ChevronRight className="size-4 text-muted-foreground/50" strokeWidth={2.5} />
@@ -178,7 +178,7 @@ function NavRow({ to, tile, icon, label }: { to: string; tile: string; icon: Rea
 
 function ActionRow({ onClick, destructive = false, children }: { onClick: () => void; destructive?: boolean; children: React.ReactNode }) {
   return (
-    <button type="button" onClick={onClick} className={`flex min-h-11 w-full items-center gap-3 px-4 text-left text-[17px] active:bg-muted/60 ${destructive ? 'text-destructive' : 'text-primary'}`}>
+    <button type="button" onClick={onClick} className={`flex min-h-[52px] w-full items-center gap-3 px-4 text-left text-[17px] active:bg-muted/60 ${destructive ? 'text-destructive' : 'text-primary'}`}>
       {children}
     </button>
   )

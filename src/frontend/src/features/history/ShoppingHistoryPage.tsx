@@ -72,7 +72,7 @@ function TripCard({ trip }: { trip: TripDto }) {
   const [open, setOpen] = useState(false)
   const locale = currentLocale()
   return (
-    <div className="rounded-xl bg-card shadow-xs">
+    <div className="rounded-[20px] bg-card shadow-card">
       <button className="flex w-full items-center gap-3 p-4 text-left" onClick={() => setOpen((o) => !o)}>
         <div className="min-w-0 flex-1">
           <div className="truncate font-semibold">{trip.listName}</div>

@@ -58,15 +58,15 @@ export function AddItemBar({ listId, items }: { listId: string; items: ShoppingI
           maxLength={LIMITS.itemName + 12}
           enterKeyHint="done"
           autoComplete="off"
-          className="h-11 rounded-[10px] border-0 bg-card text-[17px] shadow-none dark:bg-card"
+          className="h-12 rounded-full border-0 bg-card pl-5 text-[17px] shadow-card focus-visible:ring-primary/30 dark:bg-card"
           data-testid="add-item-input"
         />
-        <Button type="submit" size="icon-lg" className="size-11 shrink-0 rounded-[10px]" aria-label={t('items.add')} disabled={!parsed.name}>
-          <Plus className="size-6" />
+        <Button type="submit" size="icon-lg" className="size-12 shrink-0 rounded-full disabled:opacity-40" aria-label={t('items.add')} disabled={!parsed.name}>
+          <Plus className="size-6" strokeWidth={2.6} />
         </Button>
       </form>
       {focused && suggestions.length > 0 && (
-        <ul className="absolute inset-x-0 top-14 z-30 overflow-hidden rounded-xl border bg-popover shadow-lg" role="listbox">
+        <ul className="absolute inset-x-0 top-[3.6rem] z-30 overflow-hidden rounded-[20px] bg-popover shadow-float ring-1 ring-foreground/5" role="listbox">
           {suggestions.map((p) => (
             <li key={p.key}>
               <button
@@ -91,9 +91,9 @@ export function AddItemBar({ listId, items }: { listId: string; items: ShoppingI
               type="button"
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => add(p.name, { quantityMilli: p.lastQuantityMilli, unit: p.lastUnit })}
-              className={cn('flex items-center gap-1 rounded-full border bg-card px-3 py-1.5 text-sm shadow-xs active:scale-95 transition-transform')}
+              className={cn('flex items-center gap-1 rounded-full bg-card px-3.5 py-2 text-sm font-medium shadow-card transition-transform active:scale-95')}
             >
-              <Plus className="size-3.5 text-primary" /> {p.name}
+              <Plus className="size-3.5 text-primary" strokeWidth={2.8} /> {p.name}
             </button>
           ))}
         </div>

@@ -1,24 +1,28 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-/** iOS bottom toolbar, sitting just above the tab bar. Reserves its own height in the page flow. */
-export function BottomToolbar({ children }: { children: ReactNode }) {
+/** Floating row of capsule actions just above the tab bar. Reserves its own height in the page flow. */
+export function BottomToolbar({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <>
-      <div className="h-12" aria-hidden="true" />
-      <div className="fixed inset-x-0 bottom-[calc(49px+env(safe-area-inset-bottom))] z-20 border-t-[0.5px] border-border bg-bar backdrop-blur-xl backdrop-saturate-150">
-        <div className="mx-auto flex h-12 max-w-2xl items-center justify-between gap-4 px-4">{children}</div>
+      <div className="h-16" aria-hidden="true" />
+      <div className="pointer-events-none fixed inset-x-0 bottom-[calc(var(--tabbar-h)+12px)] z-20 px-4">
+        <div className={cn('mx-auto flex max-w-2xl items-center justify-end gap-2 [&>*]:pointer-events-auto', className)}>{children}</div>
       </div>
     </>
   )
 }
 
-/** Plain tinted toolbar button (iOS style: text + optional symbol, no background). */
-export function ToolbarButton({ icon, children, className, ...props }: { icon?: ReactNode } & ButtonHTMLAttributes<HTMLButtonElement>) {
+/** Capsule action: `prominent` gets the brand gradient, otherwise frosted glass. */
+export function ToolbarButton({ icon, children, className, prominent = false, ...props }: { icon?: ReactNode; prominent?: boolean } & ButtonHTMLAttributes<HTMLButtonElement>) {
   return (
     <button
       type="button"
-      className={cn('flex h-11 items-center gap-1.5 text-[17px] font-semibold text-primary transition-opacity active:opacity-40 disabled:opacity-30 [&_svg]:size-6', className)}
+      className={cn(
+        'flex h-12 items-center gap-2 rounded-full px-5 text-[16px] font-semibold transition-all active:scale-[0.96] disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-5',
+        prominent ? 'bg-brand text-white shadow-glow' : 'glass shadow-float text-foreground',
+        className,
+      )}
       {...props}
     >
       {icon}

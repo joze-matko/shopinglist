@@ -55,10 +55,13 @@ export function SignInPage() {
   return (
     <div className="flex min-h-dvh flex-col items-center justify-center gap-8 px-6 py-12">
       <div className="flex flex-col items-center gap-3 text-center">
-        <div className="flex size-20 items-center justify-center rounded-[1.75rem] bg-primary text-primary-foreground shadow-lg shadow-primary/30">
-          <ShoppingBasket className="size-10" />
+        <div className="relative">
+          <div className="bg-brand absolute inset-0 rounded-[2rem] opacity-50 blur-2xl" aria-hidden="true" />
+          <div className="bg-brand relative flex size-24 items-center justify-center rounded-[2rem] text-white shadow-glow">
+            <ShoppingBasket className="size-12" strokeWidth={2.2} />
+          </div>
         </div>
-        <h1 className="text-2xl font-bold">{t('app.name')}</h1>
+        <h1 className="text-[32px] leading-10 font-extrabold tracking-[-0.02em]">{t('app.name')}</h1>
         <p className="max-w-xs text-muted-foreground">{t('auth.tagline')}</p>
       </div>
 

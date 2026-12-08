@@ -54,85 +54,105 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* iOS-style system colours with a warm tint: grouped background, white cells, tomato accent, iOS green for "done". */
+/*
+ * "Vivid" theme: iOS structure (grouped lists, large titles, translucent bars) with its own look:
+ * a coral -> pink -> violet brand gradient, soft colour glows behind the content, rounder cards.
+ */
 :root {
-    --background: oklch(0.962 0.004 80);
-    --foreground: oklch(0.2 0.004 60);
+    --background: oklch(0.972 0.008 310);
+    --foreground: oklch(0.2 0.02 300);
     --card: oklch(1 0 0);
-    --card-foreground: oklch(0.2 0.004 60);
+    --card-foreground: oklch(0.2 0.02 300);
     --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.2 0.004 60);
-    --primary: oklch(0.62 0.19 33);
+    --popover-foreground: oklch(0.2 0.02 300);
+    --primary: oklch(0.62 0.235 6);
     --primary-foreground: oklch(0.99 0 0);
-    --secondary: oklch(0.93 0.004 80);
-    --secondary-foreground: oklch(0.2 0.004 60);
-    --muted: oklch(0.935 0.004 80);
-    --muted-foreground: oklch(0.56 0.008 70);
-    --accent: oklch(0.93 0.006 80);
-    --accent-foreground: oklch(0.2 0.004 60);
-    --destructive: oklch(0.63 0.24 27);
-    --border: oklch(0.86 0.004 80);
-    --input: oklch(0.9 0.004 80);
-    --ring: oklch(0.62 0.19 33);
-    --success: oklch(0.72 0.19 145);
+    --secondary: oklch(0.94 0.012 310);
+    --secondary-foreground: oklch(0.2 0.02 300);
+    --muted: oklch(0.945 0.01 310);
+    --muted-foreground: oklch(0.55 0.025 300);
+    --accent: oklch(0.94 0.014 310);
+    --accent-foreground: oklch(0.2 0.02 300);
+    --destructive: oklch(0.62 0.24 25);
+    --border: oklch(0.9 0.012 310);
+    --input: oklch(0.91 0.012 310);
+    --ring: oklch(0.62 0.235 6);
+    --success: oklch(0.72 0.18 158);
     --success-foreground: oklch(0.99 0 0);
-    --highlight: oklch(0.82 0.16 80);
+    --highlight: oklch(0.83 0.17 80);
     --highlight-foreground: oklch(0.3 0.06 60);
-    --chart-1: oklch(0.62 0.19 33);
-    --chart-2: oklch(0.72 0.19 145);
-    --chart-3: oklch(0.82 0.16 80);
-    --chart-4: oklch(0.6 0.2 300);
-    --chart-5: oklch(0.6 0.15 250);
-    --radius: 0.75rem;
-    --sidebar: oklch(0.962 0.004 80);
-    --sidebar-foreground: oklch(0.2 0.004 60);
-    --sidebar-primary: oklch(0.62 0.19 33);
+    --chart-1: oklch(0.62 0.235 6);
+    --chart-2: oklch(0.72 0.18 158);
+    --chart-3: oklch(0.83 0.17 80);
+    --chart-4: oklch(0.6 0.24 300);
+    --chart-5: oklch(0.65 0.17 240);
+    --radius: 0.875rem;
+    --sidebar: oklch(0.972 0.008 310);
+    --sidebar-foreground: oklch(0.2 0.02 300);
+    --sidebar-primary: oklch(0.62 0.235 6);
     --sidebar-primary-foreground: oklch(0.99 0 0);
-    --sidebar-accent: oklch(0.93 0.006 80);
-    --sidebar-accent-foreground: oklch(0.2 0.004 60);
-    --sidebar-border: oklch(0.86 0.004 80);
-    --sidebar-ring: oklch(0.62 0.19 33);
-    --bar: oklch(0.975 0.003 80 / 0.82);
+    --sidebar-accent: oklch(0.94 0.014 310);
+    --sidebar-accent-foreground: oklch(0.2 0.02 300);
+    --sidebar-border: oklch(0.9 0.012 310);
+    --sidebar-ring: oklch(0.62 0.235 6);
+    --bar: oklch(0.99 0.004 310 / 0.72);
+    --gradient-primary: linear-gradient(120deg, #ff7a3d 0%, #ff2e73 48%, #a83cff 100%);
+    --gradient-success: linear-gradient(135deg, #3ee08f 0%, #10b981 100%);
+    --glow-primary: 0 8px 20px -8px oklch(0.62 0.235 6 / 0.65);
+    --shadow-card: 0 1px 2px oklch(0.3 0.05 300 / 0.05), 0 10px 30px -14px oklch(0.4 0.12 320 / 0.22);
+    --shadow-float: 0 12px 32px -10px oklch(0.3 0.1 310 / 0.3), 0 2px 6px oklch(0.3 0.05 300 / 0.08);
+    --aurora-1: oklch(0.8 0.15 30 / 0.35);
+    --aurora-2: oklch(0.72 0.19 330 / 0.28);
+    --aurora-3: oklch(0.75 0.15 280 / 0.26);
+    /* Height of the floating tab bar including its gap to the bottom edge. */
+    --tabbar-h: calc(62px + max(env(safe-area-inset-bottom), 12px));
 }
 
-/* iOS dark: true-black background, elevated #1C1C1E-style cells. */
+/* Dark: deep violet night instead of flat black, slightly lifted cards, brighter accents. */
 .dark {
-    --background: oklch(0 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.215 0.004 60);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.255 0.004 60);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.7 0.18 36);
+    --background: oklch(0.155 0.025 295);
+    --foreground: oklch(0.975 0.005 300);
+    --card: oklch(0.215 0.03 295);
+    --card-foreground: oklch(0.975 0.005 300);
+    --popover: oklch(0.24 0.032 295);
+    --popover-foreground: oklch(0.975 0.005 300);
+    --primary: oklch(0.7 0.21 8);
     --primary-foreground: oklch(0.99 0 0);
-    --secondary: oklch(0.29 0.004 60);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.27 0.004 60);
-    --muted-foreground: oklch(0.66 0.008 70);
-    --accent: oklch(0.29 0.004 60);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.67 0.22 25);
-    --border: oklch(0.34 0.004 60);
-    --input: oklch(0.29 0.004 60);
-    --ring: oklch(0.7 0.18 36);
-    --success: oklch(0.76 0.2 146);
+    --secondary: oklch(0.28 0.03 295);
+    --secondary-foreground: oklch(0.975 0.005 300);
+    --muted: oklch(0.27 0.03 295);
+    --muted-foreground: oklch(0.7 0.03 295);
+    --accent: oklch(0.29 0.035 295);
+    --accent-foreground: oklch(0.975 0.005 300);
+    --destructive: oklch(0.68 0.21 22);
+    --border: oklch(0.32 0.03 295);
+    --input: oklch(0.3 0.03 295);
+    --ring: oklch(0.7 0.21 8);
+    --success: oklch(0.77 0.18 158);
     --success-foreground: oklch(0.99 0 0);
-    --highlight: oklch(0.83 0.16 82);
+    --highlight: oklch(0.84 0.16 82);
     --highlight-foreground: oklch(0.22 0.04 60);
-    --chart-1: oklch(0.7 0.18 36);
-    --chart-2: oklch(0.76 0.2 146);
-    --chart-3: oklch(0.83 0.16 82);
-    --chart-4: oklch(0.68 0.19 300);
-    --chart-5: oklch(0.68 0.14 250);
-    --sidebar: oklch(0.215 0.004 60);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.7 0.18 36);
+    --chart-1: oklch(0.7 0.21 8);
+    --chart-2: oklch(0.77 0.18 158);
+    --chart-3: oklch(0.84 0.16 82);
+    --chart-4: oklch(0.7 0.2 300);
+    --chart-5: oklch(0.72 0.14 240);
+    --sidebar: oklch(0.215 0.03 295);
+    --sidebar-foreground: oklch(0.975 0.005 300);
+    --sidebar-primary: oklch(0.7 0.21 8);
     --sidebar-primary-foreground: oklch(0.99 0 0);
-    --sidebar-accent: oklch(0.29 0.004 60);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.34 0.004 60);
-    --sidebar-ring: oklch(0.7 0.18 36);
-    --bar: oklch(0.16 0.003 60 / 0.82);
+    --sidebar-accent: oklch(0.29 0.035 295);
+    --sidebar-accent-foreground: oklch(0.975 0.005 300);
+    --sidebar-border: oklch(0.32 0.03 295);
+    --sidebar-ring: oklch(0.7 0.21 8);
+    --bar: oklch(0.2 0.03 295 / 0.7);
+    --gradient-primary: linear-gradient(120deg, #ff8a4c 0%, #ff3d80 48%, #b25cff 100%);
+    --glow-primary: 0 8px 22px -8px oklch(0.7 0.21 8 / 0.7);
+    --shadow-card: 0 0 0 1px oklch(1 0 0 / 0.05);
+    --shadow-float: 0 12px 32px -8px oklch(0 0 0 / 0.6), 0 0 0 1px oklch(1 0 0 / 0.07);
+    --aurora-1: oklch(0.55 0.18 25 / 0.3);
+    --aurora-2: oklch(0.5 0.22 340 / 0.3);
+    --aurora-3: oklch(0.45 0.2 285 / 0.35);
 }
 
 @layer base {
@@ -150,17 +170,30 @@
     font-size: 17px;
     letter-spacing: -0.01em;
   }
+  /* Soft colour glows behind everything; translucent bars and the gaps between cards pick them up. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 0% 0%, var(--aurora-1), transparent 70%),
+      radial-gradient(55% 40% at 100% 8%, var(--aurora-2), transparent 70%),
+      radial-gradient(70% 45% at 50% 105%, var(--aurora-3), transparent 70%);
+  }
 
   button, [role='button'], a {
     touch-action: manipulation;
   }
 }
 
-/* iOS inset-grouped list: white rounded group, hairline separators inset from the leading edge (--ios-inset). */
+/* Inset-grouped list: rounded card with a soft shadow, hairline separators inset from the leading edge (--ios-inset). */
 @utility ios-group {
   background-color: var(--card);
-  border-radius: 12px;
+  border-radius: 20px;
   overflow: hidden;
+  box-shadow: var(--shadow-card);
   & > * + * {
     background-image: linear-gradient(var(--border), var(--border));
     background-size: calc(100% - var(--ios-inset, 16px)) 0.5px;
@@ -169,15 +202,60 @@
   }
 }
 
-/* iOS grouped-section header: small uppercase secondary label. */
+/* Section header above a group: small, bold, tracked-out label. */
 @utility ios-section-header {
-  padding-inline: 16px;
-  padding-bottom: 6px;
+  padding-inline: 8px;
+  padding-bottom: 8px;
   font-size: 13px;
   line-height: 18px;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0;
+  letter-spacing: 0.05em;
   color: var(--muted-foreground);
+}
+
+/* Frosted material for floating bars and controls. */
+@utility glass {
+  background-color: var(--bar);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+}
+
+@utility bg-brand {
+  background-image: var(--gradient-primary);
+}
+
+@utility bg-success-gradient {
+  background-image: var(--gradient-success);
+}
+
+@utility text-brand {
+  background-image: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+@utility shadow-glow {
+  box-shadow: var(--glow-primary);
+}
+
+@utility shadow-float {
+  box-shadow: var(--shadow-float);
+}
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+/* Springy check-mark pop. */
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+@utility animate-pop {
+  animation: pop 320ms cubic-bezier(0.3, 1.4, 0.5, 1);
 }
 
 @utility pb-safe {

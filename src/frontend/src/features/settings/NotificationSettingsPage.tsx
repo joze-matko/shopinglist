@@ -58,7 +58,7 @@ export function NotificationSettingsPage() {
     <>
       <PageHeader title={t('notifications.title')} back="/settings" />
       <div className="mx-auto grid max-w-2xl gap-4 px-4 py-4">
-        <div className="flex items-center gap-3 rounded-xl bg-card p-4">
+        <div className="flex items-center gap-3 rounded-[20px] bg-card shadow-card p-4">
           <BellRing className="size-6 text-primary" />
           <div className="flex-1">
             <div className="font-medium">{t('notifications.thisDevice')}</div>

@@ -40,7 +40,24 @@ export function suggestCategory(normalizedName: string): string | null {
 }
 
 /** Kitchen palette: tomato, basil, saffron, beetroot, blueberry, cinnamon, olive, cocoa. */
-export const LIST_COLOURS = ['#d9472b', '#5a8f3c', '#e3a21a', '#8c3b5e', '#3d6aa8', '#b5651d', '#7b7f2a', '#5c4a42']
+export const LIST_COLOURS = ['#ff4757', '#ff6b2c', '#ff9f0a', '#22c55e', '#14b8a6', '#3b82f6', '#8b5cf6', '#e83e8c']
+
+/** Earlier, muted palette -> its vivid counterpart, so lists created before the restyle match the new look. */
+const LEGACY_COLOURS: Record<string, string> = {
+  '#d9472b': '#ff4757', '#5a8f3c': '#22c55e', '#e3a21a': '#ff9f0a', '#8c3b5e': '#e83e8c',
+  '#3d6aa8': '#3b82f6', '#b5651d': '#ff6b2c', '#7b7f2a': '#14b8a6', '#5c4a42': '#8b5cf6',
+}
+
+/** Display colour of a list (stored colours are kept as-is; only their rendering is mapped). */
+export function listColour(colour: string): string {
+  return LEGACY_COLOURS[colour.toLowerCase()] ?? colour
+}
+
+/** Gradient fill for list tiles: a lighter tint of the colour flowing into the colour itself. */
+export function listGradient(colour: string): string {
+  const c = listColour(colour)
+  return `linear-gradient(135deg, color-mix(in oklch, ${c} 70%, white) 0%, ${c} 100%)`
+}
 export const LIST_ICONS = [
   'shopping-basket', 'shopping-cart', 'store', 'chef-hat', 'cooking-pot', 'salad', 'carrot', 'fish', 'pizza', 'sandwich',
   'soup', 'cake-slice', 'coffee', 'wine', 'party-popper', 'gift', 'home', 'baby', 'dog', 'pill',

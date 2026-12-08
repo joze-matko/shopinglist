@@ -18,28 +18,37 @@ export function AppShell() {
   const { t } = useTranslation()
   const location = useLocation()
   const hideNav = location.pathname.endsWith('/shop')
+  // A list's own screen belongs to the Lists tab.
+  const isListsTab = (to: string) => to === '/' && location.pathname.startsWith('/lists/')
   return (
-    <div className="flex min-h-dvh flex-col bg-background">
+    <div className="flex min-h-dvh flex-col">
       <SessionBanner />
-      <main className={cn('flex-1', !hideNav && 'pb-[calc(49px+1rem+env(safe-area-inset-bottom))]')}>
+      <main className={cn('flex-1', !hideNav && 'pb-[calc(var(--tabbar-h)+1.25rem)]')}>
         <Outlet />
       </main>
       {!hideNav && (
-        <nav className="fixed inset-x-0 bottom-0 z-30 border-t-[0.5px] border-border bg-bar pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150" aria-label={t('nav.main')}>
-          <div className="mx-auto grid h-[49px] max-w-2xl grid-cols-4">
+        <nav
+          className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-4 pb-[max(env(safe-area-inset-bottom),12px)]"
+          aria-label={t('nav.main')}
+        >
+          {/* Floating frosted capsule; the active tab sits on a brand-gradient pill. */}
+          <div className="glass shadow-float pointer-events-auto mx-auto grid h-[62px] max-w-md grid-cols-4 gap-1 rounded-full p-1.5">
             {NAV.map(({ to, icon: Icon, label, end }) => (
               <NavLink
                 key={to}
                 to={to}
                 end={end}
                 className={({ isActive }) =>
-                  cn('flex flex-col items-center justify-center gap-[3px] pt-1 text-[10px] font-medium tracking-[0.01em] transition-colors active:opacity-60', isActive ? 'text-primary' : 'text-muted-foreground')
+                  cn(
+                    'flex min-w-0 flex-col items-center justify-center gap-0.5 rounded-full text-[10.5px] font-semibold tracking-[0.01em] transition-[box-shadow,transform] duration-300 active:scale-95',
+                    isActive || isListsTab(to) ? 'bg-brand text-white shadow-glow' : 'text-muted-foreground hover:text-foreground',
+                  )
                 }
               >
                 {({ isActive }) => (
                   <>
-                    <Icon className="size-[25px]" strokeWidth={isActive ? 2.3 : 1.8} />
-                    {t(label)}
+                    <Icon className="size-[22px]" strokeWidth={isActive || isListsTab(to) ? 2.4 : 1.9} />
+                    <span className="max-w-full truncate px-1">{t(label)}</span>
                   </>
                 )}
               </NavLink>

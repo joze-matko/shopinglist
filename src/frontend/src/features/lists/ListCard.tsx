@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { deleteList, duplicateList, setFavourite, updateList } from '@/data/repository'
 import type { ShoppingList } from '@/data/types'
+import { listColour, listGradient } from '@/data/categories'
 import { ListFormDialog } from './ListFormDialog'
 
 export function ListCard({ list, memberCount }: { list: ShoppingList; memberCount: number }) {
@@ -20,16 +21,20 @@ export function ListCard({ list, memberCount }: { list: ShoppingList; memberCoun
   const pct = total === 0 ? 0 : Math.round((done / total) * 100)
   const canEdit = list.role !== 'viewer'
   const isOwner = list.role === 'owner'
+  const colour = listColour(list.colour)
 
   return (
-    <div className="relative flex min-h-[60px] items-center gap-3 bg-card pr-2 pl-4 transition-colors active:bg-muted/60" data-testid="list-card">
+    <div className="relative flex min-h-[72px] items-center gap-3.5 bg-card pr-2 pl-3.5 transition-colors active:bg-muted/60" data-testid="list-card">
       <Link to={`/lists/${list.id}`} className="absolute inset-0" aria-label={list.name} />
-      <div className="flex size-8 shrink-0 items-center justify-center rounded-[8px] text-white" style={{ background: list.colour }}>
-        <AppIcon name={list.icon} className="size-[18px]" />
+      <div
+        className="flex size-11 shrink-0 items-center justify-center rounded-[14px] text-white"
+        style={{ background: listGradient(list.colour), boxShadow: `0 6px 14px -6px ${colour}` }}
+      >
+        <AppIcon name={list.icon} className="size-[22px]" />
       </div>
-      <div className="min-w-0 flex-1 py-2">
+      <div className="min-w-0 flex-1 py-2.5">
         <div className="flex items-center gap-1.5">
-          <span className="truncate text-[17px]">{list.name}</span>
+          <span className="truncate text-[17px] font-semibold tracking-tight">{list.name}</span>
           {list.isFavourite && <Star className="size-3.5 shrink-0 fill-highlight text-highlight" />}
           {memberCount > 1 && (
             <span className="flex shrink-0 items-center gap-0.5 text-[13px] text-muted-foreground">
@@ -38,11 +43,15 @@ export function ListCard({ list, memberCount }: { list: ShoppingList; memberCoun
             </span>
           )}
         </div>
-        <div className="text-[13px] tabular-nums text-muted-foreground">
-          {total === 0 ? t('lists.empty') : t('lists.progress', { done, total })}
+        <div className="flex items-center gap-2 text-[13px] tabular-nums text-muted-foreground">
+          <span className="shrink-0">{total === 0 ? t('lists.empty') : t('lists.progress', { done, total })}</span>
+          {total > 0 && (
+            <span className="h-1.5 max-w-24 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+              <span className="block h-full rounded-full transition-[width] duration-500" style={{ width: `${pct}%`, background: listGradient(list.colour) }} />
+            </span>
+          )}
         </div>
       </div>
-      {total > 0 && <ProgressRing pct={pct} colour={list.colour} />}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" size="icon" className="relative z-10 rounded-full text-primary" aria-label={t('common.more')}>
@@ -93,17 +102,5 @@ export function ListCard({ list, memberCount }: { list: ShoppingList; memberCoun
         onConfirm={() => deleteList(list)}
       />
     </div>
-  )
-}
-
-/** Small Activity-style ring showing how much of the list is bought. */
-function ProgressRing({ pct, colour }: { pct: number; colour: string }) {
-  const r = 9
-  const c = 2 * Math.PI * r
-  return (
-    <svg viewBox="0 0 24 24" className="size-6 shrink-0 -rotate-90" aria-hidden="true">
-      <circle cx="12" cy="12" r={r} fill="none" strokeWidth="3" className="stroke-muted" />
-      <circle cx="12" cy="12" r={r} fill="none" strokeWidth="3" strokeLinecap="round" stroke={colour} strokeDasharray={c} strokeDashoffset={c * (1 - pct / 100)} className="transition-[stroke-dashoffset] duration-500" />
-    </svg>
   )
 }

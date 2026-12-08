@@ -9,7 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { AppIcon } from '@/components/common/AppIcon'
-import { LIST_COLOURS, LIST_ICONS } from '@/data/categories'
+import { LIST_COLOURS, LIST_ICONS, listColour } from '@/data/categories'
 import { createList, LIMITS, updateList } from '@/data/repository'
 import type { ShoppingList } from '@/data/types'
 import { getDb } from '@/data/db'
@@ -32,7 +32,7 @@ export function ListFormDialog({ open, onOpenChange, list }: { open: boolean; on
   useEffect(() => {
     if (!open) return
     setName(list?.name ?? '')
-    setColour(list?.colour ?? LIST_COLOURS[0]!)
+    setColour(list ? listColour(list.colour) : LIST_COLOURS[0]!)
     setIcon(list?.icon ?? 'shopping-basket')
     setHouseholdId(list?.householdId ?? 'personal')
     setCurrency(list?.currency ?? 'EUR')

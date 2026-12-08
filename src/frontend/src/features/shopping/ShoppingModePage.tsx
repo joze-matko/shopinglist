@@ -60,13 +60,13 @@ export function ShoppingModePage() {
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="sticky top-0 z-20 bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur-xl">
+      <header className="glass sticky top-0 z-20 border-b-[0.5px] border-border/70 pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex h-14 max-w-2xl items-center gap-2 px-2">
           <Button variant="ghost" size="icon-lg" className="rounded-full" aria-label={t('shopping.exit')} onClick={() => navigate(`/lists/${list.id}`)}>
             <X className="size-6" />
           </Button>
           <div className="min-w-0 flex-1">
-            <div className="truncate font-semibold">{list.name}</div>
+            <div className="truncate text-[17px] font-bold tracking-tight">{list.name}</div>
             <div className="text-xs text-muted-foreground tabular-nums">{t('lists.progress', { done, total })}</div>
           </div>
           <SyncIndicator />
@@ -74,15 +74,17 @@ export function ShoppingModePage() {
             {hidePurchased ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
           </Button>
         </div>
-        <div className="h-1.5 bg-muted">
-          <div className="h-full bg-primary transition-[width] duration-500" style={{ width: `${pct}%` }} />
+        <div className="mx-auto max-w-2xl px-4 pb-2.5">
+          <div className="h-2 overflow-hidden rounded-full bg-muted">
+            <div className="bg-success-gradient h-full rounded-full transition-[width] duration-500" style={{ width: `${pct}%` }} />
+          </div>
         </div>
       </header>
 
       <main className="mx-auto w-full max-w-2xl flex-1 px-3 pt-3 pb-36">
         {groups.open.length === 0 && (
           <div className="flex flex-col items-center gap-3 py-16 text-center">
-            <PartyPopper className="size-14 text-primary" />
+            <span className="bg-brand flex size-24 items-center justify-center rounded-[32px] text-white shadow-glow"><PartyPopper className="size-12" /></span>
             <p className="text-xl font-semibold">{t('shopping.allDone')}</p>
             {done > 0 && <Button size="lg" className="h-12 rounded-full px-6 text-base" onClick={() => setCompleting(true)}><CheckCheck /> {t('trip.complete')}</Button>}
           </div>
@@ -90,7 +92,7 @@ export function ShoppingModePage() {
         <div className="flex flex-col gap-4">
           {groups.open.map((g) => (
             <section key={g.category.id}>
-              <h3 className="mb-1 px-2 text-sm font-semibold text-muted-foreground">{categoryName(g.category, t)}</h3>
+              <h3 className="ios-section-header">{categoryName(g.category, t)}</h3>
               <div className="ios-group">
                 {g.items.map((i) => <ItemRow key={i.id} item={i} currency={list.currency} onToggle={() => toggle(i)} large />)}
               </div>
@@ -98,8 +100,8 @@ export function ShoppingModePage() {
           ))}
           {!hidePurchased && groups.purchased.length > 0 && (
             <section>
-              <h3 className="mb-1 px-2 text-sm font-semibold text-muted-foreground">{t('items.purchasedSection', { count: done })}</h3>
-              <div className="divide-y divide-border/40 rounded-2xl border border-dashed">
+              <h3 className="ios-section-header">{t('items.purchasedSection', { count: done })}</h3>
+              <div className="divide-y divide-border/40 overflow-hidden rounded-[20px] border-2 border-dashed border-border">
                 {groups.purchased.map((i) => <ItemRow key={i.id} item={i} currency={list.currency} onToggle={() => toggle(i)} large />)}
               </div>
             </section>
@@ -107,12 +109,12 @@ export function ShoppingModePage() {
         </div>
       </main>
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl">
-        <div className="mx-auto flex max-w-2xl gap-2 p-3">
-          <Button variant="secondary" size="lg" className="h-14 flex-1 rounded-2xl text-base" disabled={undoStack.length === 0} onClick={undo}>
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-20 px-4 pb-[max(env(safe-area-inset-bottom),12px)]">
+        <div className="pointer-events-auto mx-auto flex max-w-2xl gap-2">
+          <Button variant="secondary" size="lg" className="glass shadow-float h-14 flex-1 rounded-full text-base font-semibold" disabled={undoStack.length === 0} onClick={undo}>
             <Undo2 className="size-5" /> {t('common.undo')}
           </Button>
-          <Button size="lg" className="h-14 flex-[2] rounded-2xl text-base" disabled={done === 0} onClick={() => setCompleting(true)}>
+          <Button size="lg" className="h-14 flex-[2] rounded-full text-base font-semibold" disabled={done === 0} onClick={() => setCompleting(true)}>
             <CheckCheck className="size-5" /> {t('trip.complete')}
           </Button>
         </div>
